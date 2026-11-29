@@ -22,7 +22,7 @@
   --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', sans-serif;
   --arabic: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
   --read: 680px;
-  color-scheme: light;
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
