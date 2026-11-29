@@ -1,0 +1,637 @@
+{
+ "slug": "al-maun",
+ "number": 107,
+ "name": "Al-Ma'un",
+ "title": "Inspirasi Quran Surat Al-Ma'un",
+ "tagline": "Agama yang Terlihat dari Bantuan Kecil",
+ "meta": "Surat ke-107 • 7 ayat • Turun di Makkah",
+ "author": "M. Choiril Alam • @quran.insp",
+ "description": "Azan Magrib baru selesai. Sarung sudah terpasang, sajadah sudah tergelar di ruang tengah. Lalu bel pintu berbunyi. Anak tetangga berdiri di depan pagar…",
+ "blocks": [
+  {
+   "type": "h2",
+   "text": "Awal Cerita",
+   "num": 1,
+   "id": "awal-cerita"
+  },
+  {
+   "type": "p",
+   "text": "Azan Magrib baru selesai. Sarung sudah terpasang, sajadah sudah tergelar di ruang tengah. Lalu bel pintu berbunyi. Anak tetangga berdiri di depan pagar, minta pinjam senter karena listrik di rumahnya padam. Dalam hati muncul rasa kesal kecil: kenapa harus sekarang, pas mau salat?"
+  },
+  {
+   "type": "p",
+   "text": "Rasa kesal seperti itu wajar dan biasanya cepat lewat. Senter diambilkan, anak itu pulang, salat dimulai. Tapi coba bayangkan kalau ceritanya berbeda. Pintu ditutup, senter tidak dipinjamkan, lalu kita salat dengan tenang seolah tidak terjadi apa-apa. Salatnya tetap sah. Tapi ada yang terasa janggal."
+  },
+  {
+   "type": "p",
+   "text": "Rasa janggal itu yang dibongkar Surat Al-Ma'un. Surat ini turun di Makkah, kota yang penduduknya bangga menjadi penjaga Ka'bah. Para pemukanya merasa paling dekat dengan Tuhan karena tugas itu. Padahal di kota yang sama, anak yatim didorong pergi dan orang miskin dibiarkan lapar."
+  },
+  {
+   "type": "p",
+   "text": "Nama surat ini diambil dari kata terakhirnya, الْمَاعُوْنَ, yang artinya bantuan kecil: barang sehari-hari yang biasa dipinjam tetangga, seperti timba atau periuk. Surat sependek tujuh ayat ini ditutup dengan hal yang sekecil itu. Ukuran agama seseorang ternyata bisa terlihat dari barang yang paling remeh."
+  },
+  {
+   "type": "callout",
+   "variant": "key",
+   "label": "Inti Pesan Surat",
+   "text": "Agama yang sungguh dipercaya tidak berhenti di sajadah. Ia terlihat dari cara kita memperlakukan yang lemah: anak yatim, orang miskin, dan tetangga yang butuh bantuan kecil. Salat yang benar membuat tangan ringan menolong."
+  },
+  {
+   "type": "h2",
+   "text": "Konteks Surat",
+   "num": 2,
+   "id": "konteks-surat"
+  },
+  {
+   "type": "p",
+   "text": "Makkah waktu itu adalah kota dagang yang makmur. Kafilah Quraisy, suku yang menguasai Makkah, berangkat membawa barang ke negeri-negeri jauh, dan orang dari berbagai penjuru datang berziarah ke Ka'bah. Uang berputar, pasar ramai, dan para pemuka suku hidup berkecukupan."
+  },
+  {
+   "type": "p",
+   "text": "Di tengah kemakmuran itu, yang paling mudah tersingkir adalah orang yang tidak punya pelindung. Masyarakat Makkah hidup mengandalkan keluarga dan suku. Anak yatim kehilangan orang tua yang biasa membela haknya, sehingga hartanya mudah diambil dan dirinya mudah didorong. Orang miskin tidak punya apa-apa untuk ditawarkan, jadi suaranya jarang didengar."
+  },
+  {
+   "type": "p",
+   "text": "Ada riwayat yang menyebut seorang pemuka Makkah biasa menyembelih unta setiap pekan. Suatu hari seorang anak yatim datang meminta sedikit dagingnya, lalu ia dihardik dan diusir. Gambaran itu cocok dengan isi surat ini: orang yang berlebih, tapi menolak berbagi bahkan sedikit."
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terasa dekat dengan hari ini. Ibadah sekarang mudah dilihat orang: foto di depan Ka'bah, unggahan kajian, cerita sedekah. Sementara itu, nama tetangga sebelah rumah kadang tidak kita kenal. Al-Ma'un mengajak kita menilai ulang: kesalehan sebenarnya diukur dari apa?"
+  },
+  {
+   "type": "p",
+   "text": "Lalu kenapa ukurannya anak yatim dan orang miskin, bukan hal yang lebih terasa \"agamis\"? Karena mereka tidak bisa membalas. Berbuat baik kepada mereka hampir tidak membawa untung dunia, dan menyakiti mereka hampir tidak membawa risiko dunia. Jadi satu-satunya yang bisa menggerakkan tangan untuk menolong, atau menahannya dari menyakiti, adalah keyakinan bahwa Allah akan membalas setiap perbuatan. Di situ keyakinan seseorang diuji."
+  },
+  {
+   "type": "h2",
+   "text": "Peta Surat",
+   "num": 3,
+   "id": "peta-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Ma'un",
+   "width": 600,
+   "height": 401,
+   "src": "/img/surat/al-maun/gambar-1-86cfc7d849.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terbagi dua bagian yang saling bercermin, disambung oleh ayat 4 di tengah."
+  },
+  {
+   "type": "li",
+   "n": 1,
+   "text": "Bagian kiri (ayat 1 sampai 3) membicarakan satu orang, bagian kanan (ayat 5 sampai 7) membicarakan banyak orang."
+  },
+  {
+   "type": "li",
+   "n": 2,
+   "text": "Baris atas berisi urusan hati dengan Allah yang tidak terlihat, baris bawah berisi perbuatan kepada manusia yang terlihat, dan panah ke bawah berarti urusan hati itu terbukti lewat perbuatan."
+  },
+  {
+   "type": "li",
+   "n": 3,
+   "text": "Di kiri, satu masalah hati terbukti lewat dua perbuatan; di kanan, dua masalah hati terbukti lewat satu perbuatan."
+  },
+  {
+   "type": "h3",
+   "text": "Hubungan dengan Surat Sebelum dan Sesudah",
+   "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
+  },
+  {
+   "type": "p",
+   "text": "Surat sebelumnya, Quraisy, mengingatkan bahwa Allah memberi makan suku Quraisy saat lapar dan rasa aman saat takut; Al-Ma'un lalu memperlihatkan orang yang sudah diberi makan tapi enggan memberi makan orang lain. Surat sesudahnya, Al-Kautsar, berisi karunia untuk Nabi ﷺ beserta perintah salat dan berkurban karena Allah, gambaran yang berlawanan dengan orang-orang di Al-Ma'un."
+  },
+  {
+   "type": "h2",
+   "text": "Bedah Surat",
+   "num": 4,
+   "id": "bedah-surat"
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 1: Pertanyaan yang Menunjuk",
+   "id": "ayat-1"
+  },
+  {
+   "type": "ayah",
+   "arabic": "اَرَءَيْتَ الَّذِيْ يُكَذِّبُ بِالدِّيْنِۗ ﴿١﴾",
+   "surahNumber": 107,
+   "surahName": "Al-Ma'un",
+   "ayahs": [
+    1
+   ],
+   "ref": "QS. Al-Ma'un: 1",
+   "translation": "Tahukah kamu (orang) yang mendustakan agama?"
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Tahukah kamu",
+   "arabic": "اَرَءَيْتَ",
+   "text": "secara harfiah \"sudahkah kamu melihat\". Pertanyaan ini tidak meminta jawaban. Gunanya membuat pendengar menoleh dan memperhatikan orang yang akan digambarkan sesudahnya."
+  },
+  {
+   "type": "keyword",
+   "term": "Mendustakan",
+   "arabic": "يُكَذِّبُ",
+   "text": "menganggap sesuatu bohong, dan terus-menerus begitu. Pendustaan ini tidak harus diucapkan. Ia bisa terlihat dari perbuatan sehari-hari."
+  },
+  {
+   "type": "keyword",
+   "term": "Agama",
+   "arabic": "بِالدِّيْنِ",
+   "text": "agama, sekaligus keyakinan bahwa setiap perbuatan akan dibalas pada hari perhitungan. Orang yang mendustakannya bisa saja tetap mengaku beragama, tapi hidupnya berjalan seolah tidak ada balasan."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Pertanyaan pembuka ini ditujukan kepada Nabi ﷺ. Orang mudah mengira pendusta agama hanyalah orang yang menolak dakwah dengan kata-kata. Ayat ini membuka kemungkinan lain: ada pendustaan yang tidak terdengar, tapi terlihat. Siapa orangnya, ayat berikutnya yang menjawab."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Kita sering mengukur kesalehan dari yang tampak: rajin ke masjid, hafal doa, rapi berpakaian. Ukuran itu tidak salah, tapi mudah membuat kita lengah. Orang bisa lancar bicara agama, lalu kasar kepada asisten rumah tangga, pelit kepada kurir yang kehujanan, atau dingin kepada saudara yang sedang susah."
+  },
+  {
+   "type": "p",
+   "text": "Ayat pertama ini tidak langsung memberi definisi. Ia mengajak kita melihat dulu. Pertanyaan \"tahukah kamu\" itu juga bisa kita arahkan ke cermin: kalau perbuatan sehari-hari dijadikan bukti, apakah kita orang yang percaya pada hari pembalasan, atau hanya mengucapkannya?"
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini mengenali pendusta agama lewat perilakunya. Iman tidak cukup berupa ucapan. Ia perubahan hati yang kelihatan dalam perbuatan, dan Allah ingin ucapan kita sejalan dengan tindakan."
+  },
+  {
+   "type": "p",
+   "text": "Lalu, apakah orang yang tidak peduli pada anak yatim langsung dianggap kafir? Ayat ini adalah ukuran dari Allah, bukan alat bagi kita untuk menjatuhkan vonis kepada orang tertentu. Gunanya untuk memeriksa diri sendiri: sejauh mana keyakinan kita benar-benar bekerja dalam hidup. Siapa yang punya sebagian sifat di surat ini, ia kena sebagian peringatannya."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "",
+   "text": "Kalau perbuatan kita selama seminggu dijadikan satu-satunya bukti iman, apa yang akan terlihat?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "",
+   "text": "Keyakinan yang sungguh-sungguh selalu meninggalkan jejak di perbuatan."
+  },
+  {
+   "type": "p",
+   "text": "Lalu seperti apa jejak orang yang mendustakan agama? Ayat kedua langsung menunjuknya."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 2: Mendorong Pergi Anak Yatim",
+   "id": "ayat-2"
+  },
+  {
+   "type": "ayah",
+   "arabic": "فَذٰلِكَ الَّذِيْ يَدُعُّ الْيَتِيْمَۙ ﴿٢﴾",
+   "surahNumber": 107,
+   "surahName": "Al-Ma'un",
+   "ayahs": [
+    2
+   ],
+   "ref": "QS. Al-Ma'un: 2",
+   "translation": "Maka itulah orang yang menghardik anak yatim,"
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Maka itulah",
+   "arabic": "فَذٰلِكَ",
+   "text": "kata \"maka\" menyambungkan sebab dan akibat. Karena tidak percaya pada balasan, lahirlah perbuatan yang disebut berikutnya. Kata \"itulah\" di sini terasa menjauhkan dan merendahkan, seolah orang ini sudah jatuh jauh."
+  },
+  {
+   "type": "keyword",
+   "term": "Menghardik",
+   "arabic": "يَدُعُّ",
+   "text": "mendorong pergi dengan kasar, disertai rasa tidak suka dan merendahkan. Lebih dari sekadar menolak: ada dorongan, ada bentakan."
+  },
+  {
+   "type": "keyword",
+   "term": "Anak yatim",
+   "arabic": "الْيَتِيْمَ",
+   "text": "anak yang kehilangan orang tua yang menanggungnya. Kata ini dekat dengan makna \"sendirian\", karena ia kehilangan orang yang biasa membelanya. Maknanya bisa meluas ke siapa pun yang lemah dan tidak punya pelindung."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Ayat ini menjawab pertanyaan di ayat pertama. Di Makkah, anak yatim tidak punya orang tua yang membela haknya di tengah masyarakat suku. Ia mudah didorong dan haknya mudah dirampas. Perlakuan kepadanya disebut sebagai tanda paling nyata dari orang yang mendustakan agama."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Hampir semua dari kita tidak pernah membentak anak yatim secara langsung. Tapi cara kita menolak orang lemah sering terbawa tanpa sadar: nada ketus kepada pengamen, wajah masam kepada keponakan yang minta diajari PR, atau buru-buru menutup percakapan dengan orang yang kita anggap tidak penting."
+  },
+  {
+   "type": "p",
+   "text": "Ayat ini memperhatikan cara, tidak hanya hasil. Menolak kadang memang perlu, karena kita tidak selalu bisa membantu. Yang dicela adalah menolak sambil mendorong dan merendahkan. Orang yang yakin Allah melihat akan berhati-hati, apalagi kepada orang yang tidak bisa membalas."
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang-2"
+  },
+  {
+   "type": "p",
+   "text": "Alasan anak yatim dijadikan ukuran sudah dibahas di Konteks Surat: ia tidak bisa membalas. Ayat ini menambahkan bentuk perbuatannya. Yang disebut tidak hanya membiarkan, melainkan mendorong pergi. Orang yang tega berbuat begitu kepada yang paling lemah sedang menunjukkan bahwa ia tidak sungguh-sungguh percaya ada balasan."
+  },
+  {
+   "type": "p",
+   "text": "Rasulullah ﷺ bersabda, \"Aku dan orang yang mengasuh anak yatim di surga seperti ini,\" sambil menunjukkan jari telunjuk dan jari tengahnya (HR. Bukhari dari Sahl bin Sa'd). Ayat ini menggambarkan sisi sebaliknya. Orang yang mengasuh yatim dekat dengan Nabi, orang yang mendorongnya pergi jauh dari agama."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "",
+   "text": "Siapa orang lemah di sekitar kita yang paling sering kita jawab dengan nada ketus?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "",
+   "text": "Iman diuji paling jujur di hadapan orang yang tidak bisa membalas."
+  },
+  {
+   "type": "p",
+   "text": "Ayat berikutnya melangkah lebih jauh. Tidak hanya soal apa yang kita lakukan sendiri, tapi juga apa yang kita dorong pada orang lain."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 3: Tidak Mau Mendorong",
+   "id": "ayat-3"
+  },
+  {
+   "type": "ayah",
+   "arabic": "وَلَا يَحُضُّ عَلٰى طَعَامِ الْمِسْكِيْنِۗ ﴿٣﴾",
+   "surahNumber": 107,
+   "surahName": "Al-Ma'un",
+   "ayahs": [
+    3
+   ],
+   "ref": "QS. Al-Ma'un: 3",
+   "translation": "dan tidak mendorong memberi makan orang miskin."
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Mendorong",
+   "arabic": "يَحُضُّ",
+   "text": "mengajak dengan sungguh-sungguh, mendesak orang lain supaya berbuat. Yang dicela di ayat ini: ia tidak memberi makan orang miskin, dan tidak mengajak siapa pun untuk melakukannya."
+  },
+  {
+   "type": "keyword",
+   "term": "Makanan orang miskin",
+   "arabic": "طَعَامِ الْمِسْكِيْنِ",
+   "text": "ayat ini memakai kata \"makanan\", bukan \"memberi makan\". Artinya makanan milik orang miskin. Seolah sebagian makanan di tangan orang mampu sebenarnya sudah menjadi hak orang miskin, tinggal diserahkan."
+  },
+  {
+   "type": "keyword",
+   "term": "Orang miskin",
+   "arabic": "الْمِسْكِيْنِ",
+   "text": "orang yang tidak punya cukup untuk kebutuhannya dan sulit keluar dari keadaannya sendiri."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Para pemuka Makkah punya harta dan pengaruh. Satu kata dari mereka bisa membuat banyak orang ikut berbagi. Tapi mereka diam, karena ajakan berbagi bisa memperlihatkan betapa sedikitnya yang mereka berikan. Ayat ini mencela diam yang seperti itu: tidak memberi, dan tidak juga mengajak orang lain memberi."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Banyak dari kita merasa urusan menolong orang miskin bukan bagian kita, karena uang sendiri pas-pasan. Ada kabar tetangga yang anaknya sakit, ada ajakan iuran untuk korban banjir, lalu kita diam dengan alasan \"saya juga lagi susah\"."
+  },
+  {
+   "type": "p",
+   "text": "Ayat ini membuka pintu yang lebih lebar. Yang diminta tidak hanya memberi, tapi juga mendorong. Kalau tangan kosong, suara dan pengaruh masih bisa dipakai: mengabarkan, mengajak, menghubungkan orang yang butuh dengan orang yang mampu. Diam sama sekali itulah yang dicela."
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang-3"
+  },
+  {
+   "type": "p",
+   "text": "Bagaimana kalau kita sendiri kekurangan, apakah tetap termasuk yang dicela? Tidak harus. Ayat ini sengaja memakai kata \"mendorong\", sehingga orang yang belum mampu memberi pun tetap punya peran. Paling tidak, ia ikut peduli dan mengajak orang yang mampu."
+  },
+  {
+   "type": "p",
+   "text": "Ungkapan \"makanan orang miskin\" juga mengubah cara memandang sedekah. Memberi bukan budi baik yang membuat kita lebih tinggi dari penerimanya. Kita sedang menyerahkan hak yang Allah titipkan lewat tangan kita, jadi tidak ada alasan untuk mengungkitnya."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "",
+   "text": "Kabar kesusahan siapa yang belakangan ini kita dengar, lalu kita diamkan saja?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "",
+   "text": "Kalau tangan belum mampu memberi, suara masih bisa mengajak."
+  },
+  {
+   "type": "p",
+   "text": "Sampai di sini, gambaran pendusta agama terasa jauh dari orang yang taat. Ayat keempat membalik anggapan itu."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 4 dan 5: Celaka bagi Orang yang Salat",
+   "id": "ayat-4-dan-5-celaka-bagi-orang-yang-salat"
+  },
+  {
+   "type": "ayah",
+   "arabic": "فَوَيْلٌ لِّلْمُصَلِّيْنَۙ ﴿٤﴾ الَّذِيْنَ هُمْ عَنْ صَلَاتِهِمْ سَاهُوْنَۙ ﴿٥﴾",
+   "surahNumber": 107,
+   "surahName": "Al-Ma'un",
+   "ayahs": [
+    4,
+    5
+   ],
+   "ref": "QS. Al-Ma'un: 4–5",
+   "translation": "Maka celakalah orang yang salat, (yaitu) orang-orang yang lalai terhadap salatnya,"
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Maka celakalah",
+   "arabic": "فَوَيْلٌ",
+   "text": "ancaman kebinasaan dan kesusahan. Kata \"maka\" di depannya menyambungkan bagian ini dengan tiga ayat sebelumnya, jadi keduanya satu rangkaian."
+  },
+  {
+   "type": "keyword",
+   "term": "Orang yang salat",
+   "arabic": "لِّلْمُصَلِّيْنَ",
+   "text": "orang yang memang biasa salat, tidak meninggalkannya. Ancaman ini ditujukan kepada mereka yang tampak taat."
+  },
+  {
+   "type": "keyword",
+   "term": "Lalai terhadap salatnya",
+   "arabic": "عَنْ صَلَاتِهِمْ سَاهُوْنَ",
+   "text": "lalai karena hati dan pikiran dipenuhi urusan lain. Ayat ini memakai kata \"terhadap\" salat, bukan \"di dalam\" salat. Lalai di dalam salat, misalnya pikiran melayang atau lupa jumlah rakaat, dialami hampir semua orang. Yang dicela adalah lalai terhadap salat itu sendiri: menunda-nunda dari waktunya, mengerjakannya asal selesai, dan tidak peduli pada tujuannya."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Orang seperti yang digambarkan di ayat 1 sampai 3 ternyata bisa juga orang yang beribadah, seperti para penjaga Ka'bah yang diceritakan di Awal Cerita. Ayat ini berlaku pula bagi siapa pun yang salatnya hanya gerakan: rajin saat dilihat orang, longgar saat sendirian. Rasulullah ﷺ pernah menggambarkan salat orang munafik, yaitu orang yang menampakkan iman tapi menyimpan penolakan di hatinya: salat Asar ditunda sampai matahari hampir terbenam, lalu dikerjakan cepat seperti burung mematuk, dengan sedikit sekali mengingat Allah (HR. Muslim dari Anas bin Malik)."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Banyak dari kita salat lima waktu, tapi hidup terasa tidak berubah. Masih gampang marah, masih berat berbagi, masih ringan berkata kasar. Salat terasa seperti absen kehadiran: yang penting tercatat, isinya urusan nanti."
+  },
+  {
+   "type": "p",
+   "text": "Ayat ini menjelaskan sebabnya. Salat yang ditunda sampai mepet, dikerjakan secepat mungkin, dan tidak pernah dipikirkan maknanya memang sulit membekas. Ancaman \"celaka\" di sini tidak dimaksudkan supaya kita berhenti salat. Ancaman itu mengajak salat kita hidup kembali."
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang-4"
+  },
+  {
+   "type": "p",
+   "text": "Bagaimana dengan kita yang sering tidak khusyuk, maksudnya hati tidak hadir penuh saat salat, apakah termasuk yang celaka? Pilihan kata di ayat ini justru menenangkan. Yang dicela adalah lalai terhadap salat, bukan pikiran yang sesekali melayang di dalam salat. Selama kita terus menjaga waktunya dan berusaha memperbaikinya, kita sedang berjalan menjauh dari gambaran ayat ini."
+  },
+  {
+   "type": "p",
+   "text": "Lalu kenapa salat disatukan dengan urusan anak yatim dan orang miskin? Salat adalah permohonan orang lemah kepada Allah Yang Mahakuasa. Orang yang setiap hari meminta kepada Allah tapi menolak permintaan orang lemah belum memahami salatnya sendiri."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "",
+   "text": "Salat mana dalam sehari yang paling sering kita tunda sampai mepet waktu?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "",
+   "text": "Salat yang hidup selalu terlihat di luar sajadah."
+  },
+  {
+   "type": "p",
+   "text": "Kelalaian itu punya teman dekat, yaitu keinginan untuk dilihat."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 6: Ingin Dilihat",
+   "id": "ayat-6"
+  },
+  {
+   "type": "ayah",
+   "arabic": "الَّذِيْنَ هُمْ يُرَاۤءُوْنَۙ ﴿٦﴾",
+   "surahNumber": 107,
+   "surahName": "Al-Ma'un",
+   "ayahs": [
+    6
+   ],
+   "ref": "QS. Al-Ma'un: 6",
+   "translation": "yang berbuat ria,"
+  },
+  {
+   "type": "p",
+   "text": "Ria (يُرَاۤءُوْنَ) artinya berbuat supaya dilihat dan dipuji orang. Salatnya berjalan, sedekahnya keluar, tapi yang dituju adalah penonton. Sifat ini halus sekali. Ia diumpamakan seperti semut hitam yang merayap di malam gelap: nyaris tidak terlihat, bahkan oleh pelakunya sendiri. Karena itu niat perlu sering diperiksa."
+  },
+  {
+   "type": "p",
+   "text": "Tapi takut ria jangan sampai membuat kita berhenti berbuat baik. Kalau sebuah amal dikerjakan karena Allah, lalu orang lain kebetulan tahu dan kita merasa senang, itu tidak termasuk ria. Yang perlu dijaga adalah arah niat sejak awal. Di zaman serba unggah, ayat ini terasa makin dekat: tidak setiap kebaikan perlu ditonton."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 7: Bantuan Sekecil Timba",
+   "id": "ayat-7"
+  },
+  {
+   "type": "ayah",
+   "arabic": "وَيَمْنَعُوْنَ الْمَاعُوْنَ ﴿٧﴾",
+   "surahNumber": 107,
+   "surahName": "Al-Ma'un",
+   "ayahs": [
+    7
+   ],
+   "ref": "QS. Al-Ma'un: 7",
+   "translation": "dan enggan (memberikan) bantuan."
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Enggan",
+   "arabic": "وَيَمْنَعُوْنَ",
+   "text": "menahan, tidak mau memberikan atau meminjamkan."
+  },
+  {
+   "type": "keyword",
+   "term": "Bantuan",
+   "arabic": "الْمَاعُوْنَ",
+   "text": "barang atau bantuan kecil yang dibutuhkan sehari-hari. Di masa Rasulullah ﷺ, para sahabat menganggapnya seperti meminjamkan timba dan periuk (HR. Abu Dawud dari Ibnu Mas'ud). Ada juga yang memaknainya zakat, yaitu bagian harta yang wajib diberikan kepada yang berhak. Benang merahnya sama: sesuatu yang kecil bagi pemberi, tapi besar artinya bagi yang butuh."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Ayat penutup ini melengkapi gambaran orang yang salat tapi lalai dan ingin dilihat. Bukti luarnya sederhana: barang yang akan kembali utuh pun tidak mau dipinjamkan. Kalau yang sekecil itu ditahan, apalagi yang lebih besar seperti zakat dan sedekah."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Bantuan kecil sering terasa lebih berat daripada sedekah besar. Sedekah besar bisa dijadwalkan. Bantuan kecil datang tiba-tiba: tetangga mau pinjam tangga, teman kos minta sedikit gula, rekan kerja butuh pulpen. Kita menimbang-nimbang, takut barangnya rusak, malas repot, lalu menjawab \"lagi dipakai\"."
+  },
+  {
+   "type": "p",
+   "text": "Surat ini ditutup dengan hal sekecil itu karena di situ hati terlihat. Orang yang ringan meminjamkan timba biasanya ringan juga menolong dalam hal besar. Orang yang menahan timba sulit diharapkan melepas yang lebih berharga."
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang-5"
+  },
+  {
+   "type": "p",
+   "text": "Kenapa barang sekecil itu sampai disebut di Al-Qur'an? Karena yang diukur adalah sikap hati, tidak harga barangnya. Menolak yang remeh menunjukkan hati yang sudah keras. Ini juga menjawab kekhawatiran soal barang yang rusak atau sedang dipakai: menolak karena alasan yang nyata berbeda dengan hati yang berat melepas hal remeh."
+  },
+  {
+   "type": "p",
+   "text": "Ayat ini juga mengikat seluruh surat. Salat yang lalai dan ingin dilihat akhirnya terbukti dari tangan yang menahan bantuan kecil, sama seperti di bagian awal pendustaan agama terbukti dari anak yatim yang didorong pergi."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "",
+   "text": "Barang apa di rumah kita yang paling sering kita tolak untuk dipinjamkan?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "",
+   "text": "Hati yang lapang terlihat dari timba yang ringan dipinjamkan."
+  },
+  {
+   "type": "p",
+   "text": "Pesan Al-Ma'un paling terasa dalam urusan kecil sehari-hari. Tiga langkah berikut bisa dimulai dari rumah sendiri."
+  },
+  {
+   "type": "h3",
+   "text": "Bawa ke Hidup",
+   "id": "bawa-ke-hidup"
+  },
+  {
+   "type": "li",
+   "n": 1,
+   "text": "Jawab yang lemah dengan lembut. Setiap kali ada yang meminta tolong, terutama orang yang tidak bisa membalas, jawab dengan nada yang baik. Kalau belum bisa membantu, menolak dengan sopan jauh berbeda dari menghardik yang dicela ayat 2."
+  },
+  {
+   "type": "li",
+   "n": 2,
+   "text": "Jadilah pendorong. Kalau belum bisa memberi, teruskan kabar kesusahan orang kepada yang mampu, atau ajak satu dua orang ikut membantu. Itu sudah termasuk mendorong yang disebut ayat 3."
+  },
+  {
+   "type": "li",
+   "n": 3,
+   "text": "Sambungkan salat dengan tangan. Pilih satu salat setiap hari untuk dikerjakan di awal waktu dengan pelan. Sesudahnya, lakukan satu bantuan kecil hari itu: meminjamkan barang, mengantar, atau berbagi makanan."
+  },
+  {
+   "type": "h2",
+   "text": "Penutup",
+   "num": 5,
+   "id": "penutup"
+  },
+  {
+   "type": "p",
+   "text": "Kembali ke bel pintu saat Magrib tadi. Senter yang dipinjamkan dan sajadah yang menunggu sebentar tidak sedang berebut tempat. Dalam cara pandang Al-Ma'un, meminjamkan senter itu adalah bagian dari salat yang hidup."
+  },
+  {
+   "type": "p",
+   "text": "Surat ini dibuka dengan pertanyaan tentang orang yang mendustakan agama dan ditutup dengan bantuan sekecil timba. Di antara keduanya, kita diperlihatkan bahwa agama tidak cukup diucapkan dan tidak cukup dikerjakan sebagai gerakan. Ia harus sampai ke anak yatim, orang miskin, dan tetangga sebelah rumah."
+  },
+  {
+   "type": "p",
+   "text": "Semoga salat kita membuat tangan ringan menolong, dan semoga Allah menjaga kita dari ibadah yang hanya tampak di luar."
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "",
+   "text": "Agama yang benar dimulai di sajadah dan terbukti di depan pintu rumah."
+  }
+ ],
+ "source": {
+  "fileId": "1a6yupkxGwN5_n2u840S62GutVMA0At35",
+  "fileName": "Inspirasi_Quran_Al-Maun.docx",
+  "modifiedTime": "2026-11-29T04:23:23.967Z",
+  "updatedAt": "2026-11-29T04:23:23.967Z"
+ }
+}
