@@ -1,4 +1,5 @@
 import { SuratSearch } from '@/components/Client';
+import { juzOf } from '@/lib/juz';
 import { getAudio, getDocs, getSurah, getVideos } from '@/lib/content';
 
 export default function Home() {
@@ -7,6 +8,7 @@ export default function Home() {
     return {
       slug: d.slug,
       number: d.number,
+      juz: juzOf(d.number),
       name: s.name,
       arabic: s.arabic,
       meaning: s.meaning,

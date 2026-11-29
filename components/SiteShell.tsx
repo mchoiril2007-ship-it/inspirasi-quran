@@ -7,8 +7,9 @@ import { usePathname, useRouter } from 'next/navigation';
 import { AudioProvider } from './AudioContext';
 import { ShareButton } from './Share';
 import { matchSurat } from '@/lib/search';
+import { groupByJuz } from '@/lib/juz';
 
-export type NavItem = { slug: string; number: number; name: string; arabic: string; meaning?: string; aliases?: string[]; tagline?: string };
+export type NavItem = { slug: string; number: number; name: string; arabic: string; meaning?: string; aliases?: string[]; tagline?: string; juz?: number };
 
 const nb = (s: string) => s.replace(/-/g, '‑');
 
@@ -18,7 +19,7 @@ export default function SiteShell({ items, children }: { items: NavItem[]; child
   const [panel, setPanel] = useState<null | 'surat' | 'menu'>(null);
   const [q, setQ] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const [anchorRight, setAnchorRight] = useState(8);
   const activeSlug = pathname.startsWith('/surat/') ? pathname.split('/')[2] : null;
@@ -60,6 +61,7 @@ export default function SiteShell({ items, children }: { items: NavItem[]; child
   }, [panel]);
 
   const results = useMemo(() => matchSurat(items, q), [q, items]);
+  const groups = useMemo(() => groupByJuz(results), [results]);
 
   const toggle = (p: 'surat' | 'menu') => {
     if (p === 'surat') {
@@ -123,16 +125,23 @@ export default function SiteShell({ items, children }: { items: NavItem[]; child
               />
             </div>
             {results.length ? (
-              <ul className="sp-list" ref={listRef}>
-                {results.map((it) => (
-                  <li key={it.slug}>
-                    <Link href={`/surat/${it.slug}`} className="sp-row" aria-current={it.slug === activeSlug ? 'page' : undefined}>
-                      <span className="sp-num">{it.number}</span>
-                      <span className="sp-name">{nb(it.name)}</span>
-                    </Link>
-                  </li>
+              <div className="sp-list" ref={listRef}>
+                {groups.map((g) => (
+                  <section key={g.juz} className="sp-group" aria-label={`Juz ${g.juz}`}>
+                    <h3 className="sp-juz">JUZ {g.juz}</h3>
+                    <ul>
+                      {g.items.map((it) => (
+                        <li key={it.slug}>
+                          <Link href={`/surat/${it.slug}`} className="sp-row" aria-current={it.slug === activeSlug ? 'page' : undefined}>
+                            <span className="sp-num">{it.number}</span>
+                            <span className="sp-name">{nb(it.name)}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </ul>
+              </div>
             ) : (
               <p className="sp-empty">Surat ini belum tersedia.</p>
             )}

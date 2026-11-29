@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import SubscribeForm from '@/components/SubscribeForm';
+import { juzOf } from '@/lib/juz';
 import SiteShell from '@/components/SiteShell';
 import { SITE_URL, getDocs, getSurah } from '@/lib/content';
 import './globals.css';
@@ -36,7 +37,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const navItems = getDocs().map((d) => {
     const su = getSurah(d.slug);
-    return { slug: d.slug, number: d.number, name: su?.name || d.name, arabic: su?.arabic || '', meaning: su?.meaning || '', aliases: su?.aliases || [], tagline: d.tagline || '' };
+    return { slug: d.slug, number: d.number, name: su?.name || d.name, arabic: su?.arabic || '', meaning: su?.meaning || '', aliases: su?.aliases || [], tagline: d.tagline || '', juz: juzOf(d.number) };
   });
   return (
     <html lang="id">

@@ -44,12 +44,31 @@ export function ReadingProgress() {
   return <div ref={ref} className="progress" aria-hidden="true" />;
 }
 
-type CardItem = { slug: string; number: number; name: string; arabic: string; meaning: string; ayat: number; place: string; tagline: string; aliases: string[]; hasVideo: boolean; hasAudio: boolean };
+type CardItem = { slug: string; number: number; juz: number; name: string; arabic: string; meaning: string; ayat: number; place: string; tagline: string; aliases: string[]; hasVideo: boolean; hasAudio: boolean };
 
 export function SuratSearch({ items }: { items: CardItem[] }) {
   const rail = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
-  const list = items;
+  const [juz, setJuz] = useState<number | null>(null);
+  const [menu, setMenu] = useState(false);
+  const juzList = useMemo(() => [...new Set(items.map((i) => i.juz))].sort((a, b) => a - b), [items]);
+  const list = useMemo(() => (juz === null ? items : items.filter((i) => i.juz === juz)), [items, juz]);
+  const filterRef = useRef<HTMLDivElement>(null);
+
+  // Tutup dropdown: ketuk di luar atau tekan Esc
+  useEffect(() => {
+    if (!menu) return;
+    const out = (e: Event) => {
+      if (!filterRef.current?.contains(e.target as Node)) setMenu(false);
+    };
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
+    document.addEventListener('pointerdown', out);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('pointerdown', out);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [menu]);
 
   const updateEdge = () => {
     const r = rail.current;
@@ -58,7 +77,7 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
   };
   useEffect(() => {
     updateEdge();
-    rail.current?.scrollTo({ left: 0 });
+    rail.current?.scrollTo({ left: 0, behavior: 'instant' as ScrollBehavior });
   }, [list]);
   const slide = (dir: number) => {
     const r = rail.current;
@@ -74,6 +93,37 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
         <h2 id="shelf-title" className="shelf-title wrap">
           <b>Surat tersedia.</b> Geser, pilih, lalu mulai memahami.
         </h2>
+        <div className="juz-filter wrap" ref={filterRef}>
+          <button type="button" className="juz-btn" onClick={() => setMenu((m) => !m)} aria-haspopup="listbox" aria-expanded={menu}>
+            {juz === null ? 'Semua Juz' : `Juz ${juz}`}
+            <svg className={`juz-chev${menu ? ' up' : ''}`} width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" />
+            </svg>
+          </button>
+          {menu ? (
+            <ul className="juz-menu" role="listbox" aria-label="Pilih juz">
+              {[null, ...juzList].map((j) => (
+                <li key={j ?? 'semua'} role="option" aria-selected={juz === j}>
+                  <button
+                    type="button"
+                    className="juz-opt"
+                    onClick={() => {
+                      setJuz(j);
+                      setMenu(false);
+                    }}
+                  >
+                    <span>{j === null ? 'Semua Juz' : `Juz ${j}`}</span>
+                    {juz === j ? (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    ) : null}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
         {list.length ? (
           <>
             <div className="shelf-rail" ref={rail} onScroll={updateEdge}>
