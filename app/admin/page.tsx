@@ -18,6 +18,7 @@ export default function Admin() {
   const [busy, setBusy] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [removing, setRemoving] = useState('');
+  const [savingS, setSavingS] = useState('');
 
   async function load(password: string) {
     setBusy(true);
@@ -70,6 +71,26 @@ export default function Admin() {
 
   const rows: Row[] = data.subscribers?.rows || [];
   const comments: { id: string; time: string; slug: string; name: string; text: string }[] = data.comments?.comments || [];
+  type Sg = { id: string; time: string; name: string; contact: string; type: string; text: string; status: string };
+  const sugg: Sg[] = data.suggestions?.suggestions || [];
+  const baru = sugg.filter((x) => x.status === 'Baru').length;
+  async function saranOp(x: Sg, op: 'status' | 'delete', status?: string) {
+    if (op === 'delete' && !window.confirm(`Hapus saran${x.name ? ` dari "${x.name}"` : ''}? Saran hilang permanen dan tidak bisa dikembalikan.`)) return;
+    setSavingS(x.id);
+    try {
+      const r = await fetch('/api/admin/saran', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, id: x.id, op, status }) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error);
+      setData((cur: any) => {
+        const list = cur.suggestions.suggestions;
+        return { ...cur, suggestions: { ...cur.suggestions, total: op === 'delete' ? Math.max(0, (cur.suggestions.total || 1) - 1) : cur.suggestions.total, suggestions: op === 'delete' ? list.filter((y: Sg) => y.id !== x.id) : list.map((y: Sg) => (y.id === x.id ? { ...y, status } : y)) } };
+      });
+    } catch (e: any) {
+      window.alert(e.message || 'Gagal menyimpan. Coba lagi.');
+    } finally {
+      setSavingS('');
+    }
+  }
   const nameOf = (slug: string) => data.docs.find((d: any) => d.slug === slug)?.name || slug;
   async function removeComment(c: { id: string; name: string }) {
     if (!window.confirm(`Hapus komentar dari "${c.name}"? Komentar langsung hilang dari web dan tidak bisa dikembalikan.`)) return;
@@ -98,6 +119,9 @@ export default function Admin() {
   return (
     <div className="wrap admin">
       <h1>Admin Quran Inspiration</h1>
+      <a className={`saran-pill${baru ? ' has' : ''}`} href="#saran">
+        {baru ? `${baru} saran baru` : 'Tidak ada saran baru'}
+      </a>
       <div className="stats">
         <div className="stat">
           <b>{rows.length}</b>
@@ -163,6 +187,35 @@ export default function Admin() {
             ) : null}
           </tbody>
         </table>
+      </div>
+
+      <h2 id="saran">
+        Saran ({data.suggestions?.total ?? sugg.length}){baru ? ` · ${baru} baru` : ''}
+      </h2>
+      {data.suggestions?.ok === false ? <p className="form-msg err">Saran belum bisa dimuat. {data.suggestions.error || ''}</p> : null}
+      <div className="list">
+        {sugg.map((x) => (
+          <div className={`sr-admin-item${x.status === 'Baru' ? ' baru' : ''}`} key={x.id}>
+            <div className="sr-admin-meta">
+              <span>{dt(x.time)}</span>
+              <b>{x.name || 'Tanpa nama'}</b>
+              <span>{x.contact || 'Tanpa kontak'}</span>
+              <span className="sr-type">{x.type}</span>
+            </div>
+            <p className="sr-admin-text">{x.text}</p>
+            <div className="sr-admin-actions">
+              <select className="sr-status" aria-label="Status saran" value={x.status} disabled={savingS === x.id} onChange={(e) => saranOp(x, 'status', e.target.value)}>
+                <option>Baru</option>
+                <option>Sudah dibaca</option>
+                <option>Sudah ditanggapi</option>
+              </select>
+              <button className="cm-del" onClick={() => saranOp(x, 'delete')} disabled={savingS === x.id}>
+                Hapus
+              </button>
+            </div>
+          </div>
+        ))}
+        {data.suggestions?.ok !== false && !sugg.length ? <div className="row">Belum ada saran.</div> : null}
       </div>
 
       <h2>Komentar ({data.comments?.total ?? comments.length})</h2>

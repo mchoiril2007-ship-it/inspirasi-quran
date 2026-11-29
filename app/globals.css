@@ -568,3 +568,31 @@ body.has-mini { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 .cm-del { flex: none; font: inherit; font-size: 14px; font-weight: 600; color: #b3261e; background: transparent; border: 1px solid #e6b8b4; border-radius: 999px; padding: 6px 16px; cursor: pointer; }
 .cm-del:hover { background: #fdecea; }
 .cm-del:disabled { opacity: .5; cursor: default; }
+
+/* ===== Kirim Saran ===== */
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.footer-saran { font-size: 13px; color: var(--text-2); }
+.footer-saran:hover { color: var(--teal); text-decoration: none; }
+.saran-page { padding-top: 44px; padding-bottom: 20px; }
+.sr-title { font-family: var(--font-display); font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 12px; color: var(--text); }
+.sr-lead { font-size: 19px; color: var(--text-2); line-height: 1.45; margin: 0 0 28px; letter-spacing: -0.01em; }
+.sr-opt { font-weight: 400; color: var(--text-3); }
+.sr-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+.sr-done { text-align: center; padding: 36px 20px 30px; background: var(--teal-soft); border-radius: 22px; }
+.sr-check { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #1c3f8f; color: #fff; margin-bottom: 14px; }
+.sr-done p { margin: 0; font-size: 19px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+
+/* Admin: saran */
+.saran-pill { display: inline-block; margin: -8px 0 6px; padding: 5px 14px; border-radius: 999px; background: var(--teal-soft); color: #1c3f8f; font-size: 14px; font-weight: 600; }
+.saran-pill.has { background: #1c3f8f; color: #fff; }
+.saran-pill:hover { text-decoration: none; }
+.sr-admin-item { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.sr-admin-item:last-child { border-bottom: 0; }
+.sr-admin-item.baru { background: color-mix(in srgb, var(--teal-soft) 70%, transparent); }
+.sr-admin-meta { font-size: 13px; color: var(--text-3); display: flex; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 4px; }
+.sr-admin-meta b { color: var(--text); }
+.sr-type { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--bg-alt); color: var(--text-2); font-size: 12px; font-weight: 600; }
+.sr-admin-text { margin: 4px 0 10px; white-space: pre-line; overflow-wrap: anywhere; font-size: 15px; }
+.sr-admin-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sr-status { font: inherit; font-size: 14px; font-weight: 600; color: #1c3f8f; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+@media (prefers-color-scheme: dark) { .sr-check { background: #2a55b0; } .saran-pill { color: #8ea3d6; } .saran-pill.has { background: #2a55b0; color: #fff; } .sr-status { color: #8ea3d6; } }

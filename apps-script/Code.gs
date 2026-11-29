@@ -16,6 +16,10 @@
  *  GET  ?key=..&action=allComments        -> semua komentar (untuk halaman admin)
  *  POST {key, action:'addComment', slug, name, text, ipHash}  -> tambah komentar (langsung tampil)
  *  POST {key, action:'deleteComment', id}  -> hapus komentar
+ *  POST {key, action:'addSuggestion', name, contact, type, text, ipHash}  -> simpan saran (hanya terlihat di admin)
+ *  GET  ?key=..&action=allSuggestions     -> semua saran (untuk halaman admin)
+ *  POST {key, action:'setSuggestionStatus', id, status}  -> Baru / Sudah dibaca / Sudah ditanggapi
+ *  POST {key, action:'deleteSuggestion', id}  -> hapus saran
  */
 
 var KEY = 'GANTI_DENGAN_KUNCI_RAHASIA';
@@ -64,6 +68,14 @@ function handle_(p) {
         return json_(addComment_(p));
       case 'deleteComment':
         return json_(deleteComment_(p.id));
+      case 'addSuggestion':
+        return json_(addSuggestion_(p));
+      case 'allSuggestions':
+        return json_(allSuggestions_());
+      case 'setSuggestionStatus':
+        return json_(setSuggestionStatus_(p.id, p.status));
+      case 'deleteSuggestion':
+        return json_(deleteSuggestion_(p.id));
       case 'uploadAudio':
         return json_(uploadAudio_(p.name, p.base64));
       default:
@@ -367,6 +379,110 @@ function deleteComment_(id) {
   lock.waitLock(20000);
   try {
     var sh = commentsSheet_();
+    var ids = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).getValues();
+    for (var i = ids.length - 1; i >= 1; i--) {
+      if (String(ids[i][0]) === id) {
+        sh.deleteRow(i + 1);
+        return { ok: true };
+      }
+    }
+    return { ok: true, missing: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ---------- Saran (lembar "Saran" pada Google Sheet yang sama; tidak pernah ditampilkan ke publik) ----------
+var SARAN_TYPES = ['Surat berikutnya', 'Tampilan', 'Isi', 'Lainnya'];
+var SARAN_STATUS = ['Baru', 'Sudah dibaca', 'Sudah ditanggapi'];
+
+function suggestionsSheet_() {
+  var ss = sheet_().getParent();
+  var sh = ss.getSheetByName('Saran');
+  if (!sh) {
+    sh = ss.insertSheet('Saran');
+    sh.appendRow(['ID', 'Waktu', 'Nama', 'Kontak', 'Jenis', 'Saran', 'Status']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function allSuggestions_() {
+  var values = suggestionsSheet_().getDataRange().getValues();
+  var out = [];
+  for (var i = 1; i < values.length; i++) {
+    var r = values[i];
+    if (!r[0]) continue;
+    out.push({ id: String(r[0]), time: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), name: String(r[2]), contact: String(r[3]), type: String(r[4]), text: String(r[5]), status: String(r[6] || 'Baru') });
+  }
+  out.sort(function (a, b) {
+    return a.time < b.time ? 1 : a.time > b.time ? -1 : 0;
+  });
+  return { ok: true, total: out.length, suggestions: out.slice(0, 500) };
+}
+
+function addSuggestion_(p) {
+  var one = function (v, n) {
+    return String(v || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  };
+  var name = one(p.name, 60);
+  var contact = one(p.contact, 100);
+  var type = SARAN_TYPES.indexOf(p.type) >= 0 ? p.type : 'Lainnya';
+  var text = String(p.text || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 2000);
+  if (!text) return { ok: false, error: 'Saran wajib diisi' };
+  var cache = CacheService.getScriptCache();
+  var rk = 'rs:' + String(p.ipHash || 'x').slice(0, 64);
+  var now = Date.now();
+  var hist = [];
+  try {
+    hist = JSON.parse(cache.get(rk) || '[]').filter(function (t) {
+      return now - t < 60000;
+    });
+  } catch (e) {
+    hist = [];
+  }
+  if (hist.length >= 3) return { ok: false, error: 'Terlalu cepat. Tunggu sebentar lalu kirim lagi.', limited: true };
+  hist.push(now);
+  cache.put(rk, JSON.stringify(hist), 90);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var safe = function (v) {
+      return /^[=+\-@]/.test(v) ? "'" + v : v;
+    };
+    var id = Utilities.getUuid();
+    suggestionsSheet_().appendRow([id, new Date(), safe(name), safe(contact), type, safe(text), 'Baru']);
+    return { ok: true, id: id };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function setSuggestionStatus_(id, status) {
+  if (!/^[a-f0-9\-]{36}$/.test(id || '') || SARAN_STATUS.indexOf(status) < 0) return { ok: false, error: 'Data tidak valid' };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = suggestionsSheet_();
+    var ids = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).getValues();
+    for (var i = 1; i < ids.length; i++) {
+      if (String(ids[i][0]) === id) {
+        sh.getRange(i + 1, 7).setValue(status);
+        return { ok: true };
+      }
+    }
+    return { ok: false, error: 'Saran tidak ditemukan' };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function deleteSuggestion_(id) {
+  if (!/^[a-f0-9\-]{36}$/.test(id || '')) return { ok: false, error: 'ID tidak valid' };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = suggestionsSheet_();
     var ids = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).getValues();
     for (var i = ids.length - 1; i >= 1; i--) {
       if (String(ids[i][0]) === id) {

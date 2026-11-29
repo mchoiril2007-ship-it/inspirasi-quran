@@ -154,6 +154,11 @@ export default function SiteShell({ items, children }: { items: NavItem[]; child
                   </ShareButton>
                 </li>
                 <li>
+                  <Link href="/saran" className="menu-big" aria-current={pathname === '/saran' ? 'page' : undefined}>
+                    Kirim Saran
+                  </Link>
+                </li>
+                <li>
                   <button className="menu-big" onClick={goSubscribe}>
                     Langganan
                   </button>

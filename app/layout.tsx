@@ -57,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   Q
                 </span>
               </a>
+              <div className="footer-links">
               <a href="https://www.instagram.com/quran.insp/" target="_blank" rel="noopener noreferrer" className="footer-ig">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -65,6 +66,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </svg>
                 Ikuti di Instagram @quran.insp
               </a>
+              <a href="/saran" className="footer-saran">
+                Kirim saran
+              </a>
+            </div>
               <p className="footer-copy">© 2026 Quran Inspiration</p>
             </div>
           </footer>

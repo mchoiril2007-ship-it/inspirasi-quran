@@ -39,6 +39,15 @@ export async function POST(req: Request) {
     }
   }
 
+  let suggestions: any = { ok: false, suggestions: [] };
+  if (bridgeConfig()) {
+    try {
+      suggestions = await bridgeCall({ action: 'allSuggestions' });
+    } catch (e: any) {
+      suggestions = { ok: false, error: e.message, suggestions: [] };
+    }
+  }
+
   const owner = process.env.VERCEL_GIT_REPO_OWNER;
   const repo = process.env.VERCEL_GIT_REPO_SLUG;
   let status: any = null;
@@ -54,6 +63,7 @@ export async function POST(req: Request) {
     ok: true,
     subscribers,
     comments,
+    suggestions,
     status,
     repo: owner && repo ? `${owner}/${repo}` : null,
     channel: vd.channel,
