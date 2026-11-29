@@ -744,3 +744,15 @@ body.has-mini { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 .tema-seg { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text) 9%, var(--bg)); }
 .tema-opt { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--text-2); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .tema-opt[aria-checked='true'] { background: var(--bg); color: var(--teal); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+/* Samsung Internet: mode gelap paksa mengubah warna gradasi (teks judul/logo jadi biru tua dan tak terbaca).
+   Khusus browser ini dipakai warna solid, yang ikut diterangkan dengan benar. */
+:root[data-sb] .hero-title, :root[data-sb] .brand-mark { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: #1c3f8f; }
+@media (prefers-color-scheme: dark) {
+  :root[data-sb]:not([data-tema='terang']) .hero-title, :root[data-sb]:not([data-tema='terang']) .brand-mark { color: #a9c4ff; }
+  :root[data-sb]:not([data-tema='terang']) { --btn: #2a55b0; --btn-hover: #1c3f8f; --on-btn: #ffffff; }
+  :root[data-sb]:not([data-tema='terang']) .cm-send, :root[data-sb]:not([data-tema='terang']) .sr-check, :root[data-sb]:not([data-tema='terang']) .saran-pill.has { background: #2a55b0; color: #fff; }
+}
+:root[data-sb][data-tema='gelap'] .hero-title, :root[data-sb][data-tema='gelap'] .brand-mark { color: #a9c4ff; }
+:root[data-sb][data-tema='gelap'] { --btn: #2a55b0; --btn-hover: #1c3f8f; --on-btn: #ffffff; }
+:root[data-sb][data-tema='gelap'] .cm-send, :root[data-sb][data-tema='gelap'] .sr-check, :root[data-sb][data-tema='gelap'] .saran-pill.has { background: #2a55b0; color: #fff; }

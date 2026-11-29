@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
-        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('qi-tema');if(t==='terang'||t==='gelap')document.documentElement.dataset.tema=t}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('qi-tema');if(t==='terang'||t==='gelap')document.documentElement.dataset.tema=t}catch(e){}try{if(/SamsungBrowser/i.test(navigator.userAgent))document.documentElement.dataset.sb='1'}catch(e){}" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
