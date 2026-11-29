@@ -40,9 +40,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return { slug: d.slug, number: d.number, name: su?.name || d.name, arabic: su?.arabic || '', meaning: su?.meaning || '', aliases: su?.aliases || [], tagline: d.tagline || '', juz: juzOf(d.number) };
   });
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('qi-tema');if(t==='terang'||t==='gelap')document.documentElement.dataset.tema=t}catch(e){}" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}

@@ -8,6 +8,7 @@ import { AudioProvider } from './AudioContext';
 import { ShareButton } from './Share';
 import { matchSurat } from '@/lib/search';
 import { groupByJuz } from '@/lib/juz';
+import ThemeSwitch from './ThemeSwitch';
 
 export type NavItem = { slug: string; number: number; name: string; arabic: string; meaning?: string; aliases?: string[]; tagline?: string; juz?: number };
 
@@ -173,6 +174,7 @@ export default function SiteShell({ items, children }: { items: NavItem[]; child
                   </button>
                 </li>
               </ul>
+              <ThemeSwitch />
             </div>
           </nav>
         ) : null}
