@@ -141,37 +141,18 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
         </>
       ) : null}
 
-      {r.hubungan ? (
+      {r.emasAyat.length ? (
         <>
-          <h2 className="rk-h2">Sebelum dan sesudahnya</h2>
-          {r.hubungan.tipe === 'satu' ? (
-            <div className="rk-kartu">
-              <p className="rk-hub-teks">{r.hubungan.teks}</p>
-            </div>
-          ) : (
-            <div className="rk-hub">
-              {[
-                { k: r.hubungan.sebelum, label: '‹ SEBELUMNYA', cls: 'sebelum' },
-                { k: r.hubungan.sesudah, label: 'SESUDAHNYA ›', cls: 'sesudah' },
-              ].map(({ k, label, cls }) =>
-                k ? (
-                  k.slug ? (
-                    <Link key={cls} href={`/surat/${k.slug}`} className={`rk-kartu rk-hub-kartu ${cls}`}>
-                      <span className="rk-label">{label}</span>
-                      <b>{k.nama}</b>
-                      <span className="rk-hub-teks">{k.teks}</span>
-                    </Link>
-                  ) : (
-                    <div key={cls} className={`rk-kartu rk-hub-kartu ${cls}`}>
-                      <span className="rk-label">{label}</span>
-                      <b>{k.nama}</b>
-                      <span className="rk-hub-teks">{k.teks}</span>
-                    </div>
-                  )
-                ) : null,
-              )}
-            </div>
-          )}
+          <h2 className="rk-h2">Kalimat emas tiap ayat</h2>
+          <ul className="rk-emas-list">
+            {r.emasAyat.map((e, i) => (
+              <li key={i} className="rk-emas-ayat">
+                <span className="rk-emas-label">{e.ayat ? `Kalimat emas · Ayat ${e.ayat}` : 'Kalimat emas'}</span>
+                <p>{e.teks}</p>
+                {e.judul ? <span className="rk-emas-judul">{e.judul}</span> : null}
+              </li>
+            ))}
+          </ul>
         </>
       ) : null}
 

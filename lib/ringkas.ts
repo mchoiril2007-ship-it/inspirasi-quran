@@ -12,12 +12,12 @@ export type WarnaBenang = 'ungu' | 'jingga' | 'merah' | 'hijau';
 export type PetaBagian = { judul: string; ayat: string; gaya: Gaya; isi: { ayat: string; teks: string }[] };
 export type PetaBenang = { warna: WarnaBenang; dari: string; ke: string; teks: string };
 export type PetaData = { ayatKunci?: { ayat: number | string; arab: string; terjemahan: string }; bagian: PetaBagian[]; benang: PetaBenang[] };
-export type Kartu = { nama: string; slug: string | null; teks: string };
+export type EmasAyat = { ayat: string; judul: string; teks: string };
 export type Ringkas = {
   inti: string[];
   ayatKunci: { ayat: string; arab: string; terjemahan: string } | null;
   peta: { tipe: 'data'; data: PetaData } | { tipe: 'gambar'; gambar: { src: string; alt: string; width: number; height: number }; keterangan: string } | null;
-  hubungan: { tipe: 'dua'; sebelum: Kartu | null; sesudah: Kartu | null } | { tipe: 'satu'; teks: string } | null;
+  emasAyat: EmasAyat[];
   penutup: string[];
   kalimatEmas: string | null;
 };
@@ -46,17 +46,7 @@ function bacaPeta(slug: string): PetaData | null {
   }
 }
 
-const adaNaskah = (slug: string) => fs.existsSync(path.join(ROOT, 'content', 'surat', `${slug}.json`));
-
-function kalimat(teks: string): string[] {
-  return teks.split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z“"(‘])/).map((s) => s.trim()).filter(Boolean);
-}
-
-function kartuSurat(nomor: number, teks: string): Kartu | null {
-  const s = (SURAH as any[]).find((x) => x.number === nomor);
-  if (!s) return null;
-  return { nama: s.name, slug: adaNaskah(s.slug) ? s.slug : null, teks };
-}
+const HEAD_AYAT = /^Ayat\s+(\d+)(?:\s*(?:-|–|sampai|dan)\s*(\d+))?(?:\s*\([^)]*\))?\s*:\s*(.+)$/i;
 
 /** Bagian-bagian naskah menurut judul h2: kembalikan blok di antara h2 dengan judul tertentu dan h2 berikutnya. */
 function bagianH2(blocks: Doc['blocks'], judul: string) {
@@ -95,26 +85,15 @@ export function buatRingkas(doc: Doc): Ringkas | null {
     }
   }
 
-  // Sebelum dan sesudah: semua p sesudah h3 "Hubungan dengan Surat Sebelum dan Sesudah" sampai heading berikutnya
-  let hubungan: Ringkas['hubungan'] = null;
-  const hi = B.findIndex((b) => b.type === 'h3' && norm(b.text).startsWith('hubungan dengan surat sebelum dan sesudah'));
-  if (hi >= 0) {
-    const ps: string[] = [];
-    for (let j = hi + 1; j < B.length && B[j].type !== 'h2' && B[j].type !== 'h3'; j++) if (B[j].type === 'p') ps.push((B[j] as any).text);
-    const semua = ps.join(' ').replace(/\s+/g, ' ').trim();
-    if (semua) {
-      const ks = kalimat(semua);
-      let idx = ks.findIndex((k, n) => n > 0 && /^(surat\s+)?sesudahnya\b/i.test(k));
-      if (idx < 0) idx = ks.findIndex((k, n) => n > 0 && /sesudahnya/i.test(k));
-      const awalSesudah = ks.length && /^(surat\s+)?sesudahnya\b/i.test(ks[0]); // tidak ada surat sebelumnya
-      if (awalSesudah) hubungan = { tipe: 'dua', sebelum: null, sesudah: kartuSurat(doc.number + 1, semua) };
-      else if (idx > 0) {
-        const a = ks.slice(0, idx).join(' ');
-        const b = ks.slice(idx).join(' ');
-        hubungan = { tipe: 'dua', sebelum: kartuSurat(doc.number - 1, a), sesudah: kartuSurat(doc.number + 1, b) };
-        if (!hubungan.sebelum && !hubungan.sesudah) hubungan = { tipe: 'satu', teks: semua };
-      } else if (doc.number >= 114) hubungan = { tipe: 'dua', sebelum: kartuSurat(doc.number - 1, semua), sesudah: null }; // surat terakhir: tidak ada surat sesudahnya
-      else hubungan = { tipe: 'satu', teks: semua };
+  // Kalimat emas tiap ayat/sekumpulan ayat: callout 'golden' di dalam Bedah Surat, diberi nomor ayat dari judul ayat di atasnya
+  const emasAyat: EmasAyat[] = [];
+  let ayatSkrg: { ayat: string; judul: string } | null = null;
+  for (const b of bagianH2(B, 'Bedah Surat')) {
+    if (b.type === 'h3') {
+      const m = b.text.match(HEAD_AYAT);
+      if (m) ayatSkrg = { ayat: m[2] && +m[2] !== +m[1] ? `${m[1]}–${m[2]}` : m[1], judul: m[3].trim() };
+    } else if (b.type === 'callout' && b.variant === 'golden' && b.text.trim()) {
+      emasAyat.push({ ayat: ayatSkrg?.ayat ?? '', judul: ayatSkrg?.judul ?? '', teks: b.text.trim() });
     }
   }
 
@@ -123,7 +102,7 @@ export function buatRingkas(doc: Doc): Ringkas | null {
     inti,
     ayatKunci: k ? { ayat: String(k.ayat), arab: k.arab, terjemahan: k.terjemahan } : null,
     peta,
-    hubungan,
+    emasAyat,
     penutup,
     kalimatEmas: emas ? String(emas.text).trim() : null,
   };

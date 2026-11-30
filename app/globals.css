@@ -807,19 +807,12 @@ body.has-mini { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 .rk-gambar { margin: 0; }
 .rk-gambar img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
 .rk-gambar figcaption { margin-top: 12px; color: var(--text-2); font-size: 16px; line-height: 1.6; }
-.rk-hub { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.rk-hub-kartu { display: flex; flex-direction: column; gap: 6px; color: var(--text); }
-a.rk-hub-kartu:hover { text-decoration: none; border-color: var(--teal); }
-.rk-hub-kartu b { font-family: var(--font-display); font-size: 20px; letter-spacing: -0.015em; line-height: 1.25; }
-.rk-hub-teks { font-size: 15px; line-height: 1.6; color: var(--text-2); }
-.rk-hub-kartu.sesudah { text-align: left; }
 .rk-penutup p { margin: 0 0 1em; font-size: 18px; }
 .rk-emas { margin: 24px 0 0; padding: 26px 22px; border-radius: 22px; background: linear-gradient(135deg, #0A1A3F, #1C3F8F 60%, #2A55B0); color: #FFFFFF; font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.45; text-align: center; letter-spacing: -0.01em; }
 .rk-cta { margin: 32px 0 0; text-align: center; }
 .rk-tombol { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: var(--btn); color: var(--on-btn); font-weight: 600; font-size: 17px; }
 .rk-tombol:hover { text-decoration: none; background: var(--btn-hover); }
 @media (max-width: 599px) {
-  .rk-hub { grid-template-columns: 1fr; }
   .rk-h2 { font-size: 26px; }
   .rk-kunci-ar { font-size: 28px; }
 }
@@ -827,3 +820,10 @@ a.rk-hub-kartu:hover { text-decoration: none; border-color: var(--teal); }
   .tabs a { font-size: 13.5px; gap: 4px; padding: 7px 2px; }
   .tabs a svg { width: 16px; height: 16px; }
 }
+
+/* Kalimat emas per ayat (tab Ringkas) */
+.rk-emas-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.rk-emas-ayat { padding: 18px 20px 16px; border-radius: 18px; background: linear-gradient(135deg, #0A1A3F, #1C3F8F 60%, #2A55B0); color: #FFFFFF; }
+.rk-emas-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #A9C4FF; }
+.rk-emas-ayat p { margin: 6px 0 0; font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
+.rk-emas-judul { display: block; margin-top: 10px; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .72); }
