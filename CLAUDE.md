@@ -32,7 +32,7 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
 - **Jembatan Google**: `apps-script/Code.gs` (Google Apps Script milik pemilik) untuk Drive, YouTube, dan Google Sheet pendaftar.
   Kunci rahasianya TIDAK ada di repo (repo ini publik).
 
-- **Tab Ringkas** (`/surat/<slug>`): lapisan pertama untuk pembaca awam: inti pesan, peta surat, kalimat emas tiap ayat/kelompok ayat (diberi nomor ayat), penutup + kalimat emas penutup.
+- **Tab Ringkas** (`/surat/<slug>`): lapisan pertama untuk pembaca awam: inti pesan, peta surat, Golden Sentence tiap ayat/kelompok ayat (diberi nomor ayat; pemilik minta istilah "Golden Sentence", bukan "kalimat emas"), penutup + golden sentence penutup.
   Naskah lengkap pindah ke `/surat/<slug>/baca` (tab Baca). Kalau ringkasan tak tersedia (butuh minimal inti pesan + penutup), `/surat/<slug>` menampilkan Baca seperti dulu dan tab Ringkas disembunyikan.
   - Isi Ringkas TIDAK ditulis ulang: `lib/ringkas.ts` (`buatRingkas`) mengambilnya otomatis dari `content/surat/<slug>.json` (callout `key`, h2 "Peta Surat"/"Penutup", callout `golden` di Bedah Surat (per ayat) dan di Penutup). Tampilan: `components/Ringkas.tsx`.
   - `content/peta/<slug>.json` = peta berbentuk kartu (ayat kunci, bagian bergaya tangga/puncak/pasangan-akhir/daftar, benang warna). DITULIS TANGAN, tidak disentuh sinkron. Tanpa file ini peta tampil sebagai gambar dari naskah.

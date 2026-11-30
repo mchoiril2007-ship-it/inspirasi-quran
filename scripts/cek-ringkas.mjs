@@ -11,10 +11,10 @@ const rows = docs.map((d) => {
   const r = buatRingkas(d);
   if (!r) return [d.number, d.slug, tidak + ' (tidak tersedia)', '', '', '', '', ''];
   const peta = r.peta ? (r.peta.tipe === 'data' ? 'data' : 'gambar') : tidak;
-  const h = r.emasAyat.length ? `${r.emasAyat.length} kalimat` : tidak;
+  const h = r.emasAyat.length ? `${r.emasAyat.length} golden` : tidak;
   return [d.number, d.slug, ya, r.ayatKunci ? ya : '-', peta, h, r.penutup.length ? ya : tidak, r.kalimatEmas ? ya : tidak];
 });
-const head = ['No', 'Surat', 'Inti', 'Ayat kunci', 'Peta', 'Emas per ayat', 'Penutup', 'Kalimat emas'];
+const head = ['No', 'Surat', 'Inti', 'Ayat kunci', 'Peta', 'Emas per ayat', 'Penutup', 'Golden penutup'];
 const w = head.map((h, i) => Math.max(h.length, ...rows.map((r) => String(r[i]).length)));
 const line = (r) => r.map((c, i) => String(c).padEnd(w[i])).join('  ');
 console.log(line(head));
