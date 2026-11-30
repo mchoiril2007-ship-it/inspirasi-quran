@@ -821,9 +821,18 @@ body.has-mini { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
   .tabs a svg { width: 16px; height: 16px; }
 }
 
-/* Kalimat emas per ayat (tab Ringkas) */
-.rk-emas-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.rk-emas-ayat { padding: 18px 20px 16px; border-radius: 18px; background: linear-gradient(135deg, #0A1A3F, #1C3F8F 60%, #2A55B0); color: #FFFFFF; }
-.rk-emas-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #A9C4FF; }
-.rk-emas-ayat p { margin: 6px 0 0; font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; }
-.rk-emas-judul { display: block; margin-top: 10px; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .72); }
+/* Kalimat Kunci tiap Ayat (tab Ringkas): kutipan elegan ala apple.com */
+.rk-emas-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.rk-emas-ayat { padding: 28px; border-radius: 24px; background: #F5F5F7; box-shadow: none; }
+.rk-emas-label { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #1C3F8F; }
+.rk-emas-ayat p { margin: 14px 0 0; padding-left: 16px; border-left: 3px solid #1C3F8F; font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; color: #1D1D1F; }
+.rk-emas-judul { display: block; margin-top: 14px; font-size: 13px; line-height: 1.4; color: var(--text-3); }
+@media (min-width: 600px) { .rk-emas-ayat p { font-size: 26px; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='terang']) .rk-emas-ayat { background: #1C1C1E; }
+  :root:not([data-tema='terang']) .rk-emas-label { color: #6F9BFF; }
+  :root:not([data-tema='terang']) .rk-emas-ayat p { color: #F5F5F7; border-left-color: #6F9BFF; }
+}
+:root[data-tema='gelap'] .rk-emas-ayat { background: #1C1C1E; }
+:root[data-tema='gelap'] .rk-emas-label { color: #6F9BFF; }
+:root[data-tema='gelap'] .rk-emas-ayat p { color: #F5F5F7; border-left-color: #6F9BFF; }

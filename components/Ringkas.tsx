@@ -143,11 +143,11 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
 
       {r.emasAyat.length ? (
         <>
-          <h2 className="rk-h2">Golden Sentence tiap ayat</h2>
+          <h2 className="rk-h2">Kalimat Kunci tiap Ayat</h2>
           <ul className="rk-emas-list">
             {r.emasAyat.map((e, i) => (
               <li key={i} className="rk-emas-ayat">
-                <span className="rk-emas-label">{e.ayat ? `Golden Sentence · Ayat ${e.ayat}` : 'Golden Sentence'}</span>
+                <span className="rk-emas-label">{e.ayat ? `Ayat ${e.ayat}` : 'Kalimat kunci'}</span>
                 <p>{e.teks}</p>
                 {e.judul ? <span className="rk-emas-judul">{e.judul}</span> : null}
               </li>
