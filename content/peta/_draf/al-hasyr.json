@@ -1,0 +1,73 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "سَبَّحَ لِلّٰهِ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِۚ وَهُوَ الْعَزِيْزُ الْحَكِيْمُ",
+    "terjemahan": "Apa yang ada di langit dan apa yang ada di bumi bertasbih kepada Allah; dan Dialah Yang Mahaperkasa, Mahabijaksana."
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-24",
+      "gaya": "daftar",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Alam yang Sudah Lebih Dulu Tunduk"
+        },
+        {
+          "ayat": "2",
+          "teks": "Benteng yang Runtuh dari Dalam"
+        },
+        {
+          "ayat": "3-4",
+          "teks": "Pengusiran yang Justru Lebih Ringan"
+        },
+        {
+          "ayat": "5",
+          "teks": "Pohon Kurma dan Keraguan yang Dijawab"
+        },
+        {
+          "ayat": "6",
+          "teks": "Harta yang Datang Tanpa Kuda dan Unta"
+        },
+        {
+          "ayat": "7",
+          "teks": "Supaya Harta Tidak Berputar di Situ-Situ Saja"
+        },
+        {
+          "ayat": "8",
+          "teks": "Muhajirin, Orang yang Kehilangan Segalanya"
+        },
+        {
+          "ayat": "9-10",
+          "teks": "Anshar, Generasi Sesudahnya, dan Hati yang Bersih"
+        },
+        {
+          "ayat": "11-13",
+          "teks": "Janji yang Tidak Pernah Datang"
+        },
+        {
+          "ayat": "14",
+          "teks": "Kelihatan Bersatu, Hatinya Terpecah"
+        },
+        {
+          "ayat": "15-17",
+          "teks": "Dua Perumpamaan untuk Persekutuan yang Rapuh"
+        },
+        {
+          "ayat": "18-19",
+          "teks": "Memeriksa Bekal untuk Hari Esok"
+        },
+        {
+          "ayat": "20",
+          "teks": "Dua Jalan yang Tidak Pernah Bertemu"
+        },
+        {
+          "ayat": "21-24",
+          "teks": "Gunung yang Retak dan Nama-Nama Terindah"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

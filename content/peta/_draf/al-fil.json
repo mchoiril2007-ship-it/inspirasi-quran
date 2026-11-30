@@ -1,0 +1,33 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحٰبِ الْفِيْلِۗ",
+    "terjemahan": "Tidakkah engkau (Muhammad) perhatikan bagaimana Tuhanmu telah bertindak terhadap pasukan bergajah?"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-5",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Tidakkah Engkau Lihat?"
+        },
+        {
+          "ayat": "2",
+          "teks": "Rencana yang Tersesat Jalan"
+        },
+        {
+          "ayat": "3-4",
+          "teks": "Burung Kecil, Batu Kecil"
+        },
+        {
+          "ayat": "5",
+          "teks": "Seperti Daun Dimakan Ulat"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

@@ -1,0 +1,29 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "اِذَا جَاۤءَ نَصْرُ اللّٰهِ وَالْفَتْحُ",
+    "terjemahan": "Apabila telah datang pertolongan Allah dan kemenangan,"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-3",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Pertolongan yang Datang"
+        },
+        {
+          "ayat": "2",
+          "teks": "Dari Satu per Satu ke Berbondong-bondong"
+        },
+        {
+          "ayat": "3",
+          "teks": "Jawaban yang Tidak Disangka"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

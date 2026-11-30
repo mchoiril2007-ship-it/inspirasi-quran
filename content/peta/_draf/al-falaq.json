@@ -1,0 +1,37 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ",
+    "terjemahan": "Katakanlah, “Aku berlindung kepada Tuhan yang menguasai subuh (fajar),"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-5",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Tuhan yang Menguasai Subuh"
+        },
+        {
+          "ayat": "2",
+          "teks": "Dari Keburukan Ciptaan-Nya"
+        },
+        {
+          "ayat": "3",
+          "teks": "Malam yang Gelap Gulita"
+        },
+        {
+          "ayat": "4",
+          "teks": "Para Peniup pada Ikatan"
+        },
+        {
+          "ayat": "5",
+          "teks": "Pendengki Ketika Ia Dengki"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

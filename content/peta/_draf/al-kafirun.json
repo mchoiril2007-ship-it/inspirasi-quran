@@ -1,0 +1,41 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ",
+    "terjemahan": "Katakanlah (Muhammad), “Wahai orang-orang kafir!"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-6",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Katakan dengan Jelas"
+        },
+        {
+          "ayat": "2",
+          "teks": "Tidak Ada Giliran"
+        },
+        {
+          "ayat": "3",
+          "teks": "Dua Cara Ibadah yang Berbeda"
+        },
+        {
+          "ayat": "4",
+          "teks": "Bukan Sekadar Tidak Mau, Memang Bukan Begitu"
+        },
+        {
+          "ayat": "5",
+          "teks": "Kalimat yang Tidak Perlu Diganti"
+        },
+        {
+          "ayat": "6",
+          "teks": "Jalanmu, Jalanku"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

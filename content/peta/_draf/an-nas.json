@@ -1,0 +1,41 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "قُلْ اَعُوْذُ بِرَبِّ النَّاسِ",
+    "terjemahan": "Katakanlah, “Aku berlindung kepada Tuhannya manusia,"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-6",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Berani Mengaku Butuh"
+        },
+        {
+          "ayat": "2",
+          "teks": "Siapa yang Memegang Keputusan"
+        },
+        {
+          "ayat": "3",
+          "teks": "Ke Mana Hati Mengarah"
+        },
+        {
+          "ayat": "4",
+          "teks": "Musuh yang Datang lalu Mundur"
+        },
+        {
+          "ayat": "5",
+          "teks": "Berputar di Sekitar Hati"
+        },
+        {
+          "ayat": "6",
+          "teks": "Pembisik Bisa Berwajah Manusia"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

@@ -32,6 +32,13 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
 - **Jembatan Google**: `apps-script/Code.gs` (Google Apps Script milik pemilik) untuk Drive, YouTube, dan Google Sheet pendaftar.
   Kunci rahasianya TIDAK ada di repo (repo ini publik).
 
+- **Tab Ringkas** (`/surat/<slug>`): lapisan pertama untuk pembaca awam: inti pesan, peta surat, Golden Sentence tiap ayat/kelompok ayat (diberi nomor ayat; pemilik minta istilah "Golden Sentence", bukan "kalimat emas"), penutup + golden sentence penutup.
+  Naskah lengkap pindah ke `/surat/<slug>/baca` (tab Baca). Kalau ringkasan tak tersedia (butuh minimal inti pesan + penutup), `/surat/<slug>` menampilkan Baca seperti dulu dan tab Ringkas disembunyikan.
+  - Isi Ringkas TIDAK ditulis ulang: `lib/ringkas.ts` (`buatRingkas`) mengambilnya otomatis dari `content/surat/<slug>.json` (callout `key`, h2 "Peta Surat"/"Penutup", callout `golden` di Bedah Surat (per ayat) dan di Penutup). Tampilan: `components/Ringkas.tsx`.
+  - `content/peta/<slug>.json` = peta berbentuk kartu (ayat kunci, bagian bergaya tangga/puncak/pasangan-akhir/daftar, benang warna). DITULIS TANGAN, tidak disentuh sinkron. Tanpa file ini peta tampil sebagai gambar dari naskah.
+  - Draf peta dari naskah: `node scripts/buat-draf-peta.mjs` → `content/peta/_draf/` (+ `DAFTAR.md`). Tidak dipakai web; pindahkan ke `content/peta/` hanya setelah pemilik setuju.
+  - Cek ringkasan semua surat: `node scripts/cek-ringkas.mjs` (Node 22.18+).
+
 ## Rahasia (secret)
 - GitHub Actions secrets: `BRIDGE_KEY` (wajib), opsional `BRIDGE_URL` (default: `content/config.json` → `bridgeUrl`) dan `VERCEL_DEPLOY_HOOK`.
 - Vercel env: `BRIDGE_KEY`, `ADMIN_PASSWORD` (URL jembatan dibaca dari `content/config.json`).

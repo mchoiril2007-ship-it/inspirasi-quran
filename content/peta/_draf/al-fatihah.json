@@ -1,0 +1,45 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+    "terjemahan": "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang."
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-7",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Memulai dengan Nama Allah"
+        },
+        {
+          "ayat": "2",
+          "teks": "Semua Pujian Pulang ke Satu Alamat"
+        },
+        {
+          "ayat": "3",
+          "teks": "Kekuasaan yang Dibingkai Kasih Sayang"
+        },
+        {
+          "ayat": "4",
+          "teks": "Ceritanya Belum Selesai"
+        },
+        {
+          "ayat": "5",
+          "teks": "Pusat Surat, Dua Kalimat yang Mengikat Hidup"
+        },
+        {
+          "ayat": "6",
+          "teks": "Dari Semua Permintaan, Kenapa Arah?"
+        },
+        {
+          "ayat": "7",
+          "teks": "Jalan yang Punya Wajah"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

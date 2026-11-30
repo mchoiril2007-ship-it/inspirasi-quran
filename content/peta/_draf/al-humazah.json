@@ -1,0 +1,45 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ",
+    "terjemahan": "Celakalah bagi setiap pengumpat dan pencela,"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-9",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Celaka yang Dimulai dari Lidah"
+        },
+        {
+          "ayat": "2",
+          "teks": "Harta yang Dijadikan Pagar"
+        },
+        {
+          "ayat": "3",
+          "teks": "Sangkaan yang Tidak Pernah Diucapkan"
+        },
+        {
+          "ayat": "4-5",
+          "teks": "Yang Meremukkan, Diremukkan"
+        },
+        {
+          "ayat": "6-7",
+          "teks": "Api yang Menuju Hati"
+        },
+        {
+          "ayat": "8",
+          "teks": "Ditutup Rapat"
+        },
+        {
+          "ayat": "9",
+          "teks": "Tiang-Tiang yang Panjang"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}
