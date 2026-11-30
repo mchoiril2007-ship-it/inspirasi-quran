@@ -133,7 +133,7 @@ export default function SiteShell({ items, children }: { items: NavItem[]; child
                     <ul>
                       {g.items.map((it) => (
                         <li key={it.slug}>
-                          <Link href={`/surat/${it.slug}`} className="sp-row" aria-current={it.slug === activeSlug ? 'page' : undefined}>
+                          <Link href={`/surat/${it.slug}`} className="sp-row" aria-current={it.slug === activeSlug ? 'page' : undefined} onClick={() => setPanel(null)}>
                             <span className="sp-num">{it.number}</span>
                             <span className="sp-name">{nb(it.name)}</span>
                           </Link>
@@ -154,7 +154,16 @@ export default function SiteShell({ items, children }: { items: NavItem[]; child
             <div className="drop-inner">
               <ul className="drop-list menu-list">
                 <li>
-                  <Link href="/" className="menu-big" aria-current={pathname === '/' ? 'page' : undefined}>
+                  <Link
+                    href="/"
+                    className="menu-big"
+                    aria-current={pathname === '/' ? 'page' : undefined}
+                    onClick={() => {
+                      // Sudah di halaman depan: tidak ada perpindahan halaman, jadi tutup menu dan gulir ke atas
+                      setPanel(null);
+                      if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  >
                     Beranda
                   </Link>
                 </li>
@@ -164,7 +173,7 @@ export default function SiteShell({ items, children }: { items: NavItem[]; child
                   </ShareButton>
                 </li>
                 <li>
-                  <Link href="/saran" className="menu-big" aria-current={pathname === '/saran' ? 'page' : undefined}>
+                  <Link href="/saran" className="menu-big" aria-current={pathname === '/saran' ? 'page' : undefined} onClick={() => setPanel(null)}>
                     Kirim Saran
                   </Link>
                 </li>
