@@ -5,6 +5,7 @@ import { SuratStats } from '@/components/Stats';
 import { ShareButton } from '@/components/Share';
 import Comments from '@/components/Comments';
 import { getDoc, getDocs, getSurah } from '@/lib/content';
+import { buatRingkas } from '@/lib/ringkas';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -47,7 +48,7 @@ export default async function SuratLayout({ children, params }: { children: Reac
         </p>
         <SuratStats slug={slug} />
       </header>
-      <Tabs slug={slug} />
+      <Tabs slug={slug} ringkas={!!buatRingkas(doc)} />
       {children}
       <Comments slug={slug} />
       <nav className="surat-pager read" aria-label="Surat lain">

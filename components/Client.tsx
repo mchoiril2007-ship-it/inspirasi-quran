@@ -2,14 +2,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { IconBook, IconHeadphones, IconPlayCircle, IconSearch } from './Icons';
+import { IconBook, IconHeadphones, IconPlayCircle, IconRingkas, IconSearch } from './Icons';
 import { SuratStats, trackStat } from './Stats';
 
-export function Tabs({ slug }: { slug: string }) {
+export function Tabs({ slug, ringkas = false }: { slug: string; ringkas?: boolean }) {
   const p = usePathname();
   const base = `/surat/${slug}`;
   const items = [
-    { href: base, label: 'Baca', icon: <IconBook /> },
+    ...(ringkas ? [{ href: base, label: 'Ringkas', icon: <IconRingkas /> }] : []),
+    { href: ringkas ? `${base}/baca` : base, label: 'Baca', icon: <IconBook /> },
     { href: `${base}/tonton`, label: 'Tonton', icon: <IconPlayCircle /> },
     { href: `${base}/dengarkan`, label: 'Dengarkan', icon: <IconHeadphones /> },
   ];

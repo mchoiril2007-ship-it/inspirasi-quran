@@ -1,0 +1,41 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "اَرَءَيْتَ الَّذِيْ يُكَذِّبُ بِالدِّيْنِۗ ﴿١﴾",
+    "terjemahan": "Tahukah kamu (orang) yang mendustakan agama?"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-7",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Pertanyaan yang Menunjuk"
+        },
+        {
+          "ayat": "2",
+          "teks": "Mendorong Pergi Anak Yatim"
+        },
+        {
+          "ayat": "3",
+          "teks": "Tidak Mau Mendorong"
+        },
+        {
+          "ayat": "4-5",
+          "teks": "Celaka bagi Orang yang Salat"
+        },
+        {
+          "ayat": "6",
+          "teks": "Ingin Dilihat"
+        },
+        {
+          "ayat": "7",
+          "teks": "Bantuan Sekecil Timba"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

@@ -1,0 +1,33 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "قُلْ هُوَ اللّٰهُ اَحَدٌ",
+    "terjemahan": "Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa."
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-4",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Dialah Allah, Yang Maha Esa"
+        },
+        {
+          "ayat": "2",
+          "teks": "Allah Tempat Meminta Segala Sesuatu"
+        },
+        {
+          "ayat": "3",
+          "teks": "Tidak Beranak dan Tidak Diperanakkan"
+        },
+        {
+          "ayat": "4",
+          "teks": "Tidak Ada yang Setara dengan Dia"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

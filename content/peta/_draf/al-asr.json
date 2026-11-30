@@ -1,0 +1,29 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "وَالْعَصْرِۙ",
+    "terjemahan": "“Demi masa,”"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-3",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Demi Waktu"
+        },
+        {
+          "ayat": "2",
+          "teks": "Semua Manusia di Dalam Kerugian"
+        },
+        {
+          "ayat": "3",
+          "teks": "Beriman dan Beramal Saleh"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

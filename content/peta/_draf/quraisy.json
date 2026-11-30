@@ -1,0 +1,29 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "لِاِيْلٰفِ قُرَيْشٍۙ",
+    "terjemahan": "Karena kebiasaan orang-orang Quraisy,"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-4",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1-2",
+          "teks": "Nikmat yang Sudah Jadi Kebiasaan"
+        },
+        {
+          "ayat": "3",
+          "teks": "Sembahlah Pemilik Rumah Ini"
+        },
+        {
+          "ayat": "4",
+          "teks": "Makan dan Rasa Aman"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

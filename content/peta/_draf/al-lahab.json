@@ -1,0 +1,37 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "تَبَّتْ يَدَآ اَبِيْ لَهَبٍ وَّتَبَّ ﴿١﴾",
+    "terjemahan": "Binasalah kedua tangan Abu Lahab dan benar-benar binasa dia!"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-5",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Kata yang Kembali ke Pengirimnya"
+        },
+        {
+          "ayat": "2",
+          "teks": "Yang Dikumpulkan Tidak Menolong"
+        },
+        {
+          "ayat": "3",
+          "teks": "Julukan yang Menjadi Kenyataan"
+        },
+        {
+          "ayat": "4",
+          "teks": "Pembawa Kayu Bakar"
+        },
+        {
+          "ayat": "5",
+          "teks": "Tali di Leher"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

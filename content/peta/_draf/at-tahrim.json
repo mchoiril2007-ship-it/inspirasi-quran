@@ -1,0 +1,57 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "يٰٓاَيُّهَا النَّبِيُّ لِمَ تُحَرِّمُ مَآ اَحَلَّ اللّٰهُ لَكَۚ تَبْتَغِيْ مَرْضَاتَ اَزْوَاجِكَۗ وَاللّٰهُ غَفُوْرٌ رَّحِيْمٌ",
+    "terjemahan": "Wahai Nabi! Mengapa engkau mengharamkan apa yang dihalalkan Allah bagimu? Engkau ingin menyenangkan hati istri-istrimu? Dan Allah Maha Pengampun, Maha Penyayang."
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-12",
+      "gaya": "daftar",
+      "isi": [
+        {
+          "ayat": "1-2",
+          "teks": "Saat Cinta Menggeser Batas"
+        },
+        {
+          "ayat": "3",
+          "teks": "Rahasia yang Bocor dan Teguran yang Separuh"
+        },
+        {
+          "ayat": "4",
+          "teks": "Ajakan Tobat dan Barisan Pelindung Rasulullah"
+        },
+        {
+          "ayat": "5",
+          "teks": "Status Tidak Menjamin, Sifat yang Menentukan"
+        },
+        {
+          "ayat": "6",
+          "teks": "Jaga Dirimu Dulu, Baru Keluargamu"
+        },
+        {
+          "ayat": "7",
+          "teks": "Hari Ketika Alasan Tidak Lagi Diterima"
+        },
+        {
+          "ayat": "8",
+          "teks": "Tobat yang Menjahit Kembali"
+        },
+        {
+          "ayat": "9",
+          "teks": "Tegas di Tempat yang Tepat"
+        },
+        {
+          "ayat": "10",
+          "teks": "Dekat dengan Nabi, Tetap Tidak Tertolong"
+        },
+        {
+          "ayat": "11-12",
+          "teks": "Doa dari Istana Firaun dan Ketaatan Maryam"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}

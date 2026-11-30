@@ -1,0 +1,41 @@
+{
+  "ayatKunci": {
+    "ayat": 1,
+    "arab": "اَلْهٰىكُمُ التَّكَاثُرُۙ",
+    "terjemahan": "Bermegah-megahan telah melalaikan kamu,"
+  },
+  "bagian": [
+    {
+      "judul": "Isi surat",
+      "ayat": "1-8",
+      "gaya": "tangga",
+      "isi": [
+        {
+          "ayat": "1",
+          "teks": "Sibuk yang Membuat Lupa"
+        },
+        {
+          "ayat": "2",
+          "teks": "Sampai Mampir ke Kubur"
+        },
+        {
+          "ayat": "3-4",
+          "teks": "Kelak Kamu Akan Tahu, Dua Kali"
+        },
+        {
+          "ayat": "5",
+          "teks": "Andai Kita Yakin dari Sekarang"
+        },
+        {
+          "ayat": "6-7",
+          "teks": "Dari Melihat sampai Melihat Sendiri"
+        },
+        {
+          "ayat": "8",
+          "teks": "Lalu Semua Nikmat Ditanya"
+        }
+      ]
+    }
+  ],
+  "benang": []
+}
