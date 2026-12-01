@@ -531,7 +531,7 @@ body.has-mini { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 .drop-shade.clear { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .surat-panel {
   position: fixed; z-index: 75; top: 50px; right: 8px; left: auto;
-  width: min(272px, calc(100vw - 16px)); max-height: 50vh; max-height: 50dvh;
+  width: min(290px, calc(100vw - 16px)); max-height: 50vh; max-height: 50dvh;
   display: flex; flex-direction: column; overflow: hidden;
   background: #fff; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 10px 30px rgba(0,0,0,.12);
   animation: panelIn .18s cubic-bezier(.2,.8,.2,1); transform-origin: top right;
@@ -860,3 +860,14 @@ body.has-mini { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 :root[data-tema='gelap'] .rk-sel { background: #2C2C2E; }
 :root[data-tema='gelap'] .rk-emas { color: #F5F5F7; }
 :root[data-tema='gelap'] .rk-emas::before, :root[data-tema='gelap'] .rk-emas::after { background: #6F9BFF; }
+
+/* Dropdown Surat: nama Arab di sisi kanan tiap baris */
+.sp-name { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-ar { margin-left: auto; flex: none; padding-left: 8px; font-family: var(--arabic); font-size: 19px; line-height: 1.2; color: #424245; white-space: nowrap; direction: rtl; }
+.sp-row[aria-current='page'] .sp-ar { color: #1C3F8F; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='terang']) .sp-ar { color: #A1A1A6; }
+  :root:not([data-tema='terang']) .sp-row[aria-current='page'] .sp-ar { color: #6F9BFF; }
+}
+:root[data-tema='gelap'] .sp-ar { color: #A1A1A6; }
+:root[data-tema='gelap'] .sp-row[aria-current='page'] .sp-ar { color: #6F9BFF; }

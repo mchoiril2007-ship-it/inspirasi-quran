@@ -136,6 +136,9 @@ export default function SiteShell({ items, children }: { items: NavItem[]; child
                           <Link href={`/surat/${it.slug}`} className="sp-row" aria-current={it.slug === activeSlug ? 'page' : undefined} onClick={() => setPanel(null)}>
                             <span className="sp-num">{it.number}</span>
                             <span className="sp-name">{nb(it.name)}</span>
+                            <span className="sp-ar" lang="ar" dir="rtl">
+                              {it.arabic}
+                            </span>
                           </Link>
                         </li>
                       ))}
