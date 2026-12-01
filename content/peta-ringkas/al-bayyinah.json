@@ -1,8 +1,11 @@
 {
  "sebelum": {
-  "kalimat": "Bercerita tentang malam ketika Al-Qur'an diturunkan."
+  "kalimat": "Menceritakan malam turunnya Al-Qur'an; Al-Bayyinah menjelaskan isinya dan sikap manusia."
  },
  "ini": {
-  "kalimat": "Menjelaskan isi bacaan itu (Al-Qur'an) dan bagaimana manusia menyikapinya."
+  "kalimat": "Bukti sudah datang; nasib ditentukan oleh sikap kita setelahnya."
+ },
+ "sesudah": {
+  "kalimat": "Menggambarkan hari ketika setiap amal sekecil apa pun diperlihatkan."
  }
 }

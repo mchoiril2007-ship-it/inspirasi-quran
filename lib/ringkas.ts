@@ -91,18 +91,53 @@ export function buatRingkas(doc: Doc): Ringkas | null {
 
   // Kalimat emas tiap ayat/sekumpulan ayat: callout 'golden' di dalam Bedah Surat, diberi nomor ayat dari judul ayat di atasnya
   const emasAyat: EmasAyat[] = [];
-  let ayatSkrg: { ayat: string; judul: string } | null = null;
-  for (const b of bagianH2(B, 'Bedah Surat')) {
-    if (b.type === 'h3') {
-      const m = b.text.match(HEAD_AYAT);
-      if (m) ayatSkrg = { ayat: m[2] && +m[2] !== +m[1] ? `${m[1]}–${m[2]}` : m[1], judul: m[3].trim() };
-    } else if (b.type === 'callout' && b.variant === 'golden' && b.text.trim()) {
-      emasAyat.push({ ayat: ayatSkrg?.ayat ?? '', judul: ayatSkrg?.judul ?? '', teks: b.text.trim() });
+  const perlu: string[] = [];
+  {
+    type Grup = { ayat: string; judul: string; golden: string | null; cadangan: string | null };
+    const grup: Grup[] = [];
+    let g: Grup | null = null;
+    const akhirKalimat = (t: string) => {
+      const ks = t.split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z“"(‘])/).map((x) => x.trim()).filter(Boolean);
+      return ks[ks.length - 1] || '';
+    };
+    for (const b of bagianH2(B, 'Bedah Surat')) {
+      if (b.type === 'h3') {
+        const m = b.text.match(HEAD_AYAT);
+        if (m) {
+          g = { ayat: m[2] && +m[2] !== +m[1] ? `${m[1]}–${m[2]}` : m[1], judul: m[3].trim(), golden: null, cadangan: null };
+          grup.push(g);
+        }
+      } else if (g && b.type === 'callout' && (b as any).text?.trim()) {
+        const t = (b as any).text.trim();
+        if ((b as any).variant === 'golden') { if (!g.golden) g.golden = t; }
+        else if ((b as any).variant === 'reflection') g.cadangan = t;
+      } else if (g && b.type === 'p' && !g.cadangan) {
+        // cadangan terakhir: kalimat penutup paragraf terakhir di ayat itu (dipakai bila tak ada callout refleksi)
+      }
     }
+    // cadangan dari paragraf bila tak ada callout refleksi: kalimat terakhir paragraf terakhir
+    let gi = -1;
+    const lastP: Record<number, string> = {};
+    for (const b of bagianH2(B, 'Bedah Surat')) {
+      if (b.type === 'h3' && b.text.match(HEAD_AYAT)) gi++;
+      else if (gi >= 0 && b.type === 'p') lastP[gi] = (b as any).text;
+    }
+    const ada = grup.some((x) => x.golden);
+    grup.forEach((x, i) => {
+      if (x.golden) emasAyat.push({ ayat: x.ayat, judul: x.judul, teks: x.golden });
+      else {
+        const t = x.cadangan || akhirKalimat(lastP[i] || '');
+        if (t) {
+          emasAyat.push({ ayat: x.ayat, judul: x.judul, teks: t });
+          perlu.push(`kalimat kunci perlu dicek: Ayat ${x.ayat} tidak punya kalimat kunci di naskah (diambil dari ${x.cadangan ? 'kalimat refleksi' : 'kalimat terakhir uraian ayat'})`);
+        } else perlu.push(`kalimat kunci perlu dicek: Ayat ${x.ayat} tidak punya kalimat kunci di naskah`);
+      }
+    });
+    if (!grup.length) perlu.push('kalimat kunci per ayat belum ada di naskah');
+    void ada;
   }
 
   // Kalimat penutup: golden sentence di Penutup; bila tidak ada, kalimat terakhir paragraf penutup (ditandai perlu dicek)
-  const perlu: string[] = [];
   let kalimatPenutup = emas ? String(emas.text).trim() : null;
   if (!kalimatPenutup) {
     const terakhir = penutup[penutup.length - 1] || '';
@@ -110,7 +145,6 @@ export function buatRingkas(doc: Doc): Ringkas | null {
     kalimatPenutup = ks[ks.length - 1] || null;
     if (kalimatPenutup) perlu.push('kalimat penutup tidak ada di naskah; dipakai kalimat terakhir paragraf penutup');
   }
-  if (!emasAyat.length) perlu.push('kalimat kunci per ayat belum ada di naskah');
   const petaS = buatPetaSurat(doc);
 
   const k = data?.ayatKunci;

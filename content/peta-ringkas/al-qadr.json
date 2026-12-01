@@ -1,8 +1,11 @@
 {
  "sesudah": {
-  "kalimat": "Bercerita tentang rasul yang membacakan lembaran suci sebagai bukti nyata."
+  "kalimat": "Rasul membacakan lembaran suci sebagai bukti yang nyata."
  },
  "ini": {
-  "kalimat": "Menceritakan malam ketika Al-Qur'an mulai diturunkan."
+  "kalimat": "Satu malam lebih baik dari seribu bulan karena Al-Qur'an turun."
+ },
+ "sebelum": {
+  "kalimat": "Dibuka dengan \"Bacalah\"; Al-Qadr menceritakan malam bacaan itu mulai turun."
  }
 }

@@ -56,7 +56,6 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
               </span>
               <span className="pm-label pm-label-ini">Surat ini</span>
               <span className="pm-nama-ini">{p.nama}</span>
-              <span className="pm-ke">Surat ke-{p.nomor}</span>
               {p.ini ? <span className="pm-kal pm-kal-ini">{p.ini}</span> : null}
             </div>
             <Samping s={p.sesudah} label="Sesudahnya" pos="pm-akhir" />
