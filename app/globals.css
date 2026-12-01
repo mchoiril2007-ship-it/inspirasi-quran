@@ -995,3 +995,7 @@ a.pm-link:hover .pm-nama { color: #1C3F8F; text-decoration: underline; }
 :root[data-tema='gelap'] .pm-label, :root[data-tema='gelap'] .pm-nama, :root[data-tema='gelap'] .pm-kal, :root[data-tema='gelap'] .pm-ke { color: #A1A1A6; }
 :root[data-tema='gelap'] .pm-nama-ini, :root[data-tema='gelap'] .pk-teks { color: #F5F5F7; }
 :root[data-tema='gelap'] a.pm-link:hover .pm-nama { color: #6F9BFF; }
+
+.pm-kal-ini { margin-top: 6px; color: #424245; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema='terang']) .pm-kal-ini { color: #C7C7CC; } }
+:root[data-tema='gelap'] .pm-kal-ini { color: #C7C7CC; }

@@ -43,7 +43,7 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
   - Isi Ringkas TIDAK ditulis ulang: `lib/ringkas.ts` (`buatRingkas`) mengambilnya otomatis dari `content/surat/<slug>.json` (callout `key`, h2 "Peta Surat"/"Penutup", callout `golden` di Bedah Surat (per ayat) dan di Penutup). Tampilan: `components/Ringkas.tsx`.
   - `content/peta/<slug>.json` = peta berbentuk kartu (ayat kunci, bagian bergaya tangga/puncak/pasangan-akhir/daftar, benang warna). DITULIS TANGAN, tidak disentuh sinkron. Tanpa file ini peta tampil sebagai gambar dari naskah.
   - **Peta Surat** (di Ringkas, setelah Inti pesan): `buatPetaSurat` di `lib/ringkas.ts` → surat sebelumnya (kalimat hubungan) → kelompok ayat surat ini (peta tulisan tangan `content/peta/` atau judul ayat Bedah Surat) → surat sesudahnya.
-    Kalimat hubungan diringkas otomatis dari "Hubungan dengan Surat Sebelum dan Sesudah"; perbaikan tulisan tangan: `content/peta-ringkas/<slug>.json` (`sebelum`/`sesudah` `{kalimat}`, `kelompok` `[{ayat,kalimat}]`, `dicek: true` = sudah diperiksa pemilik).
+    Kalimat hubungan diringkas otomatis dari "Hubungan dengan Surat Sebelum dan Sesudah"; perbaikan tulisan tangan: `content/peta-ringkas/<slug>.json` (`sebelum`/`sesudah`/`ini` `{kalimat}`; `ini` = penjelasan surat ini di bawah namanya, juga dari materi hubungan; `kelompok` `[{ayat,kalimat}]`, `dicek: true` = sudah diperiksa pemilik).
     Surat yang disusun dari judul ayat ditandai "Peta perlu dicek" di halaman admin.
   - Draf peta dari naskah: `node scripts/buat-draf-peta.mjs` → `content/peta/_draf/` (+ `DAFTAR.md`). Tidak dipakai web; pindahkan ke `content/peta/` hanya setelah pemilik setuju.
   - Cek ringkasan semua surat: `node scripts/cek-ringkas.mjs` (Node 22.18+).

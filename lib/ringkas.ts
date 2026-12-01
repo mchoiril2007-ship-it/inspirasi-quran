@@ -160,7 +160,7 @@ export function titikBenang(data: PetaData) {
 // Isi diambil dari naskah (judul ayat di Bedah Surat / peta tulisan tangan, dan bagian "Hubungan dengan Surat Sebelum dan Sesudah"),
 // hanya diringkas menjadi kalimat pendek. Surat yang disusun dari judul ayat ditandai "perlu dicek".
 export type Sisi = { nama: string; slug: string | null; kalimat: string };
-export type PetaSurat = { nama: string; nomor: number; sebelum: Sisi | null; sesudah: Sisi | null; kelompok: { ayat: string; kalimat: string }[]; perluDicek: string[] };
+export type PetaSurat = { nama: string; nomor: number; ini: string; sebelum: Sisi | null; sesudah: Sisi | null; kelompok: { ayat: string; kalimat: string }[]; perluDicek: string[] };
 
 const adaNaskah = (slug: string) => fs.existsSync(path.join(ROOT, 'content', 'surat', `${slug}.json`));
 
@@ -265,5 +265,9 @@ export function buatPetaSurat(doc: Doc): PetaSurat | null {
   const sebelum = doc.number > 1 ? sisi(doc.number - 1, teksSebelum, ov?.sebelum) : null;
   const sesudah = doc.number < 114 ? sisi(doc.number + 1, teksSesudah, ov?.sesudah) : null;
 
-  return { nama: doc.name, nomor: doc.number, sebelum, sesudah, kelompok, perluDicek: ov?.dicek ? [] : perlu };
+  // Penjelasan surat ini: kalimat di materi hubungan yang membicarakan surat ini sendiri
+  const ini = ov?.ini?.kalimat || (semua ? ringkasSisi(semua, doc.number) : '');
+  if (!ini) perlu.push('penjelasan surat ini tidak terbaca dari materi hubungan');
+
+  return { nama: doc.name, nomor: doc.number, ini, sebelum, sesudah, kelompok, perluDicek: ov?.dicek ? [] : perlu };
 }
