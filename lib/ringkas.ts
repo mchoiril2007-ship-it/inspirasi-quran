@@ -129,11 +129,9 @@ export function buatRingkas(doc: Doc): Ringkas | null {
         const t = x.cadangan || akhirKalimat(lastP[i] || '');
         if (t) {
           emasAyat.push({ ayat: x.ayat, judul: x.judul, teks: t });
-          perlu.push(`kalimat kunci perlu dicek: Ayat ${x.ayat} tidak punya kalimat kunci di naskah (diambil dari ${x.cadangan ? 'kalimat refleksi' : 'kalimat terakhir uraian ayat'})`);
-        } else perlu.push(`kalimat kunci perlu dicek: Ayat ${x.ayat} tidak punya kalimat kunci di naskah`);
+        }
       }
     });
-    if (!grup.length) perlu.push('kalimat kunci per ayat belum ada di naskah');
     void ada;
   }
 

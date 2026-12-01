@@ -78,22 +78,7 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
         </>
       ) : null}
 
-      {/* 3. KALIMAT KUNCI TIAP AYAT */}
-      {r.emasAyat.length ? (
-        <>
-          <h2 className="rk-h2">Kalimat Kunci tiap Ayat</h2>
-          <ul className="rk-emas-list">
-            {r.emasAyat.map((e, i) => (
-              <li key={i} className="rk-emas-ayat">
-                <span className="rk-emas-label">{e.ayat ? `Ayat ${e.ayat}` : 'Kalimat kunci'}</span>
-                <p>{e.teks}</p>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
-
-      {/* 4. PENUTUP */}
+      {/* 3. PENUTUP */}
       {r.kalimatEmas ? <p className="rk-emas">{r.kalimatEmas}</p> : null}
 
       <p className="rk-cta">
