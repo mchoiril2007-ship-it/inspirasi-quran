@@ -2,6 +2,8 @@ import { SuratSearch } from '@/components/Client';
 import BerandaBlok from '@/components/Beranda';
 import { getBeranda } from '@/lib/beranda';
 import { ditambahkan, isBaru } from '@/lib/baru';
+import StoryRail from '@/components/StoryRail';
+import { ambilStory } from '@/lib/storyData';
 import VideoTerbaru from '@/components/VideoTerbaru';
 import { juzOf } from '@/lib/juz';
 import { getAudio, getDocs, getSurah, getVideos, getVideosData } from '@/lib/content';
@@ -29,6 +31,10 @@ export default async function Home() {
       baru: isBaru(d.slug),
     };
   });
+  const storyItems = [...items]
+    .filter((i) => ambilStory(i.slug))
+    .sort((a, b) => (a.baru === b.baru ? (a.baru ? b.addedAt.localeCompare(a.addedAt) || b.number - a.number : a.number - b.number) : a.baru ? -1 : 1))
+    .map((i) => ({ slug: i.slug, name: i.name, arabic: i.arabic }));
   const vd = getVideosData();
   const semuaVideo = [
     ...Object.entries(vd.bySurah || {}).flatMap(([slug, list]) => list.map((v) => ({ ...v, slug }))),
@@ -46,7 +52,7 @@ export default async function Home() {
   };
   return (
     <>
-      <BerandaBlok items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo, addedAt: i.addedAt }))} b={beranda} />
+      <BerandaBlok tengah={<StoryRail items={storyItems} />} items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo, addedAt: i.addedAt }))} b={beranda} />
       <VideoTerbaru videos={semuaVideo} />
       <SuratSearch items={items} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

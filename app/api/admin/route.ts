@@ -4,6 +4,8 @@ import { bridgeCall, bridgeConfig } from '@/lib/bridge';
 import { getAudio, getDocs, getVideosData } from '@/lib/content';
 import { bacaKamus, gabungPersetujuan } from '@/lib/nama-surat.mjs';
 import { getBeranda } from '@/lib/beranda';
+import { ambilStory } from '@/lib/storyData';
+import { getSurah } from '@/lib/content';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -87,9 +89,16 @@ export async function POST(req: Request) {
 
   const vd = getVideosData();
   const beranda = await getBeranda(true);
+  const storyPerluDicek = getDocs()
+    .map((d) => {
+      const st = ambilStory(d.slug);
+      return { slug: d.slug, name: d.name, number: d.number, alasan: st ? st.perlu : ['Story tidak tersedia (naskah belum punya esensi atau kelompok ayat)'] };
+    })
+    .filter((x) => x.alasan.length);
   return NextResponse.json({
     ok: true,
     beranda,
+    storyPerluDicek,
     subscribers,
     comments,
     suggestions,

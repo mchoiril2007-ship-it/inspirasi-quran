@@ -5,7 +5,7 @@ import { TombolGulir, TombolLink } from './BerandaTombol';
 export type SuratBlok = { slug: string; number: number; juz: number; name: string; arabic: string; tagline: string; hasVideo: boolean; addedAt: string };
 
 /** Tiga blok berwarna di halaman depan (pola apple.com): pembuka, sorotan juz, surat pilihan. */
-export default function BerandaBlok({ items, b }: { items: SuratBlok[]; b: Beranda }) {
+export default function BerandaBlok({ items, b, tengah }: { items: SuratBlok[]; b: Beranda; tengah?: React.ReactNode }) {
   const s = b.sorotan;
   const dalamJuz = s.juz ? items.filter((i) => i.juz === s.juz) : items;
   const manual = s.daftarSurat
@@ -42,6 +42,8 @@ export default function BerandaBlok({ items, b }: { items: SuratBlok[]; b: Beran
           القرآن
         </div>
       </section>
+
+      {tengah}
 
       {/* 2. SOROTAN: pengumuman aktif, atau surat terbaru otomatis */}
       {s.aktif || !terbaru ? (

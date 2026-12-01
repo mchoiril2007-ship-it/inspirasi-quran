@@ -6,6 +6,7 @@ import { ShareButton } from '@/components/Share';
 import Comments from '@/components/Comments';
 import { getDoc, getDocs, getSurah } from '@/lib/content';
 import { buatRingkas } from '@/lib/ringkas';
+import { ambilStory } from '@/lib/storyData';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -47,6 +48,13 @@ export default async function SuratLayout({ children, params }: { children: Reac
           {s.ayat} ayat · {s.place}
         </p>
         <SuratStats slug={slug} />
+        {ambilStory(slug) ? (
+          <p className="story-masuk">
+            <Link href={`/story/${slug}`} className="story-masuk-tombol">
+              1 Menit Memahami ›
+            </Link>
+          </p>
+        ) : null}
       </header>
       <Tabs slug={slug} ringkas={!!buatRingkas(doc)} />
       {children}

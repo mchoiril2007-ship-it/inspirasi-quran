@@ -149,7 +149,11 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
                   <Link key={it.slug} href={`/surat/${it.slug}`} className="shelf-card">
                     <div className="shelf-upper">
                       <span className="shelf-eyebrow">Surat ke-{it.number}</span>
-                      {it.baru ? <span className="shelf-baru">BARU</span> : null}
+                      {it.baru ? (
+                        <span className="pita" aria-label="Baru">
+                          <span className="pita-isi">BARU</span>
+                        </span>
+                      ) : null}
                       <h3>{it.name.replace(/-/g, '\u2011')}</h3>
                       <p className="shelf-meaning">{it.meaning}</p>
                       <SuratStats slug={it.slug} compact />

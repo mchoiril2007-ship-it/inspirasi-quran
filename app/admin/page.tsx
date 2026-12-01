@@ -350,6 +350,20 @@ export default function Admin() {
         {data.suggestions?.ok !== false && !sugg.length ? <div className="row">Belum ada saran.</div> : null}
       </div>
 
+      <h2 id="story-dicek">Story perlu dicek ({(data.storyPerluDicek || []).length})</h2>
+      <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>"1 Menit Memahami" diambil otomatis dari naskah. Surat di bawah ini ada bagian yang tidak ditemukan atau diganti kalimat cadangan, jadi mohon diperiksa.</p>
+      <div className="list">
+        {(data.storyPerluDicek || []).map((x: any) => (
+          <div className="row" key={x.slug}>
+            <a href={`/story/${x.slug}`}>
+              {x.number}. {x.name}
+            </a>
+            <small>{x.alasan.join('; ')}</small>
+          </div>
+        ))}
+        {!(data.storyPerluDicek || []).length ? <div className="row">Semua Story lengkap. ✓</div> : null}
+      </div>
+
       <h2 id="beranda">Blok Halaman Depan</h2>
       <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>Atur blok sorotan (misalnya pengumuman juz) dan surat pilihan yang tampil di halaman depan.</p>
       <BerandaForm pw={pw} awal={data.beranda} docs={data.docs} />
