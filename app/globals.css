@@ -930,9 +930,10 @@ a.ps-link:hover .ps-nama { color: #1C3F8F; text-decoration: underline; }
 
 /* ===== Tab Ringkas: susunan baru ===== */
 .rk > .rk-esensi:first-child { margin-top: 30px; }
-.rk-esensi { background: #F5F5F7; border-radius: 24px; padding: 24px; }
+.rk-esensi { background: none; padding: 0; margin-bottom: 64px; }
 .rk-esensi-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #1C3F8F; margin-bottom: 14px; }
-.rk-esensi p { margin: 0 0 .9em; padding-left: 16px; border-left: 3px solid #1C3F8F; font-size: 17.5px; line-height: 1.75; color: #1D1D1F; }
+.rk-esensi p { margin: 0 0 1em; padding: 0; border: 0; font-size: 18px; font-weight: 400; line-height: 1.6; color: #1D1D1F; }
+.pm-atas { margin-bottom: 28px; }
 .rk-esensi p:last-child { margin-bottom: 0; }
 
 /* Peta mendatar: sebelumnya | surat ini | sesudahnya */
@@ -976,9 +977,8 @@ a.pm-link:hover .pm-nama { color: #1C3F8F; text-decoration: underline; }
 .pk-ayat { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #1C3F8F; }
 .pk-teks { font-size: 16.5px; line-height: 1.45; color: #1D1D1F; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-tema='terang']) .rk-esensi { background: #1C1C1E; }
   :root:not([data-tema='terang']) .rk-esensi-label, :root:not([data-tema='terang']) .pm-label-ini, :root:not([data-tema='terang']) .pm-isi-label, :root:not([data-tema='terang']) .pk-ayat { color: #6F9BFF; }
-  :root:not([data-tema='terang']) .rk-esensi p { color: #F5F5F7; border-left-color: #6F9BFF; }
+  :root:not([data-tema='terang']) .rk-esensi p { color: #F5F5F7; }
   :root:not([data-tema='terang']) .pm-titik::before, :root:not([data-tema='terang']) .pm-titik::after, :root:not([data-tema='terang']) .pk-g::before, :root:not([data-tema='terang']) .pk-g::after { background: rgba(111, 155, 255, .4); }
   :root:not([data-tema='terang']) .pm-dot-kosong { border-color: #6F9BFF; }
   :root:not([data-tema='terang']) .pm-dot-ini, :root:not([data-tema='terang']) .pk-dot { background: #6F9BFF; }
@@ -986,9 +986,8 @@ a.pm-link:hover .pm-nama { color: #1C3F8F; text-decoration: underline; }
   :root:not([data-tema='terang']) .pm-nama-ini, :root:not([data-tema='terang']) .pk-teks { color: #F5F5F7; }
   :root:not([data-tema='terang']) a.pm-link:hover .pm-nama { color: #6F9BFF; }
 }
-:root[data-tema='gelap'] .rk-esensi { background: #1C1C1E; }
 :root[data-tema='gelap'] .rk-esensi-label, :root[data-tema='gelap'] .pm-label-ini, :root[data-tema='gelap'] .pm-isi-label, :root[data-tema='gelap'] .pk-ayat { color: #6F9BFF; }
-:root[data-tema='gelap'] .rk-esensi p { color: #F5F5F7; border-left-color: #6F9BFF; }
+:root[data-tema='gelap'] .rk-esensi p { color: #F5F5F7; }
 :root[data-tema='gelap'] .pm-titik::before, :root[data-tema='gelap'] .pm-titik::after, :root[data-tema='gelap'] .pk-g::before, :root[data-tema='gelap'] .pk-g::after { background: rgba(111, 155, 255, .4); }
 :root[data-tema='gelap'] .pm-dot-kosong { border-color: #6F9BFF; }
 :root[data-tema='gelap'] .pm-dot-ini, :root[data-tema='gelap'] .pk-dot { background: #6F9BFF; }

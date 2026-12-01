@@ -46,7 +46,7 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
       {/* 2. PETA SURATNYA */}
       {p ? (
         <>
-          <h2 className="rk-h2">Peta suratnya</h2>
+          <span className="pm-isi-label pm-atas">Hubungan antarsurat</span>
           {/* Surat pertama/terakhir tidak punya sebelum/sesudah: peta diatur ulang jadi dua kolom setara */}
           <div className={`pm ${p.sebelum && p.sesudah ? 'pm-3' : 'pm-2'}`}>
             <Samping s={p.sebelum} label="Sebelumnya" pos="pm-awal" />
@@ -77,9 +77,6 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
           ) : null}
         </>
       ) : null}
-
-      {/* 3. PENUTUP */}
-      {r.kalimatEmas ? <p className="rk-emas">{r.kalimatEmas}</p> : null}
 
       <p className="rk-cta">
         <Link href={`/surat/${slug}/baca`} className="rk-tombol">

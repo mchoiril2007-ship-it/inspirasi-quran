@@ -73,7 +73,7 @@ export function buatRingkas(doc: Doc): Ringkas | null {
   const penutup = blokPenutup.filter((b) => b.type === 'p').map((b) => (b as any).text as string);
   const emas = blokPenutup.find((b) => b.type === 'callout' && b.variant === 'golden') as any;
 
-  if (!inti.length || !penutup.length) return null;
+  if (!inti.length) return null;
 
   // Peta: data tulisan tangan, atau gambar + paragraf keterangan
   const data = bacaPeta(doc.slug);
@@ -141,7 +141,6 @@ export function buatRingkas(doc: Doc): Ringkas | null {
     const terakhir = penutup[penutup.length - 1] || '';
     const ks = terakhir.split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z“"(‘])/).map((x) => x.trim()).filter(Boolean);
     kalimatPenutup = ks[ks.length - 1] || null;
-    if (kalimatPenutup) perlu.push('kalimat penutup tidak ada di naskah; dipakai kalimat terakhir paragraf penutup');
   }
   const petaS = buatPetaSurat(doc);
 
