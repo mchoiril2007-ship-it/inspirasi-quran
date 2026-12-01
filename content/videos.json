@@ -5,6 +5,14 @@
   "handle": "@quraninspiration"
  },
  "bySurah": {
+  "at-talaq": [
+   {
+    "id": "FsJ-IZrkNRo",
+    "title": "Keputusan Cerai Saat Emosi ?. Tunggu dulu, beri Jeda. #attalaq",
+    "publishedAt": "2026-11-30T23:16:10Z",
+    "matchedBy": "hashtag"
+   }
+  ],
   "at-taghabun": [
    {
     "id": "4w3afWI13cI",
@@ -203,6 +211,12 @@
     "title": "Memenuhi pikiran dengan masalah, akhirnya hati nya jadi baper",
     "publishedAt": "2022-08-19T23:43:37Z",
     "matchedBy": "playlist"
+   },
+   {
+    "id": "v6uR4KqVmMU",
+    "title": "Pemuda Ashabul Kahfi",
+    "publishedAt": "2021-08-31T03:09:20Z",
+    "matchedBy": "judul"
    },
    {
     "id": "ztBTqRYouTg",
@@ -843,12 +857,6 @@
     "title": "Kita pikir bisa mengatur semuanya. #inspirasiquran #alfatihah #kontenislami",
     "publishedAt": "2025-08-28T09:00:26Z",
     "matchedBy": "hashtag"
-   },
-   {
-    "id": "grmUusZnS6s",
-    "title": "Tafsir Quran Surat Al-Fatihah | #QuranInspiration",
-    "publishedAt": "2021-09-24T10:00:22Z",
-    "matchedBy": "judul"
    },
    {
     "id": "grmUusZnS6s",
@@ -2085,6 +2093,12 @@
     "matchedBy": "tag"
    },
    {
+    "id": "AjinhaQ1iDk",
+    "title": "Bersyukur ketika mendapat musibah, bersama Koh Steven Indra Wibowo - Part 1 | #QuranInspiration",
+    "publishedAt": "2020-06-17T23:00:03Z",
+    "matchedBy": "tag"
+   },
+   {
     "id": "dtkopBJkwjI",
     "title": "Quran Inspiration Spesial Idul Fitri 1441H, part 2 | #QuranInspiration",
     "publishedAt": "2020-05-25T13:00:23Z",
@@ -2531,12 +2545,6 @@
     "title": "Quran Inspiration : Menasehati muslim yang berbuat salah",
     "publishedAt": "2016-10-18T19:17:00Z",
     "matchedBy": "tag"
-   },
-   {
-    "id": "xE5_RvriCE8",
-    "title": "Quran Inspiration : Musa dan Isa untuk Bani Israil",
-    "publishedAt": "2016-10-18T01:44:28Z",
-    "matchedBy": "judul"
    }
   ],
   "al-hasyr": [
@@ -3482,9 +3490,9 @@
    "publishedAt": "2025-12-26T00:11:19Z"
   },
   {
-   "id": "TmXhPdpLt9A",
-   "title": "Marah ketika gagal",
-   "publishedAt": "2025-12-26T00:11:07Z"
+   "id": "jGh6Ivh4FEI",
+   "title": "Mengalami Anxiety, burnout dan overthinking",
+   "publishedAt": "2025-12-26T00:11:19Z"
   },
   {
    "id": "R1ZkyxSkM40",
@@ -5210,6 +5218,11 @@
    "id": "LD5yT_WoVvQ",
    "title": "Quran Inspiration : Al Khausar",
    "publishedAt": "2016-10-18T11:24:46Z"
+  },
+  {
+   "id": "AJ5sgTp_cAo",
+   "title": "Inspirasi dr seorang muallaf",
+   "publishedAt": "2016-10-17T22:04:47Z"
   },
   {
    "id": "xu9WAb23KJc",
