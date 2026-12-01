@@ -3,7 +3,6 @@ import crypto from 'node:crypto';
 import { bridgeCall, bridgeConfig } from '@/lib/bridge';
 import { getAudio, getDocs, getVideosData } from '@/lib/content';
 import { bacaKamus, gabungPersetujuan } from '@/lib/nama-surat.mjs';
-import { buatRingkas } from '@/lib/ringkas';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -75,11 +74,6 @@ export async function POST(req: Request) {
     disetujui: disetujui.has(d.number),
   }));
 
-  // Ringkas (tab Ringkas) yang ada bagian disusun otomatis dan perlu diperiksa pemilik
-  const petaPerluDicek = getDocs()
-    .map((d) => ({ slug: d.slug, name: d.name, number: d.number, alasan: buatRingkas(d)?.perluDicek || [] }))
-    .filter((x) => x.alasan.length);
-
   const owner = process.env.VERCEL_GIT_REPO_OWNER;
   const repo = process.env.VERCEL_GIT_REPO_SLUG;
   let status: any = null;
@@ -97,7 +91,6 @@ export async function POST(req: Request) {
     comments,
     suggestions,
     namaSurat,
-    petaPerluDicek,
     namaSuratInfo,
     status,
     repo: owner && repo ? `${owner}/${repo}` : null,

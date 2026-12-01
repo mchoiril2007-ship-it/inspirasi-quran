@@ -251,22 +251,6 @@ export default function Admin() {
         {data.suggestions?.ok !== false && !sugg.length ? <div className="row">Belum ada saran.</div> : null}
       </div>
 
-      <h2 id="peta-dicek">Ringkas perlu dicek ({(data.petaPerluDicek || []).length})</h2>
-      <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>
-        Tab Ringkas disusun otomatis dari naskah. Surat di bawah ini ada bagian yang disusun dari isi naskah (bukan dari bagian yang tertulis jelas), jadi mohon diperiksa. Kalau ada yang perlu diubah, sebutkan suratnya dan kalimat yang benar.
-      </p>
-      <div className="list">
-        {(data.petaPerluDicek || []).map((x: any) => (
-          <div className="row" key={x.slug}>
-            <a href={`/surat/${x.slug}`}>
-              {x.number}. {x.name}
-            </a>
-            <small>{x.alasan.join('; ')}</small>
-          </div>
-        ))}
-        {!(data.petaPerluDicek || []).length ? <div className="row">Semua ringkasan sudah diperiksa. ✓</div> : null}
-      </div>
-
       <h2 id="nama-surat">Cek Pelafalan Nama Surat</h2>
       <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>
         Dengarkan tiap nama surat yang dibacakan suara AI Arab (didahului kata &quot;Surat&quot;). Tekan <b>Setujui</b> kalau pelafalannya benar. Nama yang belum disetujui tetap dibacakan dengan pelafalan Indonesia. Setelah disetujui, audio surat yang menyebut nama itu dibuat ulang otomatis pada sinkron berikutnya.

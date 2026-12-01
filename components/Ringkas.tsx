@@ -43,26 +43,11 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
         ))}
       </section>
 
-      {/* 2. PETA SURATNYA */}
+      {/* 2. ISI SURAT */}
       {p ? (
         <>
-          <span className="pm-isi-label pm-atas">Hubungan antarsurat</span>
-          {/* Surat pertama/terakhir tidak punya sebelum/sesudah: peta diatur ulang jadi dua kolom setara */}
-          <div className={`pm ${p.sebelum && p.sesudah ? 'pm-3' : 'pm-2'}`}>
-            <Samping s={p.sebelum} label="Sebelumnya" pos="pm-awal" />
-            <div className={`pm-kol pm-ini ${!p.sebelum ? 'pm-awal' : !p.sesudah ? 'pm-akhir' : ''}`}>
-              <span className="pm-titik">
-                <span className="pm-dot pm-dot-ini" aria-hidden="true" />
-              </span>
-              <span className="pm-label pm-label-ini">Surat ini</span>
-              <span className="pm-nama-ini">{p.nama}</span>
-              {p.ini ? <span className="pm-kal pm-kal-ini">{p.ini}</span> : null}
-            </div>
-            <Samping s={p.sesudah} label="Sesudahnya" pos="pm-akhir" />
-          </div>
           {p.kelompok.length ? (
             <>
-              <div className="pm-pisah" role="separator" />
               <span className="pm-isi-label">Isi surat</span>
               <ol className="pk">
                 {p.kelompok.map((k, i) => (
