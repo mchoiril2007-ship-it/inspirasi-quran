@@ -1,6 +1,7 @@
 {
  "_catatan": "Isi bawaan blok halaman depan. Pemilik bisa menggantinya dari halaman admin (tersimpan di jembatan Google); bila belum ada, dipakai isi ini.",
  "sorotan": {
+  "aktif": true,
   "label": "BARU",
   "judul": "Juz 30",
   "kalimat": "{jumlah} surat pendek, kini dipahami utuh.",

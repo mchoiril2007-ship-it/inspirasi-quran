@@ -2,7 +2,7 @@ import base from '../content/beranda.json';
 import { bridgeConfig } from './bridge';
 
 export type Beranda = {
-  sorotan: { label: string; judul: string; kalimat: string; juz: number; tombolSelengkapnya: string; tombolDengarkan: string; slugDengarkan: string; daftarSurat: string };
+  sorotan: { aktif: boolean; label: string; judul: string; kalimat: string; juz: number; tombolSelengkapnya: string; tombolDengarkan: string; slugDengarkan: string; daftarSurat: string };
   pilihan: { slug: string; tema: string };
 };
 
@@ -18,6 +18,7 @@ export function rapikanBeranda(x: any): Beranda {
   const juz = Number(s.juz);
   return {
     sorotan: {
+      aktif: typeof s.aktif === 'boolean' ? s.aktif : b.sorotan.aktif,
       label: teks(s.label, b.sorotan.label, 30),
       judul: teks(s.judul, b.sorotan.judul, 60) || b.sorotan.judul,
       kalimat: teks(s.kalimat, b.sorotan.kalimat, 200) || b.sorotan.kalimat,

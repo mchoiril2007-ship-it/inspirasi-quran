@@ -45,7 +45,7 @@ export function ReadingProgress() {
   return <div ref={ref} className="progress" aria-hidden="true" />;
 }
 
-type CardItem = { slug: string; number: number; juz: number; name: string; arabic: string; meaning: string; ayat: number; place: string; tagline: string; aliases: string[]; hasVideo: boolean; hasAudio: boolean };
+type CardItem = { slug: string; number: number; juz: number; name: string; arabic: string; meaning: string; ayat: number; place: string; tagline: string; aliases: string[]; hasVideo: boolean; hasAudio: boolean; addedAt: string; baru: boolean };
 
 export function SuratSearch({ items }: { items: CardItem[] }) {
   const rail = useRef<HTMLDivElement>(null);
@@ -53,7 +53,12 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
   const [juz, setJuz] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
   const juzList = useMemo(() => [...new Set(items.map((i) => i.juz))].sort((a, b) => a - b), [items]);
-  const list = useMemo(() => (juz === null ? items : items.filter((i) => i.juz === juz)), [items, juz]);
+  // Surat berlabel BARU di paling kiri (terbaru dulu); sisanya urut nomor surat. Berlaku juga di dalam juz.
+  const urut = useMemo(
+    () => [...items].sort((a, b) => (a.baru === b.baru ? (a.baru ? b.addedAt.localeCompare(a.addedAt) || b.number - a.number : a.number - b.number) : a.baru ? -1 : 1)),
+    [items],
+  );
+  const list = useMemo(() => (juz === null ? urut : urut.filter((i) => i.juz === juz)), [urut, juz]);
   const filterRef = useRef<HTMLDivElement>(null);
 
   // Penyaring juz dari tombol di blok halaman depan ("Selengkapnya")
@@ -144,11 +149,12 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
                   <Link key={it.slug} href={`/surat/${it.slug}`} className="shelf-card">
                     <div className="shelf-upper">
                       <span className="shelf-eyebrow">Surat ke-{it.number}</span>
+                      {it.baru ? <span className="shelf-baru">BARU</span> : null}
                       <h3>{it.name.replace(/-/g, '\u2011')}</h3>
                       <p className="shelf-meaning">{it.meaning}</p>
-                      {it.tagline ? <p className="shelf-tagline">{it.tagline}</p> : null}
                       <SuratStats slug={it.slug} compact />
                     </div>
+                    {it.tagline ? <p className="shelf-tagline">{it.tagline}</p> : <span className="shelf-tagline" />}
                     <div className="shelf-lower">
                       <span className="shelf-ar" lang="ar">
                         {it.arabic}

@@ -1,7 +1,8 @@
 import type { Beranda } from '@/lib/beranda';
+import Link from 'next/link';
 import { TombolGulir, TombolLink } from './BerandaTombol';
 
-export type SuratBlok = { slug: string; number: number; juz: number; name: string; arabic: string; tagline: string; hasVideo: boolean };
+export type SuratBlok = { slug: string; number: number; juz: number; name: string; arabic: string; tagline: string; hasVideo: boolean; addedAt: string };
 
 /** Tiga blok berwarna di halaman depan (pola apple.com): pembuka, sorotan juz, surat pilihan. */
 export default function BerandaBlok({ items, b }: { items: SuratBlok[]; b: Beranda }) {
@@ -14,6 +15,7 @@ export default function BerandaBlok({ items, b }: { items: SuratBlok[]; b: Beran
   const sorot = manual.length ? manual.map((m) => items.find((i) => i.slug === m)).filter(Boolean) as SuratBlok[] : dalamJuz;
   const kalimat = s.kalimat.replace(/\{jumlah\}/g, String(dalamJuz.length));
   const dengarkan = items.find((i) => i.slug === s.slugDengarkan) || sorot[0] || dalamJuz[0] || items[0];
+  const terbaru = [...items].sort((x, y) => (y.addedAt || '').localeCompare(x.addedAt || '') || y.number - x.number)[0];
   const tonton = items.find((i) => i.hasVideo) || items[0];
   const pilih = items.find((i) => i.slug === b.pilihan.slug) || items[0];
   const tema = b.pilihan.tema || pilih?.tagline || '';
@@ -41,31 +43,64 @@ export default function BerandaBlok({ items, b }: { items: SuratBlok[]; b: Beran
         </div>
       </section>
 
-      {/* 2. SOROTAN JUZ */}
-      <section className="blok blok-navy" aria-labelledby="blok-sorotan">
-        <div className="blok-isi">
-          {s.label ? <span className="blok-label">{s.label}</span> : null}
-          <h2 id="blok-sorotan" className="blok-judul">
-            {s.judul}
-          </h2>
-          <p className="blok-kalimat">{kalimat}</p>
-          <div className="blok-tombol">
-            <TombolGulir juz={s.juz || null} className="kapsul kapsul-isi2">
-              {s.tombolSelengkapnya}
-            </TombolGulir>
-            {dengarkan ? (
-              <TombolLink href={`/surat/${dengarkan.slug}/dengarkan`} className="kapsul kapsul-garis2">
-                {s.tombolDengarkan}
-              </TombolLink>
-            ) : null}
+      {/* 2. SOROTAN: pengumuman aktif, atau surat terbaru otomatis */}
+      {s.aktif || !terbaru ? (
+        <section className="blok blok-navy" aria-labelledby="blok-sorotan">
+          <div className="blok-isi">
+            {s.label ? <span className="blok-label">{s.label}</span> : null}
+            <h2 id="blok-sorotan" className="blok-judul">
+              {s.judul}
+            </h2>
+            <p className="blok-kalimat">{kalimat}</p>
+            <div className="blok-tombol">
+              <TombolGulir juz={s.juz || null} className="kapsul kapsul-isi2">
+                {s.tombolSelengkapnya}
+              </TombolGulir>
+              {dengarkan ? (
+                <TombolLink href={`/surat/${dengarkan.slug}/dengarkan`} className="kapsul kapsul-garis2">
+                  {s.tombolDengarkan}
+                </TombolLink>
+              ) : null}
+            </div>
           </div>
-        </div>
-        <ul className="blok-nama-surat" lang="ar" aria-label="Surat yang disorot">
-          {sorot.map((i) => (
-            <li key={i.slug}>{i.arabic}</li>
-          ))}
-        </ul>
-      </section>
+          <ul className="blok-latin" aria-label="Surat yang disorot">
+            {sorot.map((i) => (
+              <li key={i.slug}>
+                <Link href={`/surat/${i.slug}`} className="blok-latin-link">
+                  <span className="blok-latin-nama">{i.name.replace(/-/g, '\u2011')}</span>
+                  <span className="blok-latin-arab" lang="ar" aria-hidden="true">
+                    {i.arabic}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <section className="blok blok-navy" aria-labelledby="blok-sorotan">
+          <div className="blok-isi">
+            <span className="blok-label">BARU</span>
+            <h2 id="blok-sorotan" className="blok-judul">
+              {terbaru.name.replace(/-/g, '\u2011')}
+            </h2>
+            {terbaru.tagline ? <p className="blok-kalimat">{terbaru.tagline}</p> : null}
+            <div className="blok-tombol">
+              <TombolLink href={`/surat/${terbaru.slug}/baca`} className="kapsul kapsul-isi2">
+                Baca
+              </TombolLink>
+              <TombolLink href={`/surat/${terbaru.slug}/dengarkan`} className="kapsul kapsul-garis2">
+                Dengarkan
+              </TombolLink>
+            </div>
+          </div>
+          <Link href={`/surat/${terbaru.slug}`} className="blok-terbaru-visual">
+            <span className="blok-terbaru-nama">{terbaru.name.replace(/-/g, '\u2011')}</span>
+            <span className="blok-latin-arab blok-terbaru-arab" lang="ar" aria-hidden="true">
+              {terbaru.arabic}
+            </span>
+          </Link>
+        </section>
+      )}
 
       {/* 3. SURAT PILIHAN */}
       {pilih ? (

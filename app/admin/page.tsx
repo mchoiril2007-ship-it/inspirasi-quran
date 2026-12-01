@@ -11,7 +11,7 @@ function toCsv(rows: Row[]) {
   return ['Waktu,Nama,Email,WhatsApp,Halaman', ...rows.map((r) => [r.time, r.name, r.email, r.whatsapp, r.page].map(esc).join(','))].join('\n');
 }
 
-type Bf = { sorotan: { label: string; judul: string; kalimat: string; juz: number; tombolSelengkapnya: string; tombolDengarkan: string; slugDengarkan: string; daftarSurat: string }; pilihan: { slug: string; tema: string } };
+type Bf = { sorotan: { aktif: boolean; label: string; judul: string; kalimat: string; juz: number; tombolSelengkapnya: string; tombolDengarkan: string; slugDengarkan: string; daftarSurat: string }; pilihan: { slug: string; tema: string } };
 
 function BerandaForm({ pw, awal, docs }: { pw: string; awal: Bf; docs: { slug: string; name: string; number: number }[] }) {
   const [f, setF] = useState<Bf>(awal);
@@ -41,6 +41,13 @@ function BerandaForm({ pw, awal, docs }: { pw: string; awal: Bf; docs: { slug: s
   return (
     <form onSubmit={simpan} className="list" style={{ padding: 16 }}>
       <b>Blok sorotan (biru tua)</b>
+      <div className="field">
+        <label htmlFor="b-mode">Isi blok sorotan</label>
+        <select id="b-mode" value={s.aktif ? 'pengumuman' : 'terbaru'} onChange={(e) => setF((c) => ({ ...c, sorotan: { ...c.sorotan, aktif: e.target.value === 'pengumuman' } }))}>
+          <option value="pengumuman">Pengumuman aktif (isi di bawah)</option>
+          <option value="terbaru">Tampilkan surat terbaru otomatis</option>
+        </select>
+      </div>
       <div className="field">
         <label htmlFor="b-label">Label kecil</label>
         <input id="b-label" value={s.label} onChange={(e) => setS('label', e.target.value)} maxLength={30} />

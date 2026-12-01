@@ -1,8 +1,10 @@
 import { SuratSearch } from '@/components/Client';
 import BerandaBlok from '@/components/Beranda';
 import { getBeranda } from '@/lib/beranda';
+import { ditambahkan, isBaru } from '@/lib/baru';
+import VideoTerbaru from '@/components/VideoTerbaru';
 import { juzOf } from '@/lib/juz';
-import { getAudio, getDocs, getSurah, getVideos } from '@/lib/content';
+import { getAudio, getDocs, getSurah, getVideos, getVideosData } from '@/lib/content';
 
 export const revalidate = 60;
 
@@ -23,8 +25,18 @@ export default async function Home() {
       aliases: s.aliases,
       hasVideo: getVideos(d.slug).length > 0,
       hasAudio: !!getAudio(d.slug),
+      addedAt: ditambahkan(d.slug),
+      baru: isBaru(d.slug),
     };
   });
+  const vd = getVideosData();
+  const semuaVideo = [
+    ...Object.entries(vd.bySurah || {}).flatMap(([slug, list]) => list.map((v) => ({ ...v, slug }))),
+    ...(vd.unmatched || []).map((v) => ({ ...v, slug: '' })),
+  ]
+    .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
+    .slice(0, 5)
+    .map((v) => ({ id: v.id, title: v.title, slug: v.slug, surat: v.slug ? getSurah(v.slug)?.name || '' : '' }));
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -34,7 +46,8 @@ export default async function Home() {
   };
   return (
     <>
-      <BerandaBlok items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo }))} b={beranda} />
+      <BerandaBlok items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo, addedAt: i.addedAt }))} b={beranda} />
+      <VideoTerbaru videos={semuaVideo} />
       <SuratSearch items={items} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>

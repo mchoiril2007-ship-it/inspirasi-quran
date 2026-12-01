@@ -120,6 +120,15 @@ async function syncNaskah(bridge) {
       saveImages(doc);
       doc.source = { fileId: f.id, fileName: f.name, modifiedTime: f.modifiedTime, updatedAt: f.modifiedTime };
       writeJson(path.join(SURAT_DIR, `${s.slug}.json`), doc);
+      if (!existing) {
+        // catat kapan surat pertama kali tayang (label BARU 14 hari di halaman depan)
+        const fTambah = path.join(CONTENT, 'ditambahkan.json');
+        const tambah = readJson(fTambah, {});
+        if (!tambah[s.slug]) {
+          tambah[s.slug] = new Date().toISOString();
+          writeJson(fTambah, tambah);
+        }
+      }
       status.naskah.push({ file: f.name, slug: s.slug, status: 'ok', message: existing ? `Diperbarui (${ayahCount} kutipan ayat)` : `Halaman baru dibuat (${ayahCount} kutipan ayat)` });
     } catch (e) {
       status.naskah.push({ file: f.name, slug: s.slug, status: 'error', message: 'Gagal diproses: ' + e.message });
