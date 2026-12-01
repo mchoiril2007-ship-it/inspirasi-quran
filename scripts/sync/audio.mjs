@@ -70,6 +70,15 @@ export function buildScript(doc, dict = null, opts = {}) {
     if (t && /[a-z0-9]/i.test(t)) seg.push({ kind: 'tts', text: t, chapter });
   };
   const pause = (ms) => seg.push({ kind: 'silence', ms });
+  // Konteks ayat untuk "Kalimat kunci ayat …" (Golden Sentence dibacakan sebagai "Kalimat kunci", bukan istilah Inggris)
+  let ayatCtx = null;
+  const urut = ['pertama', 'kedua', 'ketiga', 'keempat', 'kelima', 'keenam', 'ketujuh', 'kedelapan', 'kesembilan', 'kesepuluh'];
+  const awalanKunci = () => {
+    if (!ayatCtx) return 'Kalimat kunci';
+    const { a, z } = ayatCtx;
+    if (z && z !== a) return `Kalimat kunci ayat ${a} sampai ${z}`;
+    return `Kalimat kunci ayat ${a >= 1 && a <= 10 ? urut[a - 1] : a}`;
+  };
 
   say(`${doc.title}. ${doc.tagline || ''}`, 'Pembuka');
   pause(900);
@@ -78,15 +87,19 @@ export function buildScript(doc, dict = null, opts = {}) {
     const s0 = seg.length;
     switch (b.type) {
       case 'h2':
+        ayatCtx = null;
         pause(900);
         say(`Bagian ${b.num || ''}. ${b.text}.`, b.text);
         pause(600);
         break;
-      case 'h3':
+      case 'h3': {
+        const am = b.text.match(/^Ayat\s+(\d+)(?:\s*(?:-|–|sampai|dan)\s*(\d+))?/i);
+        if (am) ayatCtx = { a: +am[1], z: am[2] ? +am[2] : null };
         pause(700);
         say(b.text.replace(/^Ayat\s+(\d+)\s*[–-]\s*(\d+)\s*:/i, 'Ayat $1 sampai $2.').replace(/:/, '.') + '.', b.text);
         pause(400);
         break;
+      }
       case 'label':
         pause(300);
         say(b.text + '.');
@@ -105,7 +118,8 @@ export function buildScript(doc, dict = null, opts = {}) {
         break;
       case 'callout':
         pause(300);
-        sayMixed(`${b.label ? b.label + '. ' : ''}${b.text}`);
+        if (b.variant === 'golden') sayMixed(`${awalanKunci()}. ${b.text}`);
+        else sayMixed(`${b.label ? b.label + '. ' : ''}${b.text}`);
         pause(500);
         break;
       case 'table':
