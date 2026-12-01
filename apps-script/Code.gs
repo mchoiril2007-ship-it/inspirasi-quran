@@ -20,6 +20,8 @@
  *  GET  ?key=..&action=allSuggestions     -> semua saran (untuk halaman admin)
  *  POST {key, action:'setSuggestionStatus', id, status}  -> Baru / Sudah dibaca / Sudah ditanggapi
  *  POST {key, action:'deleteSuggestion', id}  -> hapus saran
+ *  POST {key, action:'track', slug, m, u, p?} -> pelacak pembaca (tanpa data pribadi): tambah hitungan metrik m (u=1 bila unik hari itu)
+ *  GET  ?key=..&action=trackReport&hari=N -> data pelacak N hari terakhir (untuk dasbor admin)
  *  GET  ?key=..&action=storyList          -> Story "1 Menit Memahami" draf yang sudah disetujui pemilik ({slug: hash})
  *  POST {key, action:'storySetuju', slug, hash, batal?} -> setujui (atau batalkan) Story draf untuk materi dengan hash itu
  *  GET  ?key=..&action=berandaGet         -> isi blok halaman depan (JSON) yang diatur dari halaman admin
@@ -82,6 +84,10 @@ function handle_(p) {
         return json_(setSuggestionStatus_(p.id, p.status));
       case 'deleteSuggestion':
         return json_(deleteSuggestion_(p.id));
+      case 'track':
+        return json_(track_(p.slug, p.m, p.u, p.p));
+      case 'trackReport':
+        return json_(trackReport_(p.hari));
       case 'storyList':
         return json_(storyList_());
       case 'storySetuju':
@@ -311,7 +317,96 @@ function stats_() {
     out[m[1]] = out[m[1]] || { baca: 0, dengar: 0, tonton: 0 };
     out[m[1]][m[2]] = parseInt(all[k], 10) || 0;
   });
+  // tambahan dari pelacak: Ringkas dibuka & Story dibuka (jumlah total sepanjang waktu)
+  var sh = trackSheet_('StatistikTotal');
+  var vals = sh.getDataRange().getValues();
+  var iR = 2 + TRACK_METRICS.indexOf('r') * 2;
+  var iS = 2 + TRACK_METRICS.indexOf('so') * 2;
+  for (var i = 1; i < vals.length; i++) {
+    var slug = String(vals[i][1] || '');
+    if (!slug) continue;
+    out[slug] = out[slug] || { baca: 0, dengar: 0, tonton: 0 };
+    out[slug].ringkas = Number(vals[i][iR]) || 0;
+    out[slug].story = Number(vals[i][iS]) || 0;
+  }
   return out;
+}
+
+// ---------- Pelacak pembaca (tanpa data pribadi; disimpan di lembar "Statistik" dan "StatistikTotal") ----------
+// Metrik: r=Ringkas dibuka, b=Baca dibuka, bs=Baca sampai akhir, t=video diputar, d=audio diputar, ds=audio selesai,
+// so=Story dibuka, sl=Story sampai layar terakhir, p0..p7=pembaca tiap layar Story, ka/kl/kd/kb=klik Baca ayatnya/Baca lengkap/Dengarkan/Bagikan.
+// Tiap metrik punya dua kolom: total dan unik (satu perangkat sekali per hari; ditentukan di sisi pengunjung, server tidak menyimpan ID perangkat).
+var TRACK_METRICS = ['r', 'b', 'bs', 't', 'd', 'ds', 'so', 'sl', 'p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'ka', 'kl', 'kd', 'kb'];
+
+function trackSheet_(name) {
+  var ss = sheet_().getParent();
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    var head = ['Tanggal', 'Surat'];
+    TRACK_METRICS.forEach(function (m) {
+      head.push(m + ' total', m + ' unik');
+    });
+    sh.appendRow(head);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function trackBump_(sh, tgl, slug, idx, u) {
+  var last = sh.getLastRow();
+  var row = -1;
+  if (last > 1) {
+    var keys = sh.getRange(2, 1, last - 1, 2).getValues();
+    for (var i = keys.length - 1; i >= 0; i--) {
+      if (Number(keys[i][0]) === tgl && keys[i][1] === slug) {
+        row = i + 2;
+        break;
+      }
+    }
+  }
+  if (row < 0) {
+    var z = [tgl, slug];
+    for (var j = 0; j < TRACK_METRICS.length * 2; j++) z.push(0);
+    sh.appendRow(z);
+    row = sh.getLastRow();
+  }
+  var rng = sh.getRange(row, 3 + idx * 2, 1, 2);
+  var v = rng.getValues()[0];
+  rng.setValues([[(Number(v[0]) || 0) + 1, (Number(v[1]) || 0) + (u ? 1 : 0)]]);
+}
+
+function track_(slug, m, u, p) {
+  if (!/^[a-z0-9\-]{2,40}$/.test(slug || '')) return { ok: false, error: 'Data tidak valid' };
+  var key = m === 'sp' ? 'p' + parseInt(p, 10) : String(m || '');
+  var idx = TRACK_METRICS.indexOf(key);
+  if (idx < 0) return { ok: false, error: 'Data tidak valid' };
+  var unik = u === true || u === 1 || u === '1' || u === 'true';
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var tgl = Number(Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyyMMdd'));
+    trackBump_(trackSheet_('Statistik'), tgl, slug, idx, unik);
+    trackBump_(trackSheet_('StatistikTotal'), 0, slug, idx, unik);
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function trackReport_(hari) {
+  var n = Math.max(1, Math.min(120, parseInt(hari, 10) || 70));
+  var batas = Number(Utilities.formatDate(new Date(Date.now() - n * 86400000), 'Asia/Jakarta', 'yyyyMMdd'));
+  var sh = trackSheet_('Statistik');
+  var vals = sh.getDataRange().getValues();
+  var rows = [];
+  for (var i = 1; i < vals.length; i++) {
+    if (Number(vals[i][0]) >= batas) rows.push(vals[i].map(function (x, k) { return k === 1 ? x : Number(x) || 0; }));
+  }
+  var tot = trackSheet_('StatistikTotal').getDataRange().getValues();
+  var total = [];
+  for (var j = 1; j < tot.length; j++) total.push(tot[j].map(function (x, k) { return k === 1 ? x : Number(x) || 0; }));
+  return { ok: true, metrik: TRACK_METRICS, rows: rows, total: total };
 }
 
 // ---------- Komentar (disimpan di lembar "Komentar" pada Google Sheet yang sama) ----------

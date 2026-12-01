@@ -4,9 +4,10 @@ import { bridgeConfig } from './bridge';
 export type Beranda = {
   sorotan: { aktif: boolean; label: string; judul: string; kalimat: string; juz: number; tombolSelengkapnya: string; tombolDengarkan: string; slugDengarkan: string; daftarSurat: string };
   pilihan: { slug: string; tema: string };
+  tampilkanPembaca: boolean;
 };
 
-export const BERANDA_BAWAAN: Beranda = { sorotan: base.sorotan as Beranda['sorotan'], pilihan: base.pilihan as Beranda['pilihan'] };
+export const BERANDA_BAWAAN: Beranda = { sorotan: base.sorotan as Beranda['sorotan'], pilihan: base.pilihan as Beranda['pilihan'], tampilkanPembaca: true };
 
 const teks = (v: unknown, d: string, maks = 200) => (typeof v === 'string' ? v.trim().slice(0, maks) : d);
 
@@ -28,6 +29,7 @@ export function rapikanBeranda(x: any): Beranda {
       slugDengarkan: teks(s.slugDengarkan, '', 80),
       daftarSurat: teks(s.daftarSurat, '', 400),
     },
+    tampilkanPembaca: typeof x?.tampilkanPembaca === 'boolean' ? x.tampilkanPembaca : true,
     pilihan: { slug: teks(p.slug, b.pilihan.slug, 80) || b.pilihan.slug, tema: teks(p.tema, '', 160) },
   };
 }

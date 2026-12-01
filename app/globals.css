@@ -1244,3 +1244,37 @@ html.story-buka, html.story-buka body { overflow: hidden; }
 :root[data-tema='gelap'] .story-status.ok { background: #12301f; color: #7be0a3; }
 :root[data-tema='gelap'] .story-status.warn { background: #3a2410; color: #ffb066; }
 :root[data-tema='gelap'] .story-masalah { color: #ffb066; }
+
+/* ===== Jumlah pembaca (kalem, abu-abu) ===== */
+.hit-mini { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 12.5px; color: #86868b; }
+.hit-mini svg { flex: none; }
+.hit-row { margin: 8px 0 0; font-size: 13px; color: #86868b; text-align: center; }
+.sr-hit { font-size: 12px; line-height: 1.2; color: #86868b; white-space: nowrap; margin-top: -4px; }
+.sr-item { width: 100px; }
+
+/* ===== Admin: dasbor pembaca ===== */
+.dasbor-kartu { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .dasbor-kartu { grid-template-columns: repeat(3, 1fr); } }
+.dasbor-kartu small { display: block; margin-top: 6px; font-size: 13px; color: var(--text-3); }
+.dasbor-kartu small.naik { color: #14663a; }
+.dasbor-kartu small.turun { color: #a14a00; }
+.dasbor-ket { font-size: 13px; color: var(--text-3); margin: 8px 2px; }
+.dasbor-h { font-size: 18px; margin: 22px 0 8px; }
+.dasbor-top { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.8; }
+.dasbor-top span { color: var(--text-3); font-size: 14px; margin-left: 6px; }
+.dasbor-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dasbor-per { display: flex; gap: 6px; }
+.dasbor-per button { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; }
+.dasbor-per button.on { background: var(--btn); color: var(--on-btn); border-color: var(--btn); }
+.dasbor-tabel { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.dasbor-tabel table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dasbor-tabel th, .dasbor-tabel td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+.dasbor-tabel th:first-child, .dasbor-tabel td:first-child { text-align: left; white-space: nowrap; position: sticky; left: 0; background: var(--bg); }
+.dasbor-tabel tbody tr { cursor: pointer; }
+.dasbor-tabel tbody tr.on td { background: var(--bg-alt); }
+.dasbor-detail { margin-top: 14px; background: var(--bg-alt); border-radius: 14px; padding: 6px 16px 16px; }
+.dasbor-fakta { margin: 0 0 12px; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+.dasbor-chart { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.dasbor-chart-baris { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 10px; font-size: 13px; }
+.dasbor-chart-baris i { display: block; height: 14px; min-width: 2px; border-radius: 7px; background: linear-gradient(90deg, #0a1a3f, #2a55b0); }
+.dasbor-chart-baris small { color: var(--text-3); }

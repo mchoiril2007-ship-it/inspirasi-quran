@@ -1,7 +1,7 @@
 import Article from '@/components/Article';
 import { ReadingProgress } from '@/components/Client';
 import ReadAlong from '@/components/ReadAlong';
-import { TrackView } from '@/components/Stats';
+import { TrackAkhirBaca, TrackView } from '@/components/Stats';
 import { getAudio, getDoc, getSurah, SITE_URL } from '@/lib/content';
 
 // Isi tab Baca: naskah lengkap, ReadAlong, daftar isi, JSON-LD, penghitung "dibaca".
@@ -44,6 +44,7 @@ export default function BacaView({ slug }: { slug: string }) {
         </details>
       ) : null}
       <Article blocks={doc.blocks} />
+      <TrackAkhirBaca slug={doc.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );

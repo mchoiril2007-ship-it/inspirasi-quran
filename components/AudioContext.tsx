@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { trackStat } from './Stats';
+import { track } from '@/lib/tracker';
 
 export type Chapter = { title: string; start: number };
 export type Track = { slug: string; src: string; title: string; arabic: string; duration: number; chapters: Chapter[] };
@@ -182,12 +183,21 @@ export function AudioProvider({ children }: { children: ReactNode }) {
           setTime(t);
           if (track && Math.floor(t) % 5 === 0) store.set(posKey(track.slug), String(t));
         }}
-        onEnded={() => track && store.del(posKey(track.slug))}
+        onEnded={() => {
+          if (track) {
+            store.del(posKey(track.slug));
+            trackAudioSelesai(track.slug);
+          }
+        }}
       />
       {children}
       <MiniPlayer />
     </AudioCtx.Provider>
   );
+}
+
+function trackAudioSelesai(slug: string) {
+  track(slug, 'ds');
 }
 
 const PlayIcon = ({ size = 22 }: { size?: number }) => (

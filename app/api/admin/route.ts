@@ -90,6 +90,15 @@ export async function POST(req: Request) {
 
   const vd = getVideosData();
   const beranda = await getBeranda(true);
+  let pembaca: any = { ok: false, error: 'Jembatan Google belum diatur' };
+  if (bridgeConfig()) {
+    try {
+      pembaca = await bridgeCall({ action: 'trackReport', hari: '70' });
+    } catch (e: any) {
+      pembaca = { ok: false, error: e.message };
+    }
+    if (pembaca && pembaca.ok === false && /tidak dikenal/i.test(pembaca.error || '')) pembaca.error = 'Code.gs di Apps Script masih versi lama; perbarui dulu.';
+  }
   const setujuStory = await getStorySetuju(true);
   const storyAll = semuaStory(setujuStory);
   const storyDraf = storyAll
@@ -103,7 +112,9 @@ export async function POST(req: Request) {
   return NextResponse.json({
     ok: true,
     beranda,
+    pembaca,
     storyDraf,
+    layarStory: Object.fromEntries(storyAll.map((x) => [x.slug, x.layar.length])),
     storyOtomatis,
     subscribers,
     comments,

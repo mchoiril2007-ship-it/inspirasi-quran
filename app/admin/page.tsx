@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import AdminDasbor from '@/components/AdminDasbor';
 
 type Row = { time: string; name: string; email: string; whatsapp: string; page: string };
 type Item = { file?: string; slug?: string; status: string; message: string };
@@ -11,7 +12,7 @@ function toCsv(rows: Row[]) {
   return ['Waktu,Nama,Email,WhatsApp,Halaman', ...rows.map((r) => [r.time, r.name, r.email, r.whatsapp, r.page].map(esc).join(','))].join('\n');
 }
 
-type Bf = { sorotan: { aktif: boolean; label: string; judul: string; kalimat: string; juz: number; tombolSelengkapnya: string; tombolDengarkan: string; slugDengarkan: string; daftarSurat: string }; pilihan: { slug: string; tema: string } };
+type Bf = { tampilkanPembaca: boolean; sorotan: { aktif: boolean; label: string; judul: string; kalimat: string; juz: number; tombolSelengkapnya: string; tombolDengarkan: string; slugDengarkan: string; daftarSurat: string }; pilihan: { slug: string; tema: string } };
 
 function BerandaForm({ pw, awal, docs }: { pw: string; awal: Bf; docs: { slug: string; name: string; number: number }[] }) {
   const [f, setF] = useState<Bf>(awal);
@@ -40,6 +41,10 @@ function BerandaForm({ pw, awal, docs }: { pw: string; awal: Bf; docs: { slug: s
   }
   return (
     <form onSubmit={simpan} className="list" style={{ padding: 16 }}>
+      <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 16, marginBottom: 14 }}>
+        <input type="checkbox" checked={f.tampilkanPembaca !== false} onChange={(e) => setF((c) => ({ ...c, tampilkanPembaca: e.target.checked }))} style={{ width: 20, height: 20 }} />
+        Tampilkan jumlah pembaca di web
+      </label>
       <b>Blok sorotan (biru tua)</b>
       <div className="field">
         <label htmlFor="b-mode">Isi blok sorotan</label>
@@ -426,6 +431,9 @@ export default function Admin() {
         ))}
         {data.suggestions?.ok !== false && !sugg.length ? <div className="row">Belum ada saran.</div> : null}
       </div>
+
+      <h2 id="pembaca">Dasbor Pembaca</h2>
+      <AdminDasbor laporan={data.pembaca} docs={data.docs} layar={data.layarStory || {}} />
 
       <h2 id="story-draf">Draf Story perlu dicek ({(data.storyDraf || []).length})</h2>
       <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>Story ini belum tayang karena ada kalimat yang tidak persis sama dengan materi di web, atau ada bagian yang tidak ditemukan. Bandingkan, lalu tekan "Setujui" kalau sudah sesuai.</p>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { KUNCI_LIHAT } from './Story';
+import { StoryHit } from './Stats';
 
 export type StoryItem = { slug: string; name: string; arabic: string };
 

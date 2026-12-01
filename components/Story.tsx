@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ShareButton } from './Share';
+import { track } from '@/lib/tracker';
 import type { Story as TStory } from '@/lib/story';
 
 export const KUNCI_LIHAT = 'qi-story-dilihat';
@@ -26,6 +27,15 @@ export default function Story({ s }: { s: TStory }) {
     if (typeof window !== 'undefined' && window.history.length > 1 && document.referrer.startsWith(window.location.origin)) router.back();
     else router.push('/');
   }, [router]);
+
+  // pelacak: Story dibuka (sekali per kunjungan), pembaca tiap layar, sampai layar terakhir
+  useEffect(() => {
+    track(s.slug, 'so');
+  }, [s.slug]);
+  useEffect(() => {
+    track(s.slug, 'sp', Math.min(i, 7));
+    if (i === n - 1) track(s.slug, 'sl');
+  }, [s.slug, i, n]);
 
   useEffect(() => {
     tandaiDilihat(s.slug);
@@ -107,7 +117,7 @@ export default function Story({ s }: { s: TStory }) {
                 Inspirasi {nm} · Ayat {L.ayat}
               </span>
               <p className="story-kunci">{L.teks}</p>
-              <Link href={`/surat/${s.slug}/baca${L.anchor ? `#${L.anchor}` : ''}`} className="story-tautan">
+              <Link href={`/surat/${s.slug}/baca${L.anchor ? `#${L.anchor}` : ''}`} className="story-tautan" onClick={() => track(s.slug, 'ka')}>
                 Baca ayatnya ›
               </Link>
             </div>
@@ -117,13 +127,13 @@ export default function Story({ s }: { s: TStory }) {
             <div className="story-tengah">
               <p className="story-kunci story-kunci-penutup">{L.teks}</p>
               <div className="story-aksi">
-                <Link href={`/surat/${s.slug}/baca`} className="kapsul kapsul-isi story-kapsul">
+                <Link href={`/surat/${s.slug}/baca`} className="kapsul kapsul-isi story-kapsul" onClick={() => track(s.slug, 'kl')}>
                   Baca lengkap
                 </Link>
-                <Link href={`/surat/${s.slug}/dengarkan`} className="kapsul kapsul-garis story-kapsul">
+                <Link href={`/surat/${s.slug}/dengarkan`} className="kapsul kapsul-garis story-kapsul" onClick={() => track(s.slug, 'kd')}>
                   Dengarkan
                 </Link>
-                <ShareButton className="kapsul kapsul-garis story-kapsul" label={`Bagikan Story Surat ${s.nama}`} data={{ title: `1 Menit Memahami Surat ${s.nama}`, text: `1 Menit Memahami Surat ${s.nama}`, path: `/story/${s.slug}` }}>
+                <ShareButton onBeforeShare={() => track(s.slug, 'kb')} className="kapsul kapsul-garis story-kapsul" label={`Bagikan Story Surat ${s.nama}`} data={{ title: `1 Menit Memahami Surat ${s.nama}`, text: `1 Menit Memahami Surat ${s.nama}`, path: `/story/${s.slug}` }}>
                   Bagikan
                 </ShareButton>
               </div>

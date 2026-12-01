@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { bridgeCall, bridgeConfig } from '@/lib/bridge';
 import { getDocs } from '@/lib/content';
+import { getBeranda } from '@/lib/beranda';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -11,9 +12,11 @@ const KINDS = ['baca', 'dengar', 'tonton'];
 export async function GET() {
   if (!bridgeConfig()) return NextResponse.json({ ok: false, stats: {} });
   try {
-    const r = await bridgeCall({ action: 'stats' });
+    const [r, b] = await Promise.all([bridgeCall({ action: 'stats' }), getBeranda()]);
     if (!r.ok) throw new Error(r.error);
-    return NextResponse.json({ ok: true, stats: r.stats }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600' } });
+    // sakelar admin "Tampilkan jumlah pembaca di web": bila mati, tak ada angka yang dikirim ke publik
+    if (!b.tampilkanPembaca) return NextResponse.json({ ok: true, tampil: false, stats: {} }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600' } });
+    return NextResponse.json({ ok: true, tampil: true, stats: r.stats }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600' } });
   } catch {
     return NextResponse.json({ ok: false, stats: {} }, { headers: { 'Cache-Control': 'public, s-maxage=30' } });
   }

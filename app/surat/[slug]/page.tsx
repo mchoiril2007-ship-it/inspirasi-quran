@@ -3,6 +3,7 @@ import BacaView from '@/components/BacaView';
 import Ringkas from '@/components/Ringkas';
 import { getDoc } from '@/lib/content';
 import { buatRingkas } from '@/lib/ringkas';
+import { TrackOpen } from '@/components/Stats';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const doc = getDoc((await params).slug)!;
@@ -20,5 +21,10 @@ export default async function SuratPage({ params }: { params: Promise<{ slug: st
   const doc = getDoc((await params).slug)!;
   const r = buatRingkas(doc);
   if (!r) return <BacaView slug={doc.slug} />;
-  return <Ringkas r={r} slug={doc.slug} nama={doc.name} />;
+  return (
+    <>
+      <TrackOpen slug={doc.slug} m="r" />
+      <Ringkas r={r} slug={doc.slug} nama={doc.name} />
+    </>
+  );
 }

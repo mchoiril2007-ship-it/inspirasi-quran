@@ -156,7 +156,6 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
                       ) : null}
                       <h3>{it.name.replace(/-/g, '\u2011')}</h3>
                       <p className="shelf-meaning">{it.meaning}</p>
-                      <SuratStats slug={it.slug} compact />
                     </div>
                     {it.tagline ? <p className="shelf-tagline">{it.tagline}</p> : <span className="shelf-tagline" />}
                     <div className="shelf-lower">
@@ -168,6 +167,7 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
                         {it.hasVideo ? ' · Video' : ''}
                         {it.hasAudio ? ' · Audio' : ''}
                       </span>
+                      <SuratStats slug={it.slug} compact />
                       <span className="shelf-go" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M9 6l6 6-6 6" />
