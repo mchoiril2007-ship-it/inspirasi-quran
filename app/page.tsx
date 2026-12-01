@@ -3,7 +3,7 @@ import BerandaBlok from '@/components/Beranda';
 import { getBeranda } from '@/lib/beranda';
 import { ditambahkan, isBaru } from '@/lib/baru';
 import StoryRail from '@/components/StoryRail';
-import { ambilStory } from '@/lib/storyData';
+import { getStorySetuju, semuaStory } from '@/lib/storyData';
 import VideoTerbaru from '@/components/VideoTerbaru';
 import { juzOf } from '@/lib/juz';
 import { getAudio, getDocs, getSurah, getVideos, getVideosData } from '@/lib/content';
@@ -31,8 +31,9 @@ export default async function Home() {
       baru: isBaru(d.slug),
     };
   });
+  const tayangStory = new Set(semuaStory(await getStorySetuju()).filter((x) => x.tayang).map((x) => x.slug));
   const storyItems = [...items]
-    .filter((i) => ambilStory(i.slug))
+    .filter((i) => tayangStory.has(i.slug))
     .sort((a, b) => (a.baru === b.baru ? (a.baru ? b.addedAt.localeCompare(a.addedAt) || b.number - a.number : a.number - b.number) : a.baru ? -1 : 1))
     .map((i) => ({ slug: i.slug, name: i.name, arabic: i.arabic }));
   const vd = getVideosData();

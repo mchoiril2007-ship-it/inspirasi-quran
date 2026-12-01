@@ -85,55 +85,37 @@ export default function Story({ s }: { s: TStory }) {
         }}
       >
         <div className="story-scr" key={i}>
-          {L.tipe === 'pembuka' ? (
-            <div className="story-tengah">
-              <div className="story-arab-besar" lang="ar">
-                {s.arab}
-              </div>
-              <h1 className="story-judul">{nm}</h1>
-              <p className="story-arti">{s.arti}</p>
-              <p className="story-meta">
-                Surat ke-{s.nomor} · {s.jumlahAyat} ayat
-              </p>
-              <p className="story-petunjuk">Ketuk sisi kanan layar untuk lanjut</p>
-            </div>
-          ) : null}
-
           {L.tipe === 'esensi' ? (
             <div className="story-tengah story-kiri">
-              <span className="story-label">Esensi surat</span>
-              <p className="story-esensi">{L.teks}</p>
-            </div>
-          ) : null}
-
-          {L.tipe === 'ayat' ? (
-            <div className="story-tengah story-kiri">
-              <span className="story-label">Ayat {L.ayat}</span>
-              <h2 className="story-h2">{L.judul}</h2>
-              <div className="story-kotak">
-                {L.arab ? (
-                  <p className="story-ayat" lang="ar" dir="rtl">
-                    {L.arab}
-                  </p>
-                ) : null}
-                {L.terjemahan ? <p className="story-terjemah">{L.terjemahan}</p> : null}
-                {L.ref ? <p className="story-ref">({L.ref})</p> : null}
+              <div className="story-judul-baris">
+                <h1 className="story-h1">Esensi Surat {nm}</h1>
+                <span className="story-arab-kecil" lang="ar">
+                  {s.arab}
+                </span>
               </div>
-              {L.penjelasan ? <p className="story-penjelasan">{L.penjelasan}</p> : null}
+              {s.esensi.map((t, k) => (
+                <p key={k} className="story-esensi">
+                  {t}
+                </p>
+              ))}
             </div>
           ) : null}
 
-          {L.tipe === 'pesan' ? (
-            <div className="story-tengah story-kiri">
-              <span className="story-label">Pesan untuk hidup</span>
-              <p className="story-pesan">{L.teks}</p>
+          {L.tipe === 'inspirasi' ? (
+            <div className="story-tengah story-tengah-pusat">
+              <span className="story-label">
+                Inspirasi {nm} · Ayat {L.ayat}
+              </span>
+              <p className="story-kunci">{L.teks}</p>
+              <Link href={`/surat/${s.slug}/baca${L.anchor ? `#${L.anchor}` : ''}`} className="story-tautan">
+                Baca ayatnya ›
+              </Link>
             </div>
           ) : null}
 
           {L.tipe === 'penutup' ? (
             <div className="story-tengah">
-              <h2 className="story-judul story-judul-kecil">Surat {nm}</h2>
-              <p className="story-arti">Selesai. Lanjutkan sesuai kebutuhan hati.</p>
+              <p className="story-kunci story-kunci-penutup">{L.teks}</p>
               <div className="story-aksi">
                 <Link href={`/surat/${s.slug}/baca`} className="kapsul kapsul-isi story-kapsul">
                   Baca lengkap

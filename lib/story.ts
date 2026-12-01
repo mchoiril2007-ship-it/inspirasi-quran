@@ -1,95 +1,34 @@
+import crypto from 'node:crypto';
 import type { Doc } from './content';
 
-// "1 Menit Memahami": layar-layar Story tiap surat. Isi DIAMBIL dari naskah (tidak ditulis ulang);
-// bagian yang tak ada ditandai di `perlu` (dibaca halaman admin: "Story perlu dicek").
+// "1 Menit Memahami": Story tiap surat. Isi HANYA dari materi yang sudah tampil di web (tab Baca):
+// "Inti Pesan Surat", Golden Sentence tiap ayat, dan Golden Sentence penutup. Dikutip apa adanya.
+// Sebelum tayang, tiap kalimat dicocokkan lagi dengan materi di web (`verifikasi`); bila ada yang tak persis sama
+// atau ada bagian yang tak ditemukan, Story berstatus draf dan baru tayang setelah pemilik menyetujui.
+
+export type Golden = { ayat: string; teks: string; anchor: string };
 export type StoryLayar =
-  | { tipe: 'pembuka' }
-  | { tipe: 'esensi'; teks: string }
-  | { tipe: 'ayat'; ayat: string; judul: string; arab: string; terjemahan: string; ref: string; penjelasan: string; sumber?: 'kunci' | 'uraian' }
-  | { tipe: 'pesan'; teks: string }
-  | { tipe: 'penutup' };
+  | { tipe: 'esensi' }
+  | { tipe: 'inspirasi'; ayat: string; teks: string; anchor: string }
+  | { tipe: 'penutup'; teks: string };
+export type Masalah = { bagian: string; pesan: string; story: string; sumber: string };
 
 export type Story = {
   slug: string;
   nama: string;
   nomor: number;
   arab: string;
-  arti: string;
-  jumlahAyat: number;
+  esensi: string[]; // paragraf Inti Pesan Surat, persis seperti di web
   layar: StoryLayar[];
   berikut: { slug: string; nama: string } | null;
-  perlu: string[];
+  bersih: boolean; // semua kalimat cocok persis dan tak ada bagian yang hilang
+  masalah: Masalah[];
+  hash: string; // sidik materi sumber; persetujuan pemilik berlaku untuk hash ini
+  sumber: { inti: string; golden: Golden[]; penutup: string };
 };
 
-const KALIMAT = (t: string) =>
-  t
-    .replace(/\s+/g, ' ')
-    .trim()
-    .split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z“"(‘])/)
-    .map((x) => x.trim())
-    .filter(Boolean);
-
+export const MAKS_INSPIRASI = 6;
 const HEAD = /^Ayat\s+(\d+)(?:\s*(?:-|–|sampai|dan)\s*(\d+))?(?:\s*\([^)]*\))?\s*:\s*(.+)$/i;
-const MAKS_AYAH = 3;
-
-// Kalimat penjelasan layar ayat: (a) kalimat kunci (golden) ayat/kelompok itu; (b) kalimat dari bagian ayat yang paling langsung
-// menjelaskan maknanya. Tidak boleh menyebut ayat lain atau menjadi kalimat penyambung. Maks. 1–2 kalimat, ±25 kata.
-const PENYAMBUNG = /^(tapi|tetapi|namun|dan|jadi|maka|sebab|padahal|sedangkan|sementara|karena itu|oleh karena itu|dengan demikian|itu sebabnya|setelah|sesudah|sesudahnya|sebelum|sebelumnya|lalu|kemudian|selanjutnya|berikutnya|selepas|pada ayat sebelumnya|di ayat sebelumnya|dari ayat sebelumnya|ayat (?:yang )?(?:sebelum|tadi|barusan|berikut)|ayat ini (?:menyambung|melanjutkan|kelanjutan)|ini menyambung|menyambung|melanjutkan|masih (?:dalam|bagian) )/i;
-const KATA = (t: string) => t.split(/\s+/).filter(Boolean).length;
-
-function sebutAyatLain(t: string, awal: number, akhir: number) {
-  if (/\b(ayat|ayat-ayat)\s+(sebelum|sebelumnya|berikut|berikutnya|sesudah|sesudahnya|tadi|barusan|lalu)\b/i.test(t)) return true;
-  if (/\bayat\s+(pertama|kedua|ketiga|keempat|kelima|keenam|ketujuh|kedelapan|kesembilan|kesepuluh|terakhir|lain|yang lain)\b/i.test(t)) return true;
-  if (/\b(surat|surah)\s+(sebelum|sebelumnya|sesudah|sesudahnya)\b/i.test(t)) return true;
-  const re = /\b(?:ayat|ayat-ayat|QS\.?[^:\d]{0,30}:)\s*(\d+)(?:\s*(?:-|–|dan|sampai)\s*(\d+))?/gi;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(t))) {
-    const a = +m[1];
-    const b = m[2] ? +m[2] : a;
-    if (a < awal || b > akhir) return true;
-  }
-  return false;
-}
-const layak = (k: string, awal: number, akhir: number) => KATA(k) >= 5 && !PENYAMBUNG.test(k.trim()) && !/\bmenyambung\b/i.test(k) && !sebutAyatLain(k, awal, akhir);
-
-/** Gabungkan kalimat pertama dengan kalimat kedua bila masih pendek (maks. ±28 kata). */
-function ringkasKalimat(ks: string[], awal: number, akhir: number): string {
-  const v = ks.filter((k) => layak(k, awal, akhir));
-  if (!v.length) return '';
-  const pertama = v.find((k) => KATA(k) <= 30) || v[0];
-  const i = ks.indexOf(pertama);
-  const kedua = ks[i + 1];
-  return kedua && layak(kedua, awal, akhir) && KATA(pertama) < 14 && KATA(pertama) + KATA(kedua) <= 28 ? `${pertama} ${kedua}` : pertama;
-}
-
-export function pilihPenjelasan(blok: Doc['blocks'], awal: number, akhir: number): { teks: string; dari: 'kunci' | 'uraian' | '' } {
-  const gold = blok.find((b) => b.type === 'callout' && b.variant === 'golden' && String((b as any).text).trim()) as any;
-  if (gold) {
-    const ks = KALIMAT(String(gold.text));
-    const t = ks.slice(0, 2).join(' ');
-    if (t && !PENYAMBUNG.test(t.trim()) && !sebutAyatLain(t, awal, akhir)) return { teks: ks.length > 2 && KATA(t) > 35 ? ks[0] : t, dari: 'kunci' };
-  }
-  // uraian: utamakan paragraf di bawah label "Konteks Ayat", lalu paragraf lain
-  let label = '';
-  const utama: string[][] = [];
-  const lain: string[][] = [];
-  for (const b of blok) {
-    if (b.type === 'label') label = b.text.toLowerCase();
-    else if (b.type === 'p') (label.includes('konteks') ? utama : lain).push(KALIMAT((b as any).text));
-    else if (b.type === 'h3') label = b.text.toLowerCase();
-  }
-  const semua = [...utama, ...lain];
-  const CUE = /\b(artinya|berarti|maksudnya|yaitu|bermakna|menunjukkan|mengajarkan|menegaskan|menjelaskan|mengingatkan|menggambarkan|mengajak|adalah|menyatakan)\b/i;
-  for (const ks of semua) {
-    const i = ks.findIndex((k) => layak(k, awal, akhir) && CUE.test(k) && KATA(k) <= 30);
-    if (i >= 0) return { teks: ks[i], dari: 'uraian' };
-  }
-  for (const ks of semua) {
-    const t = ringkasKalimat(ks, awal, akhir);
-    if (t) return { teks: t, dari: 'uraian' };
-  }
-  return { teks: '', dari: '' };
-}
 
 function bagian(B: Doc['blocks'], nama: string) {
   const i = B.findIndex((b) => b.type === 'h2' && b.text.toLowerCase().includes(nama));
@@ -99,82 +38,76 @@ function bagian(B: Doc['blocks'], nama: string) {
   return B.slice(i + 1, j);
 }
 
-export type PilihanTangan = Record<string, string[]>; // ayat → kalimat kutipan dari naskah
-
-export function buatStory(doc: Doc, info: { arab: string; arti: string; ayat: number; nama: string }, berikut: Story['berikut'], pilihan: PilihanTangan = {}): Story | null {
+/** Materi sumber di web: Inti Pesan, Golden Sentence per ayat (urut ayat), Golden Sentence penutup. */
+export function bacaSumber(doc: Doc): Story['sumber'] {
   const B = doc.blocks || [];
-  const perlu: string[] = [];
   const key = B.find((b) => b.type === 'callout' && b.variant === 'key') as any;
-  const esensi = key ? KALIMAT(String(key.text).replace(/\n+/g, ' ')).slice(0, 3).join(' ') : '';
-  if (!esensi) return null;
-
-  // Kelompok ayat: tiap judul "Ayat N–M: …" di Bedah Surat
-  const bedah = bagian(B, 'bedah surat');
-  const grup: { ayat: string; judul: string; blok: Doc['blocks'] }[] = [];
-  for (const b of bedah) {
+  const golden: Golden[] = [];
+  let skrg: { ayat: string; anchor: string } | null = null;
+  for (const b of bagian(B, 'bedah surat')) {
     if (b.type === 'h3') {
       const m = b.text.match(HEAD);
-      if (m) grup.push({ ayat: m[2] && +m[2] !== +m[1] ? `${m[1]}–${m[2]}` : m[1], judul: m[3].trim().replace(/[.:]+$/, ''), blok: [] });
-      else if (grup.length) grup[grup.length - 1].blok.push(b); // judul lain (mis. "Titik Terang") masih bagian kelompok
-    } else if (grup.length) grup[grup.length - 1].blok.push(b);
-  }
-  if (!grup.length) return null;
-
-  const layar: StoryLayar[] = [{ tipe: 'pembuka' }, { tipe: 'esensi', teks: esensi }];
-  for (const g of grup) {
-    const ayahs = g.blok.filter((b) => b.type === 'ayah').slice(0, MAKS_AYAH) as any[];
-    const arab = ayahs.map((a) => a.arabic).join(' ');
-    const terj = ayahs.map((a) => a.translation).filter(Boolean).join(' ');
-    const nomor = ayahs.flatMap((a) => a.ayahs || []);
-    const ref = nomor.length ? `QS. ${info.nama}: ${nomor.length > 1 ? `${nomor[0]}–${nomor[nomor.length - 1]}` : nomor[0]}` : '';
-    const [a0, a1] = g.ayat.split('–').map(Number);
-    let pj = pilihPenjelasan(g.blok, a0, a1 || a0);
-    // pilihan tulisan tangan (kutipan persis dari naskah) dipakai bila tak ada kalimat kunci
-    const tangan = pilihan[g.ayat];
-    if (pj.dari !== 'kunci' && tangan?.length) {
-      const teksNaskah = g.blok.filter((b) => b.type === 'p').map((b) => (b as any).text.replace(/\s+/g, ' ')).join(' ');
-      if (tangan.every((k) => teksNaskah.includes(k))) pj = { teks: tangan.join(' '), dari: 'uraian' };
+      if (m) skrg = { ayat: m[2] && +m[2] !== +m[1] ? `${m[1]}–${m[2]}` : m[1], anchor: (b as any).id || '' };
+    } else if (b.type === 'callout' && b.variant === 'golden' && String(b.text).trim() && skrg) {
+      golden.push({ ayat: skrg.ayat, teks: String(b.text).trim(), anchor: skrg.anchor });
     }
-    const penjelasan = pj.teks;
-    if (!arab) perlu.push(`Ayat ${g.ayat}: kutipan ayat tidak ditemukan`);
-    if (!terj) perlu.push(`Ayat ${g.ayat}: terjemahan tidak ditemukan`);
-    if (!penjelasan) perlu.push(`Ayat ${g.ayat}: tidak menemukan kalimat penjelasan yang pas (tanpa penyambung/nomor ayat lain)`);
-    if (penjelasan && KATA(penjelasan) > 40) perlu.push(`Ayat ${g.ayat}: kalimat penjelasan panjang (${KATA(penjelasan)} kata)`);
-    layar.push({ tipe: 'ayat', ayat: g.ayat, judul: g.judul, arab, terjemahan: terj, ref, penjelasan, sumber: pj.dari || undefined });
   }
-
-  // Pesan untuk hidup: kalimat emas penutup; bila tak ada, kalimat terakhir paragraf penutup
-  const penutup = bagian(B, 'penutup');
-  const emas = penutup.find((b) => b.type === 'callout' && b.variant === 'golden') as any;
-  let pesan = emas ? String(emas.text).trim() : '';
-  if (!pesan) {
-    const last = [...penutup].reverse().find((b) => b.type === 'p') as any;
-    pesan = last ? KALIMAT(last.text).slice(-1)[0] || '' : '';
-    perlu.push(pesan ? 'pesan untuk hidup: tidak ada kalimat emas di Penutup, dipakai kalimat terakhir penutup' : 'pesan untuk hidup tidak ditemukan');
-  }
-  if (pesan) layar.push({ tipe: 'pesan', teks: pesan });
-  layar.push({ tipe: 'penutup' });
-
-  return { slug: doc.slug, nama: info.nama, nomor: doc.number, arab: info.arab, arti: info.arti, jumlahAyat: info.ayat, layar, berikut, perlu };
+  const pg = bagian(B, 'penutup').find((b) => b.type === 'callout' && b.variant === 'golden') as any;
+  return { inti: key ? String(key.text).trim() : '', golden, penutup: pg ? String(pg.text).trim() : '' };
 }
 
-/** Untuk pemeriksaan manual: kalimat-kalimat layak dari uraian satu kelompok ayat. */
-export function kandidatPenjelasan(doc: Doc, ayat: string): string[] {
-  const B = doc.blocks || [];
-  const bedah = bagian(B, 'bedah surat');
-  const [a0, a1] = ayat.split('–').map(Number);
-  const out: string[] = [];
-  let on = false;
-  let label = '';
-  const utama: string[] = [];
-  const lain: string[] = [];
-  for (const b of bedah) {
-    if (b.type === 'h3') {
-      const m = b.text.match(HEAD);
-      if (m) on = (m[2] && +m[2] !== +m[1] ? `${m[1]}–${m[2]}` : m[1]) === ayat;
-      label = b.text.toLowerCase();
-    } else if (on && b.type === 'label') label = b.text.toLowerCase();
-    else if (on && b.type === 'p') for (const k of KALIMAT((b as any).text)) if (layak(k, a0, a1 || a0)) (label.includes('konteks') ? utama : lain).push(k);
+/** Pilih paling banyak 6 Golden Sentence, tersebar merata sepanjang surat dan urut sesuai ayat. */
+export function pilihGolden(g: Golden[], maks = MAKS_INSPIRASI): Golden[] {
+  if (g.length <= maks) return g;
+  const idx = new Set<number>();
+  for (let i = 0; i < maks; i++) idx.add(Math.round((i * (g.length - 1)) / (maks - 1)));
+  return g.filter((_, i) => idx.has(i));
+}
+
+export function hashSumber(s: Story['sumber']) {
+  return crypto.createHash('sha1').update(JSON.stringify([s.inti, s.golden.map((x) => [x.ayat, x.teks]), s.penutup])).digest('hex').slice(0, 12);
+}
+
+export function buatStory(doc: Doc, info: { arab: string; nama: string }, berikut: Story['berikut']): Story {
+  const sumber = bacaSumber(doc);
+  const layar: StoryLayar[] = [{ tipe: 'esensi' }];
+  for (const g of pilihGolden(sumber.golden)) layar.push({ tipe: 'inspirasi', ayat: g.ayat, teks: g.teks, anchor: g.anchor });
+  layar.push({ tipe: 'penutup', teks: sumber.penutup });
+  const st: Story = {
+    slug: doc.slug,
+    nama: info.nama,
+    nomor: doc.number,
+    arab: info.arab,
+    esensi: sumber.inti ? sumber.inti.split(/\n+/).map((x) => x.trim()).filter(Boolean) : [],
+    layar,
+    berikut,
+    bersih: false,
+    masalah: [],
+    hash: hashSumber(sumber),
+    sumber,
+  };
+  st.masalah = verifikasi(st, doc);
+  st.bersih = st.masalah.length === 0;
+  return st;
+}
+
+/** Cocokkan tiap kalimat Story dengan materi di web (diambil ulang dari naskah); kembalikan daftar masalah. */
+export function verifikasi(st: Story, doc: Doc): Masalah[] {
+  const m: Masalah[] = [];
+  const ref = bacaSumber(doc);
+  if (!ref.inti) m.push({ bagian: 'Inti Pesan Surat', pesan: 'Inti Pesan Surat tidak ditemukan di web', story: '', sumber: '' });
+  else if (st.esensi.join('\n') !== ref.inti.split(/\n+/).map((x) => x.trim()).filter(Boolean).join('\n')) m.push({ bagian: 'Inti Pesan Surat', pesan: 'Teks Story tidak persis sama dengan web', story: st.esensi.join('\n'), sumber: ref.inti });
+  if (!ref.golden.length) m.push({ bagian: 'Golden Sentence ayat', pesan: 'Tidak ada Golden Sentence ayat di web', story: '', sumber: '' });
+  for (const l of st.layar) {
+    if (l.tipe !== 'inspirasi') continue;
+    const cocok = ref.golden.find((g) => g.ayat === l.ayat && g.teks === l.teks);
+    if (!cocok) {
+      const asal = ref.golden.find((g) => g.ayat === l.ayat);
+      m.push({ bagian: `Ayat ${l.ayat}`, pesan: asal ? 'Kalimat tidak persis sama dengan web' : 'Kalimat tidak ditemukan di web', story: l.teks, sumber: asal?.teks || '' });
+    }
   }
-  return [...utama, ...lain, ...out];
+  const pen = st.layar.find((l) => l.tipe === 'penutup') as any;
+  if (!ref.penutup) m.push({ bagian: 'Golden Sentence penutup', pesan: 'Golden Sentence penutup tidak ditemukan di web', story: '', sumber: '' });
+  else if (!pen || pen.teks !== ref.penutup) m.push({ bagian: 'Golden Sentence penutup', pesan: 'Kalimat tidak persis sama dengan web', story: pen?.teks || '', sumber: ref.penutup });
+  return m;
 }

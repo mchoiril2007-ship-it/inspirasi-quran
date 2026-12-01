@@ -1,19 +1,39 @@
 import { getDocs, getSurah } from './content';
-import { buatStory } from './story';
-import pilihan from '../content/story-penjelasan.json';
+import { buatStory, type Story } from './story';
+import { bridgeConfig } from './bridge';
 
-const tangan = (slug: string) => ((pilihan as Record<string, any>)[slug] || {}) as Record<string, string[]>;
-
-export function ambilStory(slug: string) {
-  const docs = getDocs();
-  const doc = docs.find((d) => d.slug === slug);
-  const s = getSurah(slug);
-  if (!doc || !s) return null;
-  const i = docs.findIndex((d) => d.slug === slug);
-  const sesudah = docs.slice(i + 1).find((d) => buatStory(d, infoOf(d.slug), null, tangan(d.slug))) || null;
-  return buatStory(doc, infoOf(slug), sesudah ? { slug: sesudah.slug, nama: getSurah(sesudah.slug)?.name || sesudah.name } : null, tangan(slug));
+/** Persetujuan pemilik untuk Story draf: { slug: hash materi yang disetujui }, dari jembatan Google (diperbarui tiap ±1 menit). */
+export async function getStorySetuju(segar = false): Promise<Record<string, string>> {
+  const cfg = bridgeConfig();
+  if (!cfg) return {};
+  try {
+    const res = await fetch(cfg.url + '?' + new URLSearchParams({ key: cfg.key, action: 'storyList' }), segar ? { redirect: 'follow', cache: 'no-store' } : { redirect: 'follow', next: { revalidate: 60 } });
+    const j = JSON.parse(await res.text());
+    if (j?.ok && j.disetujui && typeof j.disetujui === 'object') return j.disetujui;
+  } catch {
+    /* anggap belum ada persetujuan */
+  }
+  return {};
 }
+
 function infoOf(slug: string) {
   const s = getSurah(slug)!;
-  return { arab: s.arabic, arti: s.meaning, ayat: s.ayat, nama: s.name };
+  return { arab: s.arabic, nama: s.name };
+}
+
+/** Semua Story (termasuk draf). `tayang` = lolos pencocokan, atau drafnya sudah disetujui untuk materi yang sama. */
+export function semuaStory(setuju: Record<string, string>): (Story & { tayang: boolean })[] {
+  const docs = getDocs();
+  const base = docs.map((d) => buatStory(d, infoOf(d.slug), null));
+  const tayang = (s: Story) => s.bersih || setuju[s.slug] === s.hash;
+  return base.map((s, i) => {
+    const sesudah = base.slice(i + 1).find((x) => tayang(x));
+    return { ...s, tayang: tayang(s), berikut: sesudah ? { slug: sesudah.slug, nama: sesudah.nama } : null };
+  });
+}
+
+/** Story yang tayang untuk satu surat, atau null bila belum tayang. */
+export async function ambilStory(slug: string): Promise<Story | null> {
+  const s = semuaStory(await getStorySetuju()).find((x) => x.slug === slug);
+  return s && s.tayang ? s : null;
 }

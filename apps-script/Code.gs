@@ -20,6 +20,8 @@
  *  GET  ?key=..&action=allSuggestions     -> semua saran (untuk halaman admin)
  *  POST {key, action:'setSuggestionStatus', id, status}  -> Baru / Sudah dibaca / Sudah ditanggapi
  *  POST {key, action:'deleteSuggestion', id}  -> hapus saran
+ *  GET  ?key=..&action=storyList          -> Story "1 Menit Memahami" draf yang sudah disetujui pemilik ({slug: hash})
+ *  POST {key, action:'storySetuju', slug, hash, batal?} -> setujui (atau batalkan) Story draf untuk materi dengan hash itu
  *  GET  ?key=..&action=berandaGet         -> isi blok halaman depan (JSON) yang diatur dari halaman admin
  *  POST {key, action:'berandaSet', data} -> simpan isi blok halaman depan
  *  GET  ?key=..&action=namaSuratList      -> nomor surat yang nama Arabnya sudah disetujui pemilik
@@ -80,6 +82,10 @@ function handle_(p) {
         return json_(setSuggestionStatus_(p.id, p.status));
       case 'deleteSuggestion':
         return json_(deleteSuggestion_(p.id));
+      case 'storyList':
+        return json_(storyList_());
+      case 'storySetuju':
+        return json_(storySetuju_(p.slug, p.hash, p.batal));
       case 'berandaGet':
         return json_(berandaGet_());
       case 'berandaSet':
@@ -506,6 +512,28 @@ function deleteSuggestion_(id) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ---------- Persetujuan Story "1 Menit Memahami" draf ----------
+function storyList_() {
+  var all = PropertiesService.getScriptProperties().getProperties();
+  var out = {};
+  Object.keys(all).forEach(function (k) {
+    var m = k.match(/^story:([a-z0-9-]{1,60})$/);
+    if (m) out[m[1]] = all[k];
+  });
+  return { ok: true, disetujui: out };
+}
+
+function storySetuju_(slug, hash, batal) {
+  if (!/^[a-z0-9-]{1,60}$/.test(String(slug || ''))) return { ok: false, error: 'Slug tidak valid' };
+  var props = PropertiesService.getScriptProperties();
+  if (batal === true || batal === 'true') props.deleteProperty('story:' + slug);
+  else {
+    if (!/^[a-f0-9]{6,40}$/.test(String(hash || ''))) return { ok: false, error: 'Hash tidak valid' };
+    props.setProperty('story:' + slug, String(hash));
+  }
+  return storyList_();
 }
 
 // ---------- Blok halaman depan (diatur dari halaman admin) ----------

@@ -376,6 +376,14 @@ async function main() {
       status.errors.push('Audio: ' + e.message);
     }
   }
+  // Story "1 Menit Memahami": cocokkan dengan materi di web; yang lolos tayang otomatis, sisanya jadi draf di admin
+  try {
+    const r = await import('./story-status.mjs').then((m) => m.perbaruiStatusStory(ROOT));
+    const v = Object.values(r);
+    log(`Story: ${v.filter((x) => x.status === 'tayang').length} tayang otomatis, ${v.filter((x) => x.status === 'draf').length} draf`);
+  } catch (e) {
+    log('Story gagal diperiksa: ' + e.message);
+  }
   status.finishedAt = new Date().toISOString();
   writeJson(path.join(WORK, 'status.json'), status);
   log(JSON.stringify(status, null, 1));

@@ -1,0 +1,147 @@
+{
+ "al-adiyat": {
+  "hash": "b28ee8062f24",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-asr": {
+  "hash": "5ce61e96fee7",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-bayyinah": {
+  "hash": "698019c5286c",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-falaq": {
+  "hash": "b9c070fc6c3d",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-fatihah": {
+  "hash": "9dbab5740457",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-fil": {
+  "hash": "ea630b115f73",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-hasyr": {
+  "hash": "5cd593c3717d",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-humazah": {
+  "hash": "2b310833e496",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-ikhlas": {
+  "hash": "df63779479a6",
+  "status": "draf",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-jumuah": {
+  "hash": "2abe4b021bdc",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-kafirun": {
+  "hash": "47191794e177",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-kausar": {
+  "hash": "a43b9c2219f1",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-lahab": {
+  "hash": "4296689b8d0f",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-maun": {
+  "hash": "9ae17368f4b2",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-mujadilah": {
+  "hash": "576a1527ba07",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-mulk": {
+  "hash": "70ad9940e507",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-mumtahanah": {
+  "hash": "5a3b32ba0043",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-munafiqun": {
+  "hash": "ad2c145abcf6",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-qadr": {
+  "hash": "00c949b0defb",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-qariah": {
+  "hash": "94693c022a10",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "an-nas": {
+  "hash": "1497fcda517d",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "an-nasr": {
+  "hash": "1404f1d7bd10",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "ash-shaff": {
+  "hash": "6a4b21d7c18c",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "at-taghabun": {
+  "hash": "eee0b58e7a68",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "at-tahrim": {
+  "hash": "fe0b53741f45",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "at-takasur": {
+  "hash": "788741a027cb",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "at-talaq": {
+  "hash": "5ba67c411360",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "az-zalzalah": {
+  "hash": "235ae3011191",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ },
+ "quraisy": {
+  "hash": "387c1170b82d",
+  "status": "tayang",
+  "at": "2026-12-01T22:21:10.782Z"
+ }
+}

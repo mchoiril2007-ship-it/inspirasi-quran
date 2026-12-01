@@ -110,6 +110,59 @@ function BerandaForm({ pw, awal, docs }: { pw: string; awal: Bf; docs: { slug: s
   );
 }
 
+function StoryDraf({ x, pw, onDone }: { x: any; pw: string; onDone: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  async function setujui() {
+    setBusy(true);
+    setErr('');
+    try {
+      const r = await fetch('/api/admin/story', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, slug: x.slug, hash: x.hash }) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error);
+      onDone();
+    } catch (e: any) {
+      setErr(e.message || 'Gagal menyimpan');
+    } finally {
+      setBusy(false);
+    }
+  }
+  const ins = x.layar.filter((l: any) => l.tipe === 'inspirasi');
+  const pen = x.layar.find((l: any) => l.tipe === 'penutup');
+  return (
+    <div className="row story-draf-row">
+      <b>
+        {x.number}. {x.name}
+      </b>
+      <ul className="story-masalah">
+        {x.masalah.map((m: any, i: number) => (
+          <li key={i}>
+            <b>{m.bagian}:</b> {m.pesan}
+          </li>
+        ))}
+      </ul>
+      <div className="story-banding">
+        <div>
+          <small>Story (yang akan tayang)</small>
+          <p><i>Esensi</i> {x.esensi.length ? x.esensi.join(' ') : '(kosong)'}</p>
+          {ins.length ? ins.map((l: any, i: number) => <p key={i}><i>Ayat {l.ayat}</i> {l.teks}</p>) : <p><i>Inspirasi</i> (kosong)</p>}
+          <p><i>Penutup</i> {pen?.teks || '(kosong)'}</p>
+        </div>
+        <div>
+          <small>Sumber di web (tab Baca)</small>
+          <p><i>Inti Pesan</i> {x.sumber.inti || '(tidak ditemukan)'}</p>
+          {x.sumber.golden.length ? x.sumber.golden.map((g: any, i: number) => <p key={i}><i>Ayat {g.ayat}</i> {g.teks}</p>) : <p><i>Golden Sentence ayat</i> (tidak ditemukan)</p>}
+          <p><i>Golden penutup</i> {x.sumber.penutup || '(tidak ditemukan)'}</p>
+        </div>
+      </div>
+      <button className="btn btn-teal" onClick={setujui} disabled={busy}>
+        {busy ? 'Menyimpan…' : 'Setujui'}
+      </button>
+      {err ? <p className="form-msg err">{err}</p> : null}
+    </div>
+  );
+}
+
 export default function Admin() {
   const [pw, setPw] = useState('');
   const [data, setData] = useState<any>(null);
@@ -251,6 +304,30 @@ export default function Admin() {
   return (
     <div className="wrap admin">
       <h1>Admin Quran Inspiration</h1>
+      {(data.storyDraf || []).length ? (
+        <a className="story-status warn" href="#story-draf">
+          <b>{(data.storyDraf || []).length} draf Story perlu dicek</b>
+          <span>Lihat daftar ›</span>
+        </a>
+      ) : (
+        <div className="story-status ok">
+          <b>Tidak ada draf Story. Semua sudah tayang.</b>
+        </div>
+      )}
+      <div className="story-auto">
+        <small>Story tayang otomatis dalam 24 jam terakhir</small>
+        {(data.storyOtomatis || []).length ? (
+          <ul>
+            {(data.storyOtomatis || []).map((x: any) => (
+              <li key={x.slug}>
+                <a href={`/story/${x.slug}`}>{x.name}</a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Belum ada.</p>
+        )}
+      </div>
       <a className={`saran-pill${baru ? ' has' : ''}`} href="#saran">
         {baru ? `${baru} saran baru` : 'Tidak ada saran baru'}
       </a>
@@ -350,18 +427,13 @@ export default function Admin() {
         {data.suggestions?.ok !== false && !sugg.length ? <div className="row">Belum ada saran.</div> : null}
       </div>
 
-      <h2 id="story-dicek">Story perlu dicek ({(data.storyPerluDicek || []).length})</h2>
-      <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>"1 Menit Memahami" diambil otomatis dari naskah. Surat di bawah ini ada bagian yang tidak ditemukan atau diganti kalimat cadangan, jadi mohon diperiksa.</p>
+      <h2 id="story-draf">Draf Story perlu dicek ({(data.storyDraf || []).length})</h2>
+      <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>Story ini belum tayang karena ada kalimat yang tidak persis sama dengan materi di web, atau ada bagian yang tidak ditemukan. Bandingkan, lalu tekan "Setujui" kalau sudah sesuai.</p>
       <div className="list">
-        {(data.storyPerluDicek || []).map((x: any) => (
-          <div className="row" key={x.slug}>
-            <a href={`/story/${x.slug}`}>
-              {x.number}. {x.name}
-            </a>
-            <small>{x.alasan.join('; ')}</small>
-          </div>
+        {(data.storyDraf || []).map((x: any) => (
+          <StoryDraf key={x.slug} x={x} pw={pw} onDone={() => setData((cur: any) => ({ ...cur, storyDraf: cur.storyDraf.filter((y: any) => y.slug !== x.slug) }))} />
         ))}
-        {!(data.storyPerluDicek || []).length ? <div className="row">Semua Story lengkap. ✓</div> : null}
+        {!(data.storyDraf || []).length ? <div className="row">Tidak ada draf Story. ✓</div> : null}
       </div>
 
       <h2 id="beranda">Blok Halaman Depan</h2>

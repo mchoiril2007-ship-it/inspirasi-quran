@@ -4,7 +4,8 @@ import { bridgeCall, bridgeConfig } from '@/lib/bridge';
 import { getAudio, getDocs, getVideosData } from '@/lib/content';
 import { bacaKamus, gabungPersetujuan } from '@/lib/nama-surat.mjs';
 import { getBeranda } from '@/lib/beranda';
-import { ambilStory } from '@/lib/storyData';
+import { getStorySetuju, semuaStory } from '@/lib/storyData';
+import storyStatus from '../../../content/story-status.json';
 import { getSurah } from '@/lib/content';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -89,16 +90,21 @@ export async function POST(req: Request) {
 
   const vd = getVideosData();
   const beranda = await getBeranda(true);
-  const storyPerluDicek = getDocs()
-    .map((d) => {
-      const st = ambilStory(d.slug);
-      return { slug: d.slug, name: d.name, number: d.number, alasan: st ? st.perlu : ['Story tidak tersedia (naskah belum punya esensi atau kelompok ayat)'] };
-    })
-    .filter((x) => x.alasan.length);
+  const setujuStory = await getStorySetuju(true);
+  const storyAll = semuaStory(setujuStory);
+  const storyDraf = storyAll
+    .filter((x) => !x.tayang)
+    .map((x) => ({ slug: x.slug, name: x.nama, number: x.nomor, hash: x.hash, masalah: x.masalah, layar: x.layar, sumber: x.sumber, esensi: x.esensi }));
+  const batas = Date.now() - 24 * 3600 * 1000;
+  const storyOtomatis = Object.entries(storyStatus as Record<string, { status: string; at: string }>)
+    .filter(([slug, v]) => v.status === 'tayang' && Date.parse(v.at) >= batas && storyAll.find((x) => x.slug === slug)?.bersih)
+    .map(([slug, v]) => ({ slug, name: storyAll.find((x) => x.slug === slug)?.nama || slug, at: v.at }))
+    .sort((p, q) => q.at.localeCompare(p.at));
   return NextResponse.json({
     ok: true,
     beranda,
-    storyPerluDicek,
+    storyDraf,
+    storyOtomatis,
     subscribers,
     comments,
     suggestions,

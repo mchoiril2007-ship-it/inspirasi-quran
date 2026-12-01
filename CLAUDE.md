@@ -52,6 +52,10 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
   bisa diganti pemilik di `/admin` → "Blok Halaman Depan"; disimpan di jembatan Apps Script (aksi `berandaGet`/`berandaSet`, Script Properties), bawaan di `content/beranda.json`.
   Butuh Code.gs terbaru ter-deploy. Tombol "Selengkapnya" mengirim event `qi-juz` ke `SuratSearch` (penyaring juz).
 
+- **1 Menit Memahami (Story)** `/story/<slug>` (`lib/story.ts`, `components/Story.tsx`): isi HANYA dari materi di web (Inti Pesan, Golden Sentence per ayat maks. 6 layar, Golden Sentence penutup), dikutip persis.
+  Tiap kalimat dicocokkan lagi dengan materi (`verifikasi`); lolos = tayang otomatis, selain itu = draf di `/admin` ("Draf Story perlu dicek", tombol Setujui → Apps Script `storyList`/`storySetuju`, berlaku untuk hash materi itu).
+  Sinkron memperbarui `content/story-status.json` (`scripts/sync/story-status.mjs`) untuk daftar "tayang otomatis 24 jam terakhir" di admin.
+
 ## Rahasia (secret)
 - GitHub Actions secrets: `BRIDGE_KEY` (wajib), opsional `BRIDGE_URL` (default: `content/config.json` → `bridgeUrl`) dan `VERCEL_DEPLOY_HOOK`.
 - Vercel env: `BRIDGE_KEY`, `ADMIN_PASSWORD` (URL jembatan dibaca dari `content/config.json`).

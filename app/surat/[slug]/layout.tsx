@@ -9,6 +9,7 @@ import { buatRingkas } from '@/lib/ringkas';
 import { ambilStory } from '@/lib/storyData';
 
 export const dynamicParams = false;
+export const revalidate = 300;
 export function generateStaticParams() {
   return getDocs().map((d) => ({ slug: d.slug }));
 }
@@ -48,7 +49,7 @@ export default async function SuratLayout({ children, params }: { children: Reac
           {s.ayat} ayat · {s.place}
         </p>
         <SuratStats slug={slug} />
-        {ambilStory(slug) ? (
+        {(await ambilStory(slug)) ? (
           <p className="story-masuk">
             <Link href={`/story/${slug}`} className="story-masuk-tombol">
               1 Menit Memahami ›
