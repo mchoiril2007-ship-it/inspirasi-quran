@@ -21,6 +21,7 @@ export type Ringkas = {
   peta: { tipe: 'data'; data: PetaData } | { tipe: 'gambar'; gambar: { src: string; alt: string; width: number; height: number }; keterangan: string } | null;
   emasAyat: EmasAyat[];
   petaSurat: PetaSurat | null;
+  perluDicek: string[];
   penutup: string[];
   kalimatEmas: string | null;
 };
@@ -100,15 +101,28 @@ export function buatRingkas(doc: Doc): Ringkas | null {
     }
   }
 
+  // Kalimat penutup: golden sentence di Penutup; bila tidak ada, kalimat terakhir paragraf penutup (ditandai perlu dicek)
+  const perlu: string[] = [];
+  let kalimatPenutup = emas ? String(emas.text).trim() : null;
+  if (!kalimatPenutup) {
+    const terakhir = penutup[penutup.length - 1] || '';
+    const ks = terakhir.split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z“"(‘])/).map((x) => x.trim()).filter(Boolean);
+    kalimatPenutup = ks[ks.length - 1] || null;
+    if (kalimatPenutup) perlu.push('kalimat penutup tidak ada di naskah; dipakai kalimat terakhir paragraf penutup');
+  }
+  if (!emasAyat.length) perlu.push('kalimat kunci per ayat belum ada di naskah');
+  const petaS = buatPetaSurat(doc);
+
   const k = data?.ayatKunci;
   return {
     inti,
     ayatKunci: k ? { ayat: String(k.ayat), arab: k.arab, terjemahan: k.terjemahan } : null,
     peta,
     emasAyat,
-    petaSurat: buatPetaSurat(doc),
+    petaSurat: petaS,
+    perluDicek: [...(petaS?.perluDicek || []), ...perlu],
     penutup,
-    kalimatEmas: emas ? String(emas.text).trim() : null,
+    kalimatEmas: kalimatPenutup,
   };
 }
 

@@ -251,9 +251,9 @@ export default function Admin() {
         {data.suggestions?.ok !== false && !sugg.length ? <div className="row">Belum ada saran.</div> : null}
       </div>
 
-      <h2 id="peta-dicek">Peta perlu dicek ({(data.petaPerluDicek || []).length})</h2>
+      <h2 id="peta-dicek">Ringkas perlu dicek ({(data.petaPerluDicek || []).length})</h2>
       <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>
-        Peta Surat di tab Ringkas disusun otomatis dari naskah. Surat di bawah ini disusun dari judul ayat di Bedah Surat (peta di naskahnya berbentuk gambar), jadi mohon diperiksa. Kalau ada yang perlu diubah, sebutkan suratnya dan kalimat yang benar.
+        Tab Ringkas disusun otomatis dari naskah. Surat di bawah ini ada bagian yang disusun dari isi naskah (bukan dari bagian yang tertulis jelas), jadi mohon diperiksa. Kalau ada yang perlu diubah, sebutkan suratnya dan kalimat yang benar.
       </p>
       <div className="list">
         {(data.petaPerluDicek || []).map((x: any) => (
@@ -264,7 +264,7 @@ export default function Admin() {
             <small>{x.alasan.join('; ')}</small>
           </div>
         ))}
-        {!(data.petaPerluDicek || []).length ? <div className="row">Semua peta sudah diperiksa. ✓</div> : null}
+        {!(data.petaPerluDicek || []).length ? <div className="row">Semua ringkasan sudah diperiksa. ✓</div> : null}
       </div>
 
       <h2 id="nama-surat">Cek Pelafalan Nama Surat</h2>
