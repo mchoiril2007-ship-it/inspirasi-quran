@@ -56,6 +56,17 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
   const list = useMemo(() => (juz === null ? items : items.filter((i) => i.juz === juz)), [items, juz]);
   const filterRef = useRef<HTMLDivElement>(null);
 
+  // Penyaring juz dari tombol di blok halaman depan ("Selengkapnya")
+  useEffect(() => {
+    const on = (e: Event) => {
+      const j = (e as CustomEvent).detail;
+      setJuz(typeof j === 'number' && juzList.includes(j) ? j : null);
+      setMenu(false);
+    };
+    window.addEventListener('qi-juz', on);
+    return () => window.removeEventListener('qi-juz', on);
+  }, [juzList]);
+
   // Tutup dropdown: ketuk di luar atau tekan Esc
   useEffect(() => {
     if (!menu) return;

@@ -20,6 +20,8 @@
  *  GET  ?key=..&action=allSuggestions     -> semua saran (untuk halaman admin)
  *  POST {key, action:'setSuggestionStatus', id, status}  -> Baru / Sudah dibaca / Sudah ditanggapi
  *  POST {key, action:'deleteSuggestion', id}  -> hapus saran
+ *  GET  ?key=..&action=berandaGet         -> isi blok halaman depan (JSON) yang diatur dari halaman admin
+ *  POST {key, action:'berandaSet', data} -> simpan isi blok halaman depan
  *  GET  ?key=..&action=namaSuratList      -> nomor surat yang nama Arabnya sudah disetujui pemilik
  *  POST {key, action:'namaSuratSet', number, approved}  -> setujui / batalkan pelafalan nama surat
  */
@@ -78,6 +80,10 @@ function handle_(p) {
         return json_(setSuggestionStatus_(p.id, p.status));
       case 'deleteSuggestion':
         return json_(deleteSuggestion_(p.id));
+      case 'berandaGet':
+        return json_(berandaGet_());
+      case 'berandaSet':
+        return json_(berandaSet_(p.data));
       case 'namaSuratList':
         return json_(namaSuratList_());
       case 'namaSuratSet':
@@ -500,6 +506,27 @@ function deleteSuggestion_(id) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ---------- Blok halaman depan (diatur dari halaman admin) ----------
+function berandaGet_() {
+  var raw = PropertiesService.getScriptProperties().getProperty('beranda');
+  var data = null;
+  try {
+    data = raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    data = null;
+  }
+  return { ok: true, data: data };
+}
+
+function berandaSet_(data) {
+  var obj = typeof data === 'string' ? JSON.parse(data) : data;
+  if (!obj || typeof obj !== 'object') return { ok: false, error: 'Data tidak valid' };
+  var str = JSON.stringify(obj);
+  if (str.length > 8000) return { ok: false, error: 'Data terlalu panjang' };
+  PropertiesService.getScriptProperties().setProperty('beranda', str);
+  return { ok: true, data: obj };
 }
 
 // ---------- Persetujuan pelafalan nama surat (suara Arab) ----------

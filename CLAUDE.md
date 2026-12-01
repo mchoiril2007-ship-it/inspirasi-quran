@@ -48,6 +48,10 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
   - Draf peta dari naskah: `node scripts/buat-draf-peta.mjs` → `content/peta/_draf/` (+ `DAFTAR.md`). Tidak dipakai web; pindahkan ke `content/peta/` hanya setelah pemilik setuju.
   - Cek ringkasan semua surat: `node scripts/cek-ringkas.mjs` (Node 22.18+).
 
+- **Halaman depan** (`components/Beranda.tsx`): tiga blok berwarna ala apple.com (pembuka abu, sorotan juz navy, surat pilihan putih). Isi blok sorotan & surat pilihan
+  bisa diganti pemilik di `/admin` → "Blok Halaman Depan"; disimpan di jembatan Apps Script (aksi `berandaGet`/`berandaSet`, Script Properties), bawaan di `content/beranda.json`.
+  Butuh Code.gs terbaru ter-deploy. Tombol "Selengkapnya" mengirim event `qi-juz` ke `SuratSearch` (penyaring juz).
+
 ## Rahasia (secret)
 - GitHub Actions secrets: `BRIDGE_KEY` (wajib), opsional `BRIDGE_URL` (default: `content/config.json` → `bridgeUrl`) dan `VERCEL_DEPLOY_HOOK`.
 - Vercel env: `BRIDGE_KEY`, `ADMIN_PASSWORD` (URL jembatan dibaca dari `content/config.json`).

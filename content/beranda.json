@@ -1,0 +1,17 @@
+{
+ "_catatan": "Isi bawaan blok halaman depan. Pemilik bisa menggantinya dari halaman admin (tersimpan di jembatan Google); bila belum ada, dipakai isi ini.",
+ "sorotan": {
+  "label": "BARU",
+  "judul": "Juz 30",
+  "kalimat": "{jumlah} surat pendek, kini dipahami utuh.",
+  "juz": 30,
+  "tombolSelengkapnya": "Selengkapnya",
+  "tombolDengarkan": "Dengarkan",
+  "slugDengarkan": "",
+  "daftarSurat": ""
+ },
+ "pilihan": {
+  "slug": "al-fatihah",
+  "tema": ""
+ }
+}

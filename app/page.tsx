@@ -1,8 +1,13 @@
 import { SuratSearch } from '@/components/Client';
+import BerandaBlok from '@/components/Beranda';
+import { getBeranda } from '@/lib/beranda';
 import { juzOf } from '@/lib/juz';
 import { getAudio, getDocs, getSurah, getVideos } from '@/lib/content';
 
-export default function Home() {
+export const revalidate = 60;
+
+export default async function Home() {
+  const beranda = await getBeranda();
   const items = getDocs().map((d) => {
     const s = getSurah(d.slug)!;
     return {
@@ -29,10 +34,7 @@ export default function Home() {
   };
   return (
     <>
-      <section className="hero">
-        <h1 className="hero-title">Quran Inspiration</h1>
-        <p className="hero-sub">Untuk hati yang rindu memahami</p>
-      </section>
+      <BerandaBlok items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo }))} b={beranda} />
       <SuratSearch items={items} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>

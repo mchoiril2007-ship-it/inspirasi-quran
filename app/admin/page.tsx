@@ -11,6 +11,98 @@ function toCsv(rows: Row[]) {
   return ['Waktu,Nama,Email,WhatsApp,Halaman', ...rows.map((r) => [r.time, r.name, r.email, r.whatsapp, r.page].map(esc).join(','))].join('\n');
 }
 
+type Bf = { sorotan: { label: string; judul: string; kalimat: string; juz: number; tombolSelengkapnya: string; tombolDengarkan: string; slugDengarkan: string; daftarSurat: string }; pilihan: { slug: string; tema: string } };
+
+function BerandaForm({ pw, awal, docs }: { pw: string; awal: Bf; docs: { slug: string; name: string; number: number }[] }) {
+  const [f, setF] = useState<Bf>(awal);
+  const [msg, setMsg] = useState('');
+  const [ok, setOk] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const s = f.sorotan;
+  const setS = (k: keyof Bf['sorotan'], v: string | number) => setF((c) => ({ ...c, sorotan: { ...c.sorotan, [k]: v } }));
+  async function simpan(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setMsg('');
+    try {
+      const r = await fetch('/api/admin/beranda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, data: f }) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error);
+      setF(d.data);
+      setOk(true);
+      setMsg('Tersimpan. Halaman depan ikut berubah dalam ±1 menit.');
+    } catch (er: any) {
+      setOk(false);
+      setMsg(er.message || 'Gagal menyimpan');
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <form onSubmit={simpan} className="list" style={{ padding: 16 }}>
+      <b>Blok sorotan (biru tua)</b>
+      <div className="field">
+        <label htmlFor="b-label">Label kecil</label>
+        <input id="b-label" value={s.label} onChange={(e) => setS('label', e.target.value)} maxLength={30} />
+      </div>
+      <div className="field">
+        <label htmlFor="b-judul">Judul</label>
+        <input id="b-judul" value={s.judul} onChange={(e) => setS('judul', e.target.value)} maxLength={60} required />
+      </div>
+      <div className="field">
+        <label htmlFor="b-kal">Kalimat (tulis {'{jumlah}'} untuk jumlah surat otomatis)</label>
+        <input id="b-kal" value={s.kalimat} onChange={(e) => setS('kalimat', e.target.value)} maxLength={200} required />
+      </div>
+      <div className="field">
+        <label htmlFor="b-juz">Juz yang disorot (1–30; kosongkan untuk semua juz). Tombol "Selengkapnya" menyaring daftar ke juz ini</label>
+        <input id="b-juz" type="number" min={1} max={30} value={s.juz || ''} onChange={(e) => setS('juz', e.target.value === '' ? 0 : Number(e.target.value))} />
+      </div>
+      <div className="field">
+        <label htmlFor="b-daftar">Surat yang ditampilkan di visual (opsional, pisahkan koma, contoh: al-qadr, al-asr). Kosong = semua surat di juz itu</label>
+        <input id="b-daftar" value={s.daftarSurat} onChange={(e) => setS('daftarSurat', e.target.value)} maxLength={400} />
+      </div>
+      <div className="field">
+        <label htmlFor="b-t1">Tulisan tombol terisi</label>
+        <input id="b-t1" value={s.tombolSelengkapnya} onChange={(e) => setS('tombolSelengkapnya', e.target.value)} maxLength={30} />
+      </div>
+      <div className="field">
+        <label htmlFor="b-t2">Tulisan tombol "Dengarkan"</label>
+        <input id="b-t2" value={s.tombolDengarkan} onChange={(e) => setS('tombolDengarkan', e.target.value)} maxLength={30} />
+      </div>
+      <div className="field">
+        <label htmlFor="b-sd">Tombol "Dengarkan" membuka surat</label>
+        <select id="b-sd" value={s.slugDengarkan} onChange={(e) => setS('slugDengarkan', e.target.value)}>
+          <option value="">Otomatis (surat pertama yang disorot)</option>
+          {docs.map((d) => (
+            <option key={d.slug} value={d.slug}>
+              {d.number}. {d.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <b style={{ marginTop: 12, display: 'block' }}>Blok surat pilihan (putih)</b>
+      <div className="field">
+        <label htmlFor="b-pil">Surat pilihan</label>
+        <select id="b-pil" value={f.pilihan.slug} onChange={(e) => setF((c) => ({ ...c, pilihan: { ...c.pilihan, slug: e.target.value } }))}>
+          {docs.map((d) => (
+            <option key={d.slug} value={d.slug}>
+              {d.number}. {d.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="field">
+        <label htmlFor="b-tema">Judul tema (kosongkan untuk memakai judul dari naskah)</label>
+        <input id="b-tema" value={f.pilihan.tema} onChange={(e) => setF((c) => ({ ...c, pilihan: { ...c.pilihan, tema: e.target.value } }))} maxLength={160} />
+      </div>
+      <button className="btn btn-teal" disabled={busy}>
+        {busy ? 'Menyimpan…' : 'Simpan blok halaman depan'}
+      </button>
+      {msg ? <p className={`form-msg ${ok ? '' : 'err'}`}>{msg}</p> : null}
+    </form>
+  );
+}
+
 export default function Admin() {
   const [pw, setPw] = useState('');
   const [data, setData] = useState<any>(null);
@@ -250,6 +342,10 @@ export default function Admin() {
         ))}
         {data.suggestions?.ok !== false && !sugg.length ? <div className="row">Belum ada saran.</div> : null}
       </div>
+
+      <h2 id="beranda">Blok Halaman Depan</h2>
+      <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>Atur blok sorotan (misalnya pengumuman juz) dan surat pilihan yang tampil di halaman depan.</p>
+      <BerandaForm pw={pw} awal={data.beranda} docs={data.docs} />
 
       <h2 id="nama-surat">Cek Pelafalan Nama Surat</h2>
       <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>

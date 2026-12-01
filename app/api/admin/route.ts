@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import { bridgeCall, bridgeConfig } from '@/lib/bridge';
 import { getAudio, getDocs, getVideosData } from '@/lib/content';
 import { bacaKamus, gabungPersetujuan } from '@/lib/nama-surat.mjs';
+import { getBeranda } from '@/lib/beranda';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -85,8 +86,10 @@ export async function POST(req: Request) {
   }
 
   const vd = getVideosData();
+  const beranda = await getBeranda(true);
   return NextResponse.json({
     ok: true,
+    beranda,
     subscribers,
     comments,
     suggestions,
