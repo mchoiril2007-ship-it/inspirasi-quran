@@ -4,8 +4,8 @@ import type { Ringkas as TRingkas } from '@/lib/ringkas';
 type Peta = NonNullable<TRingkas['petaSurat']>;
 
 // Kolom samping peta mendatar: surat sebelumnya / sesudahnya (titik kosong, abu, bisa diketuk bila suratnya tersedia)
-function Samping({ s, label }: { s: Peta['sebelum']; label: string }) {
-  if (!s) return <div className="pm-kol pm-kosong" aria-hidden="true" />;
+function Samping({ s, label, pos }: { s: Peta['sebelum']; label: string; pos: string }) {
+  if (!s) return null;
   const isi = (
     <>
       <span className="pm-nama">{s.nama}</span>
@@ -13,7 +13,7 @@ function Samping({ s, label }: { s: Peta['sebelum']; label: string }) {
     </>
   );
   return (
-    <div className="pm-kol pm-samping">
+    <div className={`pm-kol pm-samping ${pos}`}>
       <span className="pm-titik">
         <span className="pm-dot pm-dot-kosong" aria-hidden="true" />
       </span>
@@ -47,9 +47,10 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
       {p ? (
         <>
           <h2 className="rk-h2">Peta suratnya</h2>
-          <div className="pm">
-            <Samping s={p.sebelum} label="Sebelumnya" />
-            <div className="pm-kol pm-ini">
+          {/* Surat pertama/terakhir tidak punya sebelum/sesudah: peta diatur ulang jadi dua kolom setara */}
+          <div className={`pm ${p.sebelum && p.sesudah ? 'pm-3' : 'pm-2'}`}>
+            <Samping s={p.sebelum} label="Sebelumnya" pos="pm-awal" />
+            <div className={`pm-kol pm-ini ${!p.sebelum ? 'pm-awal' : !p.sesudah ? 'pm-akhir' : ''}`}>
               <span className="pm-titik">
                 <span className="pm-dot pm-dot-ini" aria-hidden="true" />
               </span>
@@ -57,7 +58,7 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
               <span className="pm-nama-ini">{p.nama}</span>
               <span className="pm-ke">Surat ke-{p.nomor}</span>
             </div>
-            <Samping s={p.sesudah} label="Sesudahnya" />
+            <Samping s={p.sesudah} label="Sesudahnya" pos="pm-akhir" />
           </div>
           {p.kelompok.length ? (
             <>

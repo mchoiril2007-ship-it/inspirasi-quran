@@ -177,9 +177,9 @@ function rapikan(k: string): string {
     .replace(/^(?:yang|dan|lalu|kemudian)\s+/i, '')
     .trim();
   // Potong di batas klausa bila terlalu panjang
-  if (t.length > 125) {
-    const cut = [...t.slice(0, 125).matchAll(/[,;]\s|\s(?:dan|sementara|sedangkan|lalu|tetapi|tapi|sehingga|padahal|sambil|karena)\s/g)].map((m) => m.index || 0).filter((i) => i > 40).pop();
-    t = cut ? t.slice(0, cut) : t.slice(0, 125).replace(/\s+\S*$/, '');
+  if (t.length > 90) {
+    const cut = [...t.slice(0, 90).matchAll(/[,;]\s|\s(?:dan|sementara|sedangkan|lalu|tetapi|tapi|sehingga|padahal|sambil|karena)\s/g)].map((m) => m.index || 0).filter((i) => i > 40).pop();
+    t = cut ? t.slice(0, cut) : t.slice(0, 90).replace(/\s+\S*$/, '');
   }
   t = t.replace(/[\s,;:]+$/, '');
   if (!t) return '';
