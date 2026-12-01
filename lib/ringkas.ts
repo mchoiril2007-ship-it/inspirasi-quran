@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 // @ts-ignore - modul JS bersama dengan skrip sinkron
 import SURAH from './surah-data.mjs';
+// @ts-ignore - modul JS bersama dengan skrip sinkron
+import { surahByNumber, surahByName, normalize } from './match.mjs';
 import type { Doc } from './content';
 
 export type Gaya = 'tangga' | 'puncak' | 'pasangan-akhir' | 'daftar';
@@ -18,6 +20,7 @@ export type Ringkas = {
   ayatKunci: { ayat: string; arab: string; terjemahan: string } | null;
   peta: { tipe: 'data'; data: PetaData } | { tipe: 'gambar'; gambar: { src: string; alt: string; width: number; height: number }; keterangan: string } | null;
   emasAyat: EmasAyat[];
+  petaSurat: PetaSurat | null;
   penutup: string[];
   kalimatEmas: string | null;
 };
@@ -103,6 +106,7 @@ export function buatRingkas(doc: Doc): Ringkas | null {
     ayatKunci: k ? { ayat: String(k.ayat), arab: k.arab, terjemahan: k.terjemahan } : null,
     peta,
     emasAyat,
+    petaSurat: buatPetaSurat(doc),
     penutup,
     kalimatEmas: emas ? String(emas.text).trim() : null,
   };
@@ -134,4 +138,118 @@ export function titikBenang(data: PetaData) {
     taruh(b.ke, b.warna);
   }
   return { bagian, baris };
+}
+
+
+// ======================= Peta Surat (model sederhana ala Az-Zalzalah) =======================
+// Urutan: surat sebelumnya → kelompok ayat surat ini (disambung garis) → surat sesudahnya.
+// Isi diambil dari naskah (judul ayat di Bedah Surat / peta tulisan tangan, dan bagian "Hubungan dengan Surat Sebelum dan Sesudah"),
+// hanya diringkas menjadi kalimat pendek. Surat yang disusun dari judul ayat ditandai "perlu dicek".
+export type Sisi = { nama: string; slug: string | null; kalimat: string };
+export type PetaSurat = { nama: string; nomor: number; sebelum: Sisi | null; sesudah: Sisi | null; kelompok: { ayat: string; kalimat: string }[]; perluDicek: string[] };
+
+const adaNaskah = (slug: string) => fs.existsSync(path.join(ROOT, 'content', 'surat', `${slug}.json`));
+
+function kalimatKalimat(teks: string): string[] {
+  return teks.split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z“"(‘])/).map((x) => x.trim()).filter(Boolean);
+}
+
+function rapikan(k: string): string {
+  let t = k
+    .replace(/\(\s*(?:surat\s+)?\d+\s*(?::\s*\d+(?:\s*[-–]\s*\d+)?)?\s*\)/gi, ' ') // (surat 63), (63:9-10)
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s,;:.-]+/, '')
+    .replace(/^surat\s+(?:sebelumnya|sesudahnya)[\s,;:]*/i, '')
+    .replace(/^(?:yang|dan|lalu|kemudian)\s+/i, '')
+    .trim();
+  // Potong di batas klausa bila terlalu panjang
+  if (t.length > 125) {
+    const cut = [...t.slice(0, 125).matchAll(/[,;]\s|\s(?:dan|sementara|sedangkan|lalu|tetapi|tapi|sehingga|padahal|sambil|karena)\s/g)].map((m) => m.index || 0).filter((i) => i > 40).pop();
+    t = cut ? t.slice(0, cut) : t.slice(0, 125).replace(/\s+\S*$/, '');
+  }
+  t = t.replace(/[\s,;:]+$/, '');
+  if (!t) return '';
+  t = t[0].toUpperCase() + t.slice(1);
+  return /[.!?]$/.test(t) ? t : t + '.';
+}
+
+/** Satu kalimat pendek tentang hubungan dengan surat bernomor `target`, dari paragraf hubungan di naskah. */
+function ringkasSisi(teks: string, target: number): string {
+  const ks = kalimatKalimat(teks);
+  for (const k of ks) {
+    const words = [...k.matchAll(/[\p{L}][\p{L}'’‑-]*/gu)].map((m) => ({ s: m.index || 0, e: (m.index || 0) + m[0].length }));
+    for (let i = 0; i < words.length; i++) {
+      for (let n = Math.min(3, words.length - i); n >= 1; n--) {
+        const sp = k.slice(words[i].s, words[i + n - 1].e);
+        const sr = surahByName(sp);
+        if (sr && sr.number === target) {
+          const r = rapikan(k.slice(words[i + n - 1].e));
+          if (r.length >= 14) return r;
+        }
+      }
+    }
+  }
+  return rapikan(ks[0] || '');
+}
+
+function bacaOverride(slug: string): any | null {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'peta-ringkas', `${slug}.json`), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+export function buatPetaSurat(doc: Doc): PetaSurat | null {
+  const B = doc.blocks || [];
+  const ov = bacaOverride(doc.slug);
+  const perlu: string[] = [];
+
+  // Kelompok ayat: peta tulisan tangan bila ada; kalau tidak, judul ayat di Bedah Surat
+  let kelompok: PetaSurat['kelompok'] = [];
+  const data = bacaPeta(doc.slug);
+  if (ov?.kelompok?.length) kelompok = ov.kelompok.map((x: any) => ({ ayat: String(x.ayat), kalimat: String(x.kalimat) }));
+  else if (data) kelompok = data.bagian.map((b) => ({ ayat: b.ayat, kalimat: b.judul }));
+  else {
+    const seen = new Set<number>();
+    for (const b of bagianH2(B, 'Bedah Surat')) {
+      if (b.type !== 'h3') continue;
+      const m = b.text.match(HEAD_AYAT);
+      if (!m || seen.has(+m[1])) continue;
+      seen.add(+m[1]);
+      kelompok.push({ ayat: m[2] && +m[2] !== +m[1] ? `${m[1]}–${m[2]}` : m[1], kalimat: m[3].trim().replace(/[.:]+$/, '') });
+    }
+    if (kelompok.length) perlu.push('kelompok ayat disusun dari judul ayat di Bedah Surat (peta di naskah berbentuk gambar)');
+  }
+  if (!kelompok.length) perlu.push('kelompok ayat tidak ditemukan di naskah');
+
+  // Sebelum dan sesudah: dari paragraf "Hubungan dengan Surat Sebelum dan Sesudah"
+  const hi = B.findIndex((b) => b.type === 'h3' && norm(b.text).startsWith('hubungan dengan surat sebelum dan sesudah'));
+  const ps: string[] = [];
+  if (hi >= 0) for (let j = hi + 1; j < B.length && B[j].type !== 'h2' && B[j].type !== 'h3'; j++) if (B[j].type === 'p') ps.push((B[j] as any).text);
+  const semua = ps.join(' ').replace(/\s+/g, ' ').trim();
+  const ks = kalimatKalimat(semua);
+  let idx = ks.findIndex((k, n) => n > 0 && /^(surat\s+)?sesudahnya\b/i.test(k));
+  if (idx < 0) idx = ks.findIndex((k, n) => n > 0 && /sesudahnya/i.test(k));
+  const awalSesudah = ks.length > 0 && /^(surat\s+)?sesudahnya\b/i.test(ks[0]);
+  let teksSebelum = '', teksSesudah = '';
+  if (awalSesudah) teksSesudah = semua;
+  else if (idx > 0) {
+    teksSebelum = ks.slice(0, idx).join(' ');
+    teksSesudah = ks.slice(idx).join(' ');
+  } else if (doc.number >= 114) teksSebelum = semua;
+  else if (doc.number <= 1) teksSesudah = semua;
+  else teksSebelum = semua;
+
+  const sisi = (n: number, teks: string, override: any): Sisi | null => {
+    const sr = surahByNumber(n);
+    if (!sr) return null;
+    const kal = override?.kalimat || (teks ? ringkasSisi(teks, n) : '');
+    if (!kal) perlu.push(`hubungan dengan ${sr.name} tidak terbaca dari naskah`);
+    return { nama: sr.name, slug: adaNaskah(sr.slug) ? sr.slug : null, kalimat: kal };
+  };
+  const sebelum = doc.number > 1 ? sisi(doc.number - 1, teksSebelum, ov?.sebelum) : null;
+  const sesudah = doc.number < 114 ? sisi(doc.number + 1, teksSesudah, ov?.sesudah) : null;
+
+  return { nama: doc.name, nomor: doc.number, sebelum, sesudah, kelompok, perluDicek: ov?.dicek ? [] : perlu };
 }

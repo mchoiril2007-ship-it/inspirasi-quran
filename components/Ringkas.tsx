@@ -81,6 +81,56 @@ function Bagian({ b, i, titik, last }: { b: PetaBagian; i: number; titik: Return
   );
 }
 
+function SisiView({ s, label, cls }: { s: NonNullable<TRingkas['petaSurat']>['sebelum']; label: string; cls: string }) {
+  if (!s) return null;
+  const isi = (
+    <>
+      <span className="ps-label">{label}</span>
+      <span className="ps-nama">{s.nama}</span>
+      {s.kalimat ? <span className="ps-kal">{s.kalimat}</span> : null}
+    </>
+  );
+  return (
+    <li className={`ps-item ps-sisi ${cls}`}>
+      <span className="ps-dot ps-dot-kosong" aria-hidden="true" />
+      {s.slug ? (
+        <Link href={`/surat/${s.slug}`} className="ps-isi ps-link">
+          {isi}
+        </Link>
+      ) : (
+        <div className="ps-isi">{isi}</div>
+      )}
+    </li>
+  );
+}
+
+// Peta Surat: surat sebelumnya → kelompok ayat surat ini (disambung garis) → surat sesudahnya
+function PetaSuratView({ p }: { p: NonNullable<TRingkas['petaSurat']> }) {
+  return (
+    <ol className="ps">
+      <SisiView s={p.sebelum} label="Sebelumnya" cls="sebelum" />
+      <li className="ps-item ps-ini">
+        <span className="ps-dot" aria-hidden="true" />
+        <div className="ps-isi">
+          <span className="ps-label ps-label-ini">Surat ini</span>
+          <span className="ps-nama-ini">{p.nama}</span>
+          <span className="ps-ke">Surat ke-{p.nomor}</span>
+        </div>
+        <ol className="ps-grup">
+          {p.kelompok.map((k, i) => (
+            <li key={i} className="ps-g">
+              <span className="ps-dot ps-dot-kecil" aria-hidden="true" />
+              <span className="ps-ayat">Ayat {k.ayat}</span>
+              <span className="ps-teks">{k.kalimat}</span>
+            </li>
+          ))}
+        </ol>
+      </li>
+      <SisiView s={p.sesudah} label="Sesudahnya" cls="sesudah" />
+    </ol>
+  );
+}
+
 export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; nama: string }) {
   const data = r.peta?.tipe === 'data' ? r.peta.data : null;
   const titik = data ? titikBenang(data) : null;
@@ -104,40 +154,10 @@ export default function Ringkas({ r, slug, nama }: { r: TRingkas; slug: string; 
         ) : null}
       </div>
 
-      {r.peta ? (
+      {r.petaSurat ? (
         <>
           <h2 className="rk-h2">Peta suratnya</h2>
-          {data && titik ? (
-            <>
-              <p className="rk-kecil">Baca dari atas ke bawah. Titik berwarna menandai ayat yang saling menjawab.</p>
-              <div className="rk-peta">
-                {data.bagian.map((b, i) => (
-                  <Bagian key={i} b={b} i={i} titik={titik} last={i === data.bagian.length - 1} />
-                ))}
-              </div>
-              {data.benang.length ? (
-                <ul className="rk-benang">
-                  {data.benang.map((x, i) => (
-                    <li key={i} className="rk-kartu">
-                      <Titik warna={x.warna} />
-                      <div>
-                        <strong>{x.teks}</strong>
-                        <small>
-                          Ayat {x.dari} dan ayat {x.ke}
-                        </small>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </>
-          ) : r.peta.tipe === 'gambar' ? (
-            <figure className="rk-gambar">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.peta.gambar.src} alt={r.peta.gambar.alt} width={r.peta.gambar.width || undefined} height={r.peta.gambar.height || undefined} loading="lazy" decoding="async" />
-              {r.peta.keterangan ? <figcaption>{r.peta.keterangan}</figcaption> : null}
-            </figure>
-          ) : null}
+          <PetaSuratView p={r.petaSurat} />
         </>
       ) : null}
 
