@@ -36,6 +36,7 @@ export function makeBridge(url, key) {
   }
   return {
     ping: () => call({ action: 'ping' }),
+    namaSuratList: () => call({ action: 'namaSuratList' }),
     list: () => call({ action: 'list' }).then((d) => d.files),
     download: (id) => call({ action: 'download', id }).then((d) => ({ ...d, buffer: Buffer.from(d.base64, 'base64') })),
     videos: (handle) => call({ action: 'videos', handle }),

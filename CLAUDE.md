@@ -22,6 +22,12 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
   - Kata Arab di dalam kalimat (kata kunci, dll.) dibacakan (`config.arabicWords` = true) dengan suara AI Arab
     `ar-SA-HamedNeural` (`arabicWordSource: 'ai'`, pilihan pemilik). Opsi `'qari'` = rekaman per kata Quran.com.
     Ayat utama tetap murattal utuh dari EveryAyah.
+  - Nama surat di audio: `content/nama-surat-arab.json` (114 nama Arab berharakat lengkap + `disetujui`). Nama surat yang disetujui pemilik
+    dibacakan suara AI Arab (`config.arabicVoice`) dari tulisan Arab, di mana pun muncul (judul, rujukan ayat, di tengah kalimat); kata "Surat" tetap suara Indonesia.
+    Deteksi nama: `lib/nama-surat.mjs` (nama tanpa kata sandang seperti Nuh/Yusuf hanya dikenali setelah "Surat/Surah/QS"). Yang belum disetujui tetap pelafalan Indonesia (kamus pelafalan).
+    Persetujuan: halaman admin → "Cek Pelafalan Nama Surat" (klip `public/nama-surat/<nomor>.mp3`, dibuat sinkron/`node scripts/klip-nama-surat.mjs`) →
+    disimpan lewat jembatan Apps Script (`namaSuratList`/`namaSuratSet`) + `disetujui` di berkas; sinkron menggabungkan keduanya lalu membuat ulang audio yang terdampak.
+  - Istilah Inggris di audio diganti padanan Indonesia lewat `content/pelafalan.json` → `manual` ("Golden Sentence" → "Kalimat kunci", dll.). Callout golden dibacakan "Kalimat kunci ayat …".
   - "Ikuti bacaan": tiap segmen audio diberi indeks blok (`b`); `renderAudio` mencatat `marks` [blok, detik] ke audio.json.
     Tab Baca (`components/ReadAlong.tsx`) menyorot blok `[data-b]` yang sedang dibacakan, gulir otomatis, ketuk paragraf = lompat.
     Audio diputar oleh satu pemutar global (`components/AudioContext.tsx`) + pemutar mini, tetap jalan saat pindah halaman.

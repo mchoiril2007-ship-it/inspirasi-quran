@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "quran-inspiration-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content public/img
+          git add content public/img public/nama-surat
           if ! git diff --cached --quiet; then
             git commit -m "Sinkron otomatis: perbarui isi web"
             # Kalau main sudah berubah selama sinkron, gabungkan dulu (hasil sinkron diutamakan), coba sampai 5x
@@ -64,8 +64,8 @@ jobs:
               if ! git rebase -X theirs origin/main; then
                 git rebase --abort || true
                 git reset -q --hard origin/main
-                git checkout "$OURS" -- content public/img
-                git add content public/img
+                git checkout "$OURS" -- content public/img public/nama-surat
+                git add content public/img public/nama-surat
                 git commit -m "Sinkron otomatis: perbarui isi web" || true
               fi
               sleep $((i * 5))

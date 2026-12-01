@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 type Row = { time: string; name: string; email: string; whatsapp: string; page: string };
 type Item = { file?: string; slug?: string; status: string; message: string };
@@ -19,6 +19,9 @@ export default function Admin() {
   const [showAll, setShowAll] = useState(false);
   const [removing, setRemoving] = useState('');
   const [savingS, setSavingS] = useState('');
+  const [savingN, setSavingN] = useState(0);
+  const [playN, setPlayN] = useState(0);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   async function load(password: string) {
     setBusy(true);
@@ -89,6 +92,36 @@ export default function Admin() {
       window.alert(e.message || 'Gagal menyimpan. Coba lagi.');
     } finally {
       setSavingS('');
+    }
+  }
+  type Ns = { number: number; slug: string; latin: string; arab: string; klip: string | null; disetujui: boolean };
+  const namaSurat: Ns[] = data.namaSurat || [];
+  const nsOk = namaSurat.filter((x) => x.disetujui).length;
+  function putar(x: Ns) {
+    if (!x.klip) return;
+    audioRef.current?.pause();
+    if (playN === x.number) {
+      setPlayN(0);
+      return;
+    }
+    const a = new Audio(x.klip);
+    audioRef.current = a;
+    a.onended = () => setPlayN(0);
+    a.onerror = () => setPlayN(0);
+    setPlayN(x.number);
+    a.play().catch(() => setPlayN(0));
+  }
+  async function setujuiNama(x: Ns, approved: boolean) {
+    setSavingN(x.number);
+    try {
+      const r = await fetch('/api/admin/nama-surat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, number: x.number, approved }) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error);
+      setData((cur: any) => ({ ...cur, namaSurat: cur.namaSurat.map((y: Ns) => (y.number === x.number ? { ...y, disetujui: approved } : y)) }));
+    } catch (e: any) {
+      window.alert(e.message || 'Gagal menyimpan. Coba lagi.');
+    } finally {
+      setSavingN(0);
     }
   }
   const nameOf = (slug: string) => data.docs.find((d: any) => d.slug === slug)?.name || slug;
@@ -216,6 +249,39 @@ export default function Admin() {
           </div>
         ))}
         {data.suggestions?.ok !== false && !sugg.length ? <div className="row">Belum ada saran.</div> : null}
+      </div>
+
+      <h2 id="nama-surat">Cek Pelafalan Nama Surat</h2>
+      <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>
+        Dengarkan tiap nama surat yang dibacakan suara AI Arab (didahului kata &quot;Surat&quot;). Tekan <b>Setujui</b> kalau pelafalannya benar. Nama yang belum disetujui tetap dibacakan dengan pelafalan Indonesia. Setelah disetujui, audio surat yang menyebut nama itu dibuat ulang otomatis pada sinkron berikutnya.
+      </p>
+      {data.namaSuratInfo ? <p className="form-msg err">Status persetujuan belum terbaca dari jembatan Google: {data.namaSuratInfo}</p> : null}
+      <p className="ns-ringkas">
+        <b>{nsOk}</b> dari {namaSurat.length} nama disetujui
+      </p>
+      <div className="list ns-list">
+        {namaSurat.map((x) => (
+          <div className="ns-row" key={x.number}>
+            <span className="ns-no">{x.number}</span>
+            <span className="ns-latin">{x.latin}</span>
+            <span className="ns-arab" lang="ar" dir="rtl">
+              {x.arab}
+            </span>
+            <button className="ns-play" onClick={() => putar(x)} disabled={!x.klip} aria-label={`${playN === x.number ? 'Hentikan' : 'Putar'} nama surat ${x.latin}`}>
+              {playN === x.number ? '■' : '▶'}
+            </button>
+            {x.disetujui ? (
+              <button className="ns-ok" onClick={() => setujuiNama(x, false)} disabled={savingN === x.number} title="Klik untuk membatalkan persetujuan">
+                ✓ Disetujui
+              </button>
+            ) : (
+              <button className="ns-setuju" onClick={() => setujuiNama(x, true)} disabled={savingN === x.number || !x.klip}>
+                {savingN === x.number ? 'Menyimpan…' : x.klip ? 'Setujui' : 'Klip belum ada'}
+              </button>
+            )}
+          </div>
+        ))}
+        {!namaSurat.length ? <div className="row">Belum ada surat.</div> : null}
       </div>
 
       <h2>Komentar ({data.comments?.total ?? comments.length})</h2>

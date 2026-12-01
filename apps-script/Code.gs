@@ -20,6 +20,8 @@
  *  GET  ?key=..&action=allSuggestions     -> semua saran (untuk halaman admin)
  *  POST {key, action:'setSuggestionStatus', id, status}  -> Baru / Sudah dibaca / Sudah ditanggapi
  *  POST {key, action:'deleteSuggestion', id}  -> hapus saran
+ *  GET  ?key=..&action=namaSuratList      -> nomor surat yang nama Arabnya sudah disetujui pemilik
+ *  POST {key, action:'namaSuratSet', number, approved}  -> setujui / batalkan pelafalan nama surat
  */
 
 var KEY = 'GANTI_DENGAN_KUNCI_RAHASIA';
@@ -76,6 +78,10 @@ function handle_(p) {
         return json_(setSuggestionStatus_(p.id, p.status));
       case 'deleteSuggestion':
         return json_(deleteSuggestion_(p.id));
+      case 'namaSuratList':
+        return json_(namaSuratList_());
+      case 'namaSuratSet':
+        return json_(namaSuratSet_(p.number, p.approved));
       case 'uploadAudio':
         return json_(uploadAudio_(p.name, p.base64));
       default:
@@ -494,6 +500,29 @@ function deleteSuggestion_(id) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ---------- Persetujuan pelafalan nama surat (suara Arab) ----------
+function namaSuratList_() {
+  var all = PropertiesService.getScriptProperties().getProperties();
+  var out = [];
+  Object.keys(all).forEach(function (k) {
+    var m = k.match(/^nama:(\d{1,3})$/);
+    if (m && all[k] === '1') out.push(parseInt(m[1], 10));
+  });
+  out.sort(function (a, b) {
+    return a - b;
+  });
+  return { ok: true, disetujui: out };
+}
+
+function namaSuratSet_(number, approved) {
+  var n = parseInt(number, 10);
+  if (!(n >= 1 && n <= 114)) return { ok: false, error: 'Nomor surat tidak valid' };
+  var props = PropertiesService.getScriptProperties();
+  if (approved === true || approved === 'true' || approved === 1 || approved === '1') props.setProperty('nama:' + n, '1');
+  else props.deleteProperty('nama:' + n);
+  return namaSuratList_();
 }
 
 /** Jalankan sekali dari editor untuk memberi izin akses (tombol Run). */

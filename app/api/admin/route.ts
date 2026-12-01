@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import crypto from 'node:crypto';
 import { bridgeCall, bridgeConfig } from '@/lib/bridge';
 import { getAudio, getDocs, getVideosData } from '@/lib/content';
+import { bacaKamus, gabungPersetujuan } from '@/lib/nama-surat.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -48,6 +51,29 @@ export async function POST(req: Request) {
     }
   }
 
+  // Cek Pelafalan Nama Surat: nama Arab tiap surat di web + klip audio + status persetujuan
+  const kamus = bacaKamus();
+  let tambahan: number[] = [];
+  let namaSuratInfo: string | null = null;
+  if (bridgeConfig()) {
+    try {
+      const r = await bridgeCall({ action: 'namaSuratList' });
+      if (r.ok) tambahan = r.disetujui || [];
+      else namaSuratInfo = r.error;
+    } catch (e: any) {
+      namaSuratInfo = e.message;
+    }
+  }
+  const disetujui = gabungPersetujuan(kamus, tambahan);
+  const namaSurat = getDocs().map((d) => ({
+    number: d.number,
+    slug: d.slug,
+    latin: d.name,
+    arab: kamus.nama?.[String(d.number)] || '',
+    klip: fs.existsSync(path.join(process.cwd(), 'public', 'nama-surat', `${d.number}.mp3`)) ? `/nama-surat/${d.number}.mp3` : null,
+    disetujui: disetujui.has(d.number),
+  }));
+
   const owner = process.env.VERCEL_GIT_REPO_OWNER;
   const repo = process.env.VERCEL_GIT_REPO_SLUG;
   let status: any = null;
@@ -64,6 +90,8 @@ export async function POST(req: Request) {
     subscribers,
     comments,
     suggestions,
+    namaSurat,
+    namaSuratInfo,
     status,
     repo: owner && repo ? `${owner}/${repo}` : null,
     channel: vd.channel,

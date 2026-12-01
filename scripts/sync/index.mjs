@@ -7,9 +7,10 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { makeBridge } from './bridge.mjs';
+import { bacaKamus, gabungPersetujuan } from '../../lib/nama-surat.mjs';
 import { docxToRawBlocks } from './docx.mjs';
 import { parseNaskah } from './parse.mjs';
-import { buildScript, scriptHash, renderAudio } from './audio.mjs';
+import { renderNamaKlip, buildScript, scriptHash, renderAudio } from './audio.mjs';
 import { loadDict, collectTerms } from './pronounce.mjs';
 import { findSurah, findSurahInTag } from '../../lib/match.mjs';
 
@@ -227,6 +228,29 @@ async function uploadRelease(file, name) {
   return `https://github.com/${repo}/releases/download/audio/${name}`;
 }
 
+// Klip "Surat + nama Arab" per surat yang ada di web, untuk dicek pemilik di halaman admin (public/nama-surat/<nomor>.mp3)
+async function syncKlipNama(docs) {
+  const kamus = bacaKamus();
+  const dir = path.join(ROOT, 'public', 'nama-surat');
+  fs.mkdirSync(dir, { recursive: true });
+  const idxFile = path.join(dir, 'index.json');
+  const idx = readJson(idxFile, {});
+  const butuh = Object.values(docs).filter((d) => kamus.nama?.[d.number] && (!fs.existsSync(path.join(dir, `${d.number}.mp3`)) || idx[d.number] !== kamus.nama[d.number]));
+  if (!butuh.length) return;
+  if (!(await haveTools())) return;
+  for (const d of butuh) {
+    try {
+      const r = await renderNamaKlip(d.number, kamus.nama[d.number], config, WORK);
+      fs.copyFileSync(r.file, path.join(dir, `${d.number}.mp3`));
+      idx[d.number] = kamus.nama[d.number];
+      writeJson(idxFile, idx);
+      status.audio.push({ slug: d.slug, status: 'ok', message: `Klip nama surat ${d.name} dibuat (cek di admin: Cek Pelafalan Nama Surat)` });
+    } catch (e) {
+      status.audio.push({ slug: d.slug, status: 'warning', message: 'Klip nama surat gagal dibuat: ' + e.message });
+    }
+  }
+}
+
 async function syncAudio(bridge) {
   const docs = loadDocs();
   const audioFile = path.join(CONTENT, 'audio.json');
@@ -266,9 +290,22 @@ async function syncAudio(bridge) {
   }
   const useDict = config.ttsDictionary ? dict : null;
 
+  // Nama surat berbahasa Arab: hanya yang sudah disetujui pemilik (berkas + halaman admin lewat jembatan Google)
+  const kamusNama = bacaKamus();
+  let tambahan = [];
+  if (bridge) {
+    try {
+      tambahan = (await bridge.namaSuratList()).disetujui || [];
+    } catch (e) {
+      if (!/tidak dikenal/i.test(e.message || '')) status.audio.push({ status: 'warning', message: 'Daftar nama surat disetujui tidak terbaca: ' + e.message });
+    }
+  }
+  const namaSuratDisetujui = gabungPersetujuan(kamusNama, tambahan);
+  await syncKlipNama(docs);
+
   const todo = [];
   for (const doc of Object.values(docs).sort((a, b) => a.number - b.number)) {
-    const segments = buildScript(doc, useDict, { arabicWords: !!config.arabicWords });
+    const segments = buildScript(doc, useDict, { arabicWords: !!config.arabicWords, namaSuratDisetujui });
     const hash = scriptHash(segments, config);
     if (audio[doc.slug]?.hash === hash) continue;
     todo.push({ doc, segments, hash });

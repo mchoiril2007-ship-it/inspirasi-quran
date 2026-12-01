@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { applyDict } from './pronounce.mjs';
+import { pecahNamaSurat } from '../../lib/nama-surat.mjs';
 
 const run = promisify(execFile);
 const AR = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]+/g;
@@ -66,8 +67,31 @@ export function buildScript(doc, dict = null, opts = {}) {
     }
   };
   const say = (text, chapter) => {
-    const t = dict ? applyDict(speakable(text), dict) : speakable(text);
-    if (t && /[a-z0-9]/i.test(t)) seg.push({ kind: 'tts', text: t, chapter });
+    const base = speakable(text);
+    const ada = opts.namaSuratDisetujui && opts.namaSuratDisetujui.size;
+    const pcs = ada ? pecahNamaSurat(base, opts.namaSuratDisetujui) : [{ teks: base }];
+    if (pcs.length === 1 && !pcs[0].nama) {
+      const t = dict ? applyDict(base, dict) : base;
+      if (t && /[a-z0-9]/i.test(t)) seg.push({ kind: 'tts', text: t, chapter });
+      return;
+    }
+    // Nama surat (yang sudah disetujui pemilik) dibacakan suara AI Arab dari tulisan Arab berharakat;
+    // teks Indonesia di sekitarnya tetap suara Indonesia, disambung tanpa jeda janggal.
+    let first = true;
+    for (const p of pcs) {
+      if (p.nama) {
+        seg.push({ kind: 'nama', text: p.arab, nomor: p.nomor, trim: true, chapter: first ? chapter : undefined });
+        first = false;
+        continue;
+      }
+      const raw = p.teks.replace(/^\s*[,;:]\s*/, ' ').trim();
+      const t = dict ? applyDict(raw, dict) : raw;
+      if (!/[a-z0-9]/i.test(p.teks) && /[,;]/.test(p.teks)) seg.push({ kind: 'silence', ms: 220 }); // daftar nama: beri jeda tipis di koma
+      if (t && /[a-z0-9]/i.test(t)) {
+        seg.push({ kind: 'tts', text: t, trim: true, chapter: first ? chapter : undefined });
+        first = false;
+      }
+    }
   };
   const pause = (ms) => seg.push({ kind: 'silence', ms });
   // Konteks ayat untuk "Kalimat kunci ayat …" (Golden Sentence dibacakan sebagai "Kalimat kunci", bukan istilah Inggris)
@@ -161,7 +185,7 @@ async function ffprobeDuration(file) {
 
 const NORM = ['-ar', '44100', '-ac', '1', '-c:a', 'pcm_s16le'];
 
-async function tts(text, out, config, voice = null) {
+async function tts(text, out, config, voice = null, trim = false) {
   const txt = out + '.txt';
   fs.writeFileSync(txt, text);
   for (let i = 0; i < 4; i++) {
@@ -176,7 +200,25 @@ async function tts(text, out, config, voice = null) {
       await new Promise((r) => setTimeout(r, 3000 * (i + 1)));
     }
   }
-  await run('ffmpeg', ['-y', '-v', 'error', '-i', out + '.mp3', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', ...NORM, out]);
+  if (trim) await trimNormal(out + '.mp3', out);
+  else await run('ffmpeg', ['-y', '-v', 'error', '-i', out + '.mp3', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', ...NORM, out]);
+}
+
+// Potongan pendek yang disambung ke kalimat lain (nama surat dan teks di sekitarnya): buang hening di ujung,
+// samakan volume dengan dua tahap (loudnorm akurat untuk klip pendek), beri jeda sangat singkat di akhir.
+const TRIM = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse';
+async function trimNormal(inFile, out) {
+  const r = await run('ffmpeg', ['-y', '-v', 'info', '-i', inFile, '-af', `${TRIM},loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json`, '-f', 'null', '-'], { maxBuffer: 1 << 24 }).catch((e) => e);
+  const txt = (r.stderr || '') + '';
+  const m = txt.match(/\{[^{}]*"input_i"[^{}]*\}/);
+  let norm = 'loudnorm=I=-16:TP=-1.5:LRA=11';
+  if (m) {
+    try {
+      const j = JSON.parse(m[0]);
+      if (isFinite(+j.input_i)) norm = `loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`;
+    } catch {}
+  }
+  await run('ffmpeg', ['-y', '-v', 'error', '-i', inFile, '-af', `${TRIM},${norm},apad=pad_dur=0.07`, ...NORM, out]);
 }
 
 async function murattal(surah, ayah, out, config, cacheDir) {
@@ -301,7 +343,8 @@ export async function renderAudio(doc, segments, config, workDir) {
   const files = segments.map((_, i) => path.join(dir, String(i).padStart(4, '0') + '.wav'));
   const stats = { qari: 0, ai: 0 };
   await pool(segments, 6, async (s, i) => {
-    if (s.kind === 'tts') await tts(s.text, files[i], config);
+    if (s.kind === 'tts') await tts(s.text, files[i], config, null, !!s.trim);
+    else if (s.kind === 'nama') await tts(s.text, files[i], config, config.arabicVoice || 'ar-SA-HamedNeural', true);
     else if (s.kind === 'ayah') await murattal(s.surah, s.ayah, files[i], config, cacheDir);
     else if (s.kind === 'arabic') stats[await arabic(s, files[i], config, cacheDir)]++;
     else await silence(s.ms, files[i]);
@@ -329,4 +372,13 @@ export async function renderAudio(doc, segments, config, workDir) {
   const duration = await ffprobeDuration(out);
   fs.rmSync(dir, { recursive: true, force: true });
   return { file: out, duration: Math.round(duration), chapters, marks, arabicWords: stats };
+}
+
+/** Klip pendek "Surat" + nama surat (suara AI Arab) untuk dicek pemilik di halaman admin. */
+export async function renderNamaKlip(nomor, arab, config, workDir) {
+  const segs = [
+    { kind: 'tts', text: 'Surat', trim: true },
+    { kind: 'nama', text: arab, trim: true },
+  ];
+  return renderAudio({ slug: `klip-${nomor}`, title: `Nama surat ${nomor}` }, segs, config, workDir);
 }
