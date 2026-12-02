@@ -2,6 +2,7 @@ import { SuratSearch } from '@/components/Client';
 import BerandaBlok from '@/components/Beranda';
 import { getBeranda } from '@/lib/beranda';
 import { ditambahkan, isBaru } from '@/lib/baru';
+import Tentang from '@/components/Tentang';
 import LanjutKartu from '@/components/LanjutKartu';
 import StoryRail from '@/components/StoryRail';
 import { getStorySetuju, semuaStory } from '@/lib/storyData';
@@ -59,6 +60,7 @@ export default async function Home() {
       <BerandaBlok atas={<><StoryRail items={storyItems} /><LanjutKartu slugAda={items.map((i) => i.slug)} /></>} items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo, addedAt: i.addedAt }))} b={beranda} />
       <VideoTerbaru videos={semuaVideo} />
       <SuratSearch items={items} />
+      <Tentang />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

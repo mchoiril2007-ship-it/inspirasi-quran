@@ -1505,3 +1505,34 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
   :root:not([data-tema='terang']) .lanjut-label { color: #8fb3ff; }
   :root:not([data-tema='terang']) .lanjut-panah { background: #6f9bff; color: #0a1a3f; }
 }
+/* Tile sorotan: nama surat Juz 30 tanpa tulisan Arab (lebih ringkas), titik penanda di atas, panah geser di sisi */
+.blok-navy .blok-latin { padding: 20px 16px 36px; gap: 8px 6px; }
+.blok-navy .blok-latin-arab:not(.blok-terbaru-arab) { display: none; }
+.blok-navy .blok-latin-nama { font-size: 15.5px; }
+.sorot-geser .blok { min-height: 0; }
+.sorot-slide > .blok-navy { padding-top: 22px; }
+.sorot-titik { top: 14px; bottom: auto; z-index: 2; }
+.sorot-titik button { background: rgba(255, 255, 255, .45); }
+.sorot-panah { position: absolute; top: 6px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(255, 255, 255, .18); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sorot-kanan { right: 10px; }
+.sorot-kiri { left: 10px; }
+
+/* Bagian Tentang Quran Inspiration */
+.tentang { padding: 48px 20px 40px; border-top: 1px solid var(--line, #e5e5ea); margin-top: 32px; }
+.tentang-isi { max-width: 640px; margin: 0 auto; text-align: center; }
+.tentang-judul { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.tentang-misi { margin: 12px 0 0; font-size: 17px; line-height: 1.5; color: var(--text); }
+.tentang-cara { margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
+.tentang-cara b { color: var(--text); font-weight: 600; }
+.tentang-rujukan { margin: 22px auto 0; padding: 16px 18px; border-radius: 16px; background: #f5f5f7; text-align: left; max-width: 420px; }
+.tentang-label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1c3f8f; margin-bottom: 6px; }
+.tentang-rujukan ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: var(--text); }
+.tentang-catatan { display: block; margin-top: 4px; font-size: 13px; color: var(--text-2); }
+.tentang-penulis { margin: 20px 0 0; font-size: 15px; color: var(--text-2); }
+.tentang-penulis b { color: var(--text); }
+.tentang-tautan { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='terang']) .tentang { border-top-color: #2c2c2e; }
+  :root:not([data-tema='terang']) .tentang-rujukan { background: #1c1c1e; border: 1px solid rgba(255,255,255,.10); }
+  :root:not([data-tema='terang']) .tentang-label { color: #8fb3ff; }
+}
