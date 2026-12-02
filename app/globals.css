@@ -1464,3 +1464,5 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 :root[data-sb] .shelf-card { background: #DCDCE0; border: 1.5px solid #9A9AA0; box-shadow: none; }
 :root[data-sb] .vid-thumb { border: 1.5px solid #9A9AA0; background: #DCDCE0; }
 :root[data-sb] .shelf-nav button { background: #D1D1D6; }
+/* Samsung Internet: tile Juz 30 biru lebih terang (senada judul), supaya halaman tidak gelap semua setelah digelapkan Samsung */
+:root[data-sb] { --tile-bg: linear-gradient(135deg, #2a55b0 0%, #4a7be0 100%); --tile-label: #e5e5ea; --tile-teks-2: rgba(255, 255, 255, .9); --tile-arab: rgba(255, 255, 255, .75); }
