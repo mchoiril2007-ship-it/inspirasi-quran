@@ -1,6 +1,6 @@
 /** Bagian "Tentang Quran Inspiration" di bawah halaman depan: misi, cara memakai, rujukan, penulis. */
 const RUJUKAN = [
-  'Tafsir Ibnu Katsir',
+  "Tafsir Al-Qur'an Al-'Azhim, Ibnu Katsir",
   "Fi Zhilalil Qur'an, Sayyid Quthb",
   'Tafsir Al-Azhar, Buya Hamka',
   'Tafsir Al-Mishbah, M. Quraish Shihab',
