@@ -3,8 +3,8 @@ const RUJUKAN = [
   "Tafsir Al-Qur'an Al-'Azhim, Ibnu Katsir",
   "Tafsir Fi Zhilalil Qur'an, Sayyid Quthb",
   'Tafsir Al-Azhar, Buya Hamka',
-  'Tafsir Al-Mishbah, M. Quraish Shihab',
-  'Bayyinah Institute, Ustadz Nouman Ali Khan',
+  'Tafsir Al-Mishbah, Quraish Shihab',
+  'Bayyinah Institute, Nouman Ali Khan',
 ];
 
 export default function Tentang() {
