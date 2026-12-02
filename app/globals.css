@@ -1538,5 +1538,5 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 }
 /* Label kecil "1 Menit Memahami" di atas baris Story */
 .sr { height: auto; }
-.sr-judul { margin: 0; padding: 10px 20px 0; max-width: 1040px; font-size: 13px; font-weight: 600; letter-spacing: .01em; color: var(--text-2); }
+.sr-judul { margin: 0; padding: 10px 20px 0; max-width: 1040px; font-size: 12px; font-weight: 500; letter-spacing: .01em; color: #86868b; }
 @media (min-width: 1100px) { .sr-judul { margin: 0 auto; padding-left: 0; } }
