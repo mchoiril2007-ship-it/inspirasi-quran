@@ -7,6 +7,12 @@
  "bySurah": {
   "at-talaq": [
    {
+    "id": "mAdSHiruHdE",
+    "title": "Kalimat Setelah Talak, Keluar Kamu Dari Rumah Ini..., ini dilarang !.#attalaq",
+    "publishedAt": "2026-12-01T23:39:32Z",
+    "matchedBy": "hashtag"
+   },
+   {
     "id": "FsJ-IZrkNRo",
     "title": "Keputusan Cerai Saat Emosi ?. Tunggu dulu, beri Jeda. #attalaq",
     "publishedAt": "2026-11-30T23:16:10Z",
@@ -475,15 +481,15 @@
     "matchedBy": "judul"
    },
    {
-    "id": "DTRQod8eqe0",
-    "title": "Muslim Memberikan Manfaat untuk Non Muslim | Surat Yusuf Ayat 55 #QuranInspiration PART 1",
-    "publishedAt": "2021-03-15T08:00:02Z",
+    "id": "egt9VWuz_GM",
+    "title": "Dijatuhkan karena Seakan Membuat Kesalahan  | Surah Yusuf Ayat 50 #QuranInspiration Eps.20",
+    "publishedAt": "2021-03-18T04:00:07Z",
     "matchedBy": "judul"
    },
    {
-    "id": "XtFHMxNb8iw",
-    "title": "Tafsir Mimpi Raja | Surah Yusuf Ayat 54 #QuranInspiration . Eps20",
-    "publishedAt": "2021-03-12T06:30:01Z",
+    "id": "DTRQod8eqe0",
+    "title": "Muslim Memberikan Manfaat untuk Non Muslim | Surat Yusuf Ayat 55 #QuranInspiration PART 1",
+    "publishedAt": "2021-03-15T08:00:02Z",
     "matchedBy": "judul"
    },
    {
@@ -2087,12 +2093,6 @@
     "matchedBy": "tag"
    },
    {
-    "id": "Hsb8F-Zy_6Q",
-    "title": "Koh Steven Indra Wibowo - Janganlah kau berburuk sangka, ketika tertimpa musibah - Part 2",
-    "publishedAt": "2020-06-21T23:00:06Z",
-    "matchedBy": "tag"
-   },
-   {
     "id": "AjinhaQ1iDk",
     "title": "Bersyukur ketika mendapat musibah, bersama Koh Steven Indra Wibowo - Part 1 | #QuranInspiration",
     "publishedAt": "2020-06-17T23:00:03Z",
@@ -2545,6 +2545,12 @@
     "title": "Quran Inspiration : Menasehati muslim yang berbuat salah",
     "publishedAt": "2016-10-18T19:17:00Z",
     "matchedBy": "tag"
+   },
+   {
+    "id": "xE5_RvriCE8",
+    "title": "Quran Inspiration : Musa dan Isa untuk Bani Israil",
+    "publishedAt": "2016-10-18T01:44:28Z",
+    "matchedBy": "judul"
    }
   ],
   "al-hasyr": [
@@ -3490,9 +3496,9 @@
    "publishedAt": "2025-12-26T00:11:19Z"
   },
   {
-   "id": "jGh6Ivh4FEI",
-   "title": "Mengalami Anxiety, burnout dan overthinking",
-   "publishedAt": "2025-12-26T00:11:19Z"
+   "id": "TmXhPdpLt9A",
+   "title": "Marah ketika gagal",
+   "publishedAt": "2025-12-26T00:11:07Z"
   },
   {
    "id": "R1ZkyxSkM40",
@@ -5208,11 +5214,6 @@
    "id": "YMx6l1wbq4E",
    "title": "Quran Inspiration : Minum di surga",
    "publishedAt": "2016-10-22T13:10:18Z"
-  },
-  {
-   "id": "LD5yT_WoVvQ",
-   "title": "Quran Inspiration : Al Khausar",
-   "publishedAt": "2016-10-18T11:24:46Z"
   },
   {
    "id": "LD5yT_WoVvQ",
