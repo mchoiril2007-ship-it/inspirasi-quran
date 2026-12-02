@@ -5,7 +5,7 @@ import { TombolGulir, TombolLink } from './BerandaTombol';
 export type SuratBlok = { slug: string; number: number; juz: number; name: string; arabic: string; tagline: string; hasVideo: boolean; addedAt: string };
 
 /** Tiga blok berwarna di halaman depan (pola apple.com): pembuka, sorotan juz, surat pilihan. */
-export default function BerandaBlok({ items, b, tengah }: { items: SuratBlok[]; b: Beranda; tengah?: React.ReactNode }) {
+export default function BerandaBlok({ items, b, atas }: { items: SuratBlok[]; b: Beranda; atas?: React.ReactNode }) {
   const s = b.sorotan;
   const dalamJuz = s.juz ? items.filter((i) => i.juz === s.juz) : items;
   const manual = s.daftarSurat
@@ -22,8 +22,10 @@ export default function BerandaBlok({ items, b, tengah }: { items: SuratBlok[]; 
 
   return (
     <div className="blok-susun">
-      {/* 1. PEMBUKA */}
-      <section className="blok blok-abu" aria-labelledby="blok-pembuka">
+      {atas}
+
+      {/* 1. PEMBUKA (ringkas) */}
+      <section className="blok blok-abu blok-hero" aria-labelledby="blok-pembuka">
         <div className="blok-isi">
           <h1 id="blok-pembuka" className="blok-judul blok-judul-grad">
             Quran Inspiration
@@ -42,8 +44,6 @@ export default function BerandaBlok({ items, b, tengah }: { items: SuratBlok[]; 
           القرآن
         </div>
       </section>
-
-      {tengah}
 
       {/* 2. SOROTAN: pengumuman aktif, atau surat terbaru otomatis */}
       {s.aktif || !terbaru ? (

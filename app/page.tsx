@@ -32,10 +32,12 @@ export default async function Home() {
     };
   });
   const tayangStory = new Set(semuaStory(await getStorySetuju()).filter((x) => x.tayang).map((x) => x.slug));
+  const hashStory = new Map(semuaStory(await getStorySetuju()).filter((x) => x.tayang).map((x) => [x.slug, x.hash]));
+  // urutan dasar: surat terbaru di depan (urutan "belum dilihat/sudah dilihat" diatur di perangkat pengunjung)
   const storyItems = [...items]
-    .filter((i) => tayangStory.has(i.slug))
-    .sort((a, b) => (a.baru === b.baru ? (a.baru ? b.addedAt.localeCompare(a.addedAt) || b.number - a.number : a.number - b.number) : a.baru ? -1 : 1))
-    .map((i) => ({ slug: i.slug, name: i.name, arabic: i.arabic }));
+    .filter((i) => hashStory.has(i.slug))
+    .sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || '') || b.number - a.number)
+    .map((i) => ({ slug: i.slug, name: i.name, arabic: i.arabic, hash: hashStory.get(i.slug)! }));
   const vd = getVideosData();
   const semuaVideo = [
     ...Object.entries(vd.bySurah || {}).flatMap(([slug, list]) => list.map((v) => ({ ...v, slug }))),
@@ -53,7 +55,7 @@ export default async function Home() {
   };
   return (
     <>
-      <BerandaBlok tengah={<StoryRail items={storyItems} />} items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo, addedAt: i.addedAt }))} b={beranda} />
+      <BerandaBlok atas={<StoryRail items={storyItems} />} items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo, addedAt: i.addedAt }))} b={beranda} />
       <VideoTerbaru videos={semuaVideo} />
       <SuratSearch items={items} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

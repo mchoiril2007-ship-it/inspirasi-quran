@@ -1,32 +1,77 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ShareButton } from './Share';
 import { track } from '@/lib/tracker';
+import { ambilArah, bacaUrutan, setArah, tandaiSelesai } from '@/lib/storySeen';
 import type { Story as TStory } from '@/lib/story';
 
-export const KUNCI_LIHAT = 'qi-story-dilihat';
+const useAwal = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-export function tandaiDilihat(slug: string) {
-  try {
-    const a = JSON.parse(localStorage.getItem(KUNCI_LIHAT) || '[]');
-    const list: string[] = Array.isArray(a) ? a : [];
-    if (!list.includes(slug)) localStorage.setItem(KUNCI_LIHAT, JSON.stringify([...list, slug]));
-  } catch {}
-}
-
-export default function Story({ s }: { s: TStory }) {
+export default function Story({ s, urutan = [], nama = {} }: { s: TStory; urutan?: string[]; nama?: Record<string, string> }) {
   const router = useRouter();
   const [i, setI] = useState(0);
+  const [anim, setAnim] = useState('');
+  const [order, setOrder] = useState<string[]>(urutan);
+  const sibuk = useRef(false);
   const sx = useRef<number | null>(null);
   const n = s.layar.length;
-  const ke = useCallback((d: number) => setI((c) => Math.min(n - 1, Math.max(0, c + d))), [n]);
+
+  // urutan "surat berikutnya" mengikuti baris Story yang tampil di halaman depan (disimpan saat lingkaran diketuk)
+  useAwal(() => {
+    const snap = bacaUrutan();
+    if (snap && snap.length) {
+      const ada = new Set(urutan);
+      const pakai = snap.filter((x) => ada.has(x));
+      if (pakai.includes(s.slug)) setOrder(pakai);
+    }
+    // datang dari perpindahan antarsurat: efek masuk, dan bila mundur mulai dari layar terakhir
+    const arah = ambilArah();
+    if (arah === 'maju') setAnim('story-masuk-kanan');
+    if (arah === 'mundur') {
+      setAnim('story-masuk-kiri');
+      setI(n - 1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.slug]);
+
+  const idx = order.indexOf(s.slug);
+  const berikut = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
+  const sebelum = idx > 0 ? order[idx - 1] : null;
 
   const tutup = useCallback(() => {
     if (typeof window !== 'undefined' && window.history.length > 1 && document.referrer.startsWith(window.location.origin)) router.back();
     else router.push('/');
   }, [router]);
+
+  const pindah = useCallback(
+    (tujuan: string, arah: 'maju' | 'mundur') => {
+      if (sibuk.current) return;
+      sibuk.current = true;
+      setArah(arah);
+      setAnim(arah === 'maju' ? 'story-keluar-kiri' : 'story-keluar-kanan');
+      window.setTimeout(() => router.replace(`/story/${tujuan}`), 240);
+    },
+    [router],
+  );
+
+  const ke = useCallback(
+    (d: number) => {
+      if (sibuk.current) return;
+      if (d > 0 && i === n - 1) {
+        if (berikut) pindah(berikut, 'maju');
+        else tutup();
+        return;
+      }
+      if (d < 0 && i === 0) {
+        if (sebelum) pindah(sebelum, 'mundur');
+        return;
+      }
+      setI((c) => Math.min(n - 1, Math.max(0, c + d)));
+    },
+    [i, n, berikut, sebelum, pindah, tutup],
+  );
 
   // pelacak: Story dibuka (sekali per kunjungan), pembaca tiap layar, sampai layar terakhir
   useEffect(() => {
@@ -34,11 +79,13 @@ export default function Story({ s }: { s: TStory }) {
   }, [s.slug]);
   useEffect(() => {
     track(s.slug, 'sp', Math.min(i, 7));
-    if (i === n - 1) track(s.slug, 'sl');
-  }, [s.slug, i, n]);
+    if (i === n - 1) {
+      track(s.slug, 'sl');
+      tandaiSelesai(s.slug, s.hash); // sampai layar penutup = sudah dilihat (termasuk bila hanya dilewati)
+    }
+  }, [s.slug, s.hash, i, n]);
 
   useEffect(() => {
-    tandaiDilihat(s.slug);
     document.documentElement.classList.add('story-buka');
     const key = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') ke(1);
@@ -50,13 +97,14 @@ export default function Story({ s }: { s: TStory }) {
       document.documentElement.classList.remove('story-buka');
       window.removeEventListener('keydown', key);
     };
-  }, [s.slug, ke, tutup]);
+  }, [ke, tutup]);
 
   const L = s.layar[i];
+  const namaDari = (slug: string) => (nama[slug] || slug).replace(/-/g, '‑');
   const nm = s.nama.replace(/-/g, '‑');
 
   return (
-    <div className="story" role="dialog" aria-modal="true" aria-label={`1 Menit Memahami Surat ${s.nama}`}>
+    <div className={`story ${anim}`} role="dialog" aria-modal="true" aria-label={`1 Menit Memahami Surat ${s.nama}`}>
       <div className="story-top">
         <div className="story-bars" aria-hidden="true">
           {s.layar.map((_, k) => (
@@ -137,10 +185,10 @@ export default function Story({ s }: { s: TStory }) {
                   Bagikan
                 </ShareButton>
               </div>
-              {s.berikut ? (
-                <Link href={`/story/${s.berikut.slug}`} className="story-lanjut" replace>
-                  Berikutnya: {s.berikut.nama.replace(/-/g, '‑')} ›
-                </Link>
+              {berikut ? (
+                <button type="button" className="story-lanjut" onClick={() => pindah(berikut, 'maju')}>
+                  Berikutnya: {namaDari(berikut)} ›
+                </button>
               ) : null}
             </div>
           ) : null}

@@ -1,6 +1,7 @@
 import { getDocs, getSurah } from './content';
 import { buatStory, type Story } from './story';
 import { bridgeConfig } from './bridge';
+import { ditambahkan } from './baru';
 
 /** Persetujuan pemilik untuk Story draf: { slug: hash materi yang disetujui }, dari jembatan Google (diperbarui tiap ±1 menit). */
 export async function getStorySetuju(segar = false): Promise<Record<string, string>> {
@@ -36,4 +37,12 @@ export function semuaStory(setuju: Record<string, string>): (Story & { tayang: b
 export async function ambilStory(slug: string): Promise<Story | null> {
   const s = semuaStory(await getStorySetuju()).find((x) => x.slug === slug);
   return s && s.tayang ? s : null;
+}
+
+/** Urutan dasar Story yang tayang (surat terbaru di depan) + nama tiap surat, untuk perpindahan antarsurat. */
+export async function urutanStory(): Promise<{ urutan: string[]; nama: Record<string, string> }> {
+  const tayang = semuaStory(await getStorySetuju()).filter((x) => x.tayang);
+  const tambah = new Map(getDocs().map((d) => [d.slug, ditambahkan(d.slug)]));
+  const urut = [...tayang].sort((a, b) => (tambah.get(b.slug) || '').localeCompare(tambah.get(a.slug) || '') || b.nomor - a.nomor);
+  return { urutan: urut.map((x) => x.slug), nama: Object.fromEntries(urut.map((x) => [x.slug, x.nama])) };
 }

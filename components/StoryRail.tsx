@@ -1,30 +1,33 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { KUNCI_LIHAT } from './Story';
-import { StoryHit } from './Stats';
+import { bacaDilihat, simpanUrutan, urutkanStory } from '@/lib/storySeen';
 
-export type StoryItem = { slug: string; name: string; arabic: string };
+export type StoryItem = { slug: string; name: string; arabic: string; hash: string };
 
-/** Deretan lingkaran "1 Menit Memahami": cincin biru untuk yang belum dilihat, abu untuk yang sudah (disimpan di perangkat). */
+/** Baris "1 Menit Memahami" (paling atas, ringkas): cincin biru = belum dilihat sampai habis, abu = sudah. Urutan seperti Instagram. */
 export default function StoryRail({ items }: { items: StoryItem[] }) {
-  const [lihat, setLihat] = useState<string[]>([]);
+  const [dilihat, setDilihat] = useState<Record<string, string> | null>(null);
   useEffect(() => {
-    try {
-      const a = JSON.parse(localStorage.getItem(KUNCI_LIHAT) || '[]');
-      if (Array.isArray(a)) setLihat(a);
-    } catch {}
+    const baca = () => setDilihat(bacaDilihat());
+    baca();
+    window.addEventListener('pageshow', baca);
+    return () => window.removeEventListener('pageshow', baca);
   }, []);
   if (!items.length) return null;
+  const urut = urutkanStory(items, dilihat);
   return (
-    <section className="sr" aria-labelledby="sr-title">
-      <h2 id="sr-title" className="shelf-title wrap">
-        <b>1 Menit Memahami.</b> Ketuk, lalu geser.
-      </h2>
+    <section className="sr" aria-label="1 Menit Memahami">
       <div className="sr-rail">
-        {items.map((it) => (
-          <Link key={it.slug} href={`/story/${it.slug}`} className="sr-item" aria-label={`1 Menit Memahami Surat ${it.name}`}>
-            <span className={`sr-ring${lihat.includes(it.slug) ? ' sr-lihat' : ''}`}>
+        {urut.map((it) => (
+          <Link
+            key={it.slug}
+            href={`/story/${it.slug}`}
+            className="sr-item"
+            aria-label={`1 Menit Memahami Surat ${it.name}`}
+            onClick={() => simpanUrutan(urut.map((x) => x.slug))}
+          >
+            <span className={`sr-ring${dilihat && dilihat[it.slug] === it.hash ? ' sr-lihat' : ''}`}>
               <span className="sr-dalam" lang="ar">
                 {it.arabic}
               </span>

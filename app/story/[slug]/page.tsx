@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Story from '@/components/Story';
 import { getDocs, getSurah } from '@/lib/content';
-import { ambilStory } from '@/lib/storyData';
+import { ambilStory, urutanStory } from '@/lib/storyData';
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -21,5 +21,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const st = await ambilStory(slug);
   if (!st) notFound();
-  return <Story s={st} />;
+  const { urutan, nama } = await urutanStory();
+  return <Story s={st} urutan={urutan} nama={nama} />;
 }
