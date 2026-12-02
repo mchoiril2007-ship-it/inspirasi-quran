@@ -1,10 +1,10 @@
 /** Bagian "Tentang Quran Inspiration" di bawah halaman depan: misi, cara memakai, rujukan, penulis. */
 const RUJUKAN = [
   "Tafsir Al-Qur'an Al-'Azhim, Ibnu Katsir",
-  "Fi Zhilalil Qur'an, Sayyid Quthb",
+  "Tafsir Fi Zhilalil Qur'an, Sayyid Quthb",
   'Tafsir Al-Azhar, Buya Hamka',
   'Tafsir Al-Mishbah, M. Quraish Shihab',
-  'Bayyinah Institute',
+  'Bayyinah Institute, Ustadz Nouman Ali Khan',
 ];
 
 export default function Tentang() {
