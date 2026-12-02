@@ -1,0 +1,141 @@
+{
+ "_catatan": "Cadangan angka penghitung lama (baca/dengar/tonton per surat) yang diambil dari web sebelum disatukan ke pelacak baru. Jangan dihapus.",
+ "diambil": "2026-12-02T03:21:10.338747Z",
+ "lama": {
+  "al-hasyr": {
+   "baca": 39,
+   "dengar": 7,
+   "tonton": 3
+  },
+  "al-munafiqun": {
+   "baca": 29,
+   "dengar": 5,
+   "tonton": 8
+  },
+  "al-jumuah": {
+   "baca": 29,
+   "dengar": 7,
+   "tonton": 2
+  },
+  "al-mujadilah": {
+   "baca": 99,
+   "dengar": 20,
+   "tonton": 0
+  },
+  "at-taghabun": {
+   "baca": 18,
+   "dengar": 1,
+   "tonton": 2
+  },
+  "at-takasur": {
+   "baca": 1,
+   "dengar": 1,
+   "tonton": 0
+  },
+  "al-fatihah": {
+   "baca": 239,
+   "dengar": 78,
+   "tonton": 25
+  },
+  "al-qalam": {
+   "baca": 1,
+   "dengar": 1,
+   "tonton": 0
+  },
+  "an-nas": {
+   "baca": 27,
+   "dengar": 10,
+   "tonton": 0
+  },
+  "al-asr": {
+   "baca": 2,
+   "dengar": 1,
+   "tonton": 0
+  },
+  "at-tin": {
+   "baca": 3,
+   "dengar": 1,
+   "tonton": 0
+  },
+  "al-mulk": {
+   "baca": 35,
+   "dengar": 10,
+   "tonton": 1
+  },
+  "al-ikhlas": {
+   "baca": 8,
+   "dengar": 4,
+   "tonton": 0
+  },
+  "at-talaq": {
+   "baca": 30,
+   "dengar": 7,
+   "tonton": 1
+  },
+  "al-maun": {
+   "baca": 2,
+   "dengar": 1,
+   "tonton": 0
+  },
+  "ash-shaff": {
+   "baca": 22,
+   "dengar": 4,
+   "tonton": 5
+  },
+  "al-mumtahanah": {
+   "baca": 25,
+   "dengar": 5,
+   "tonton": 0
+  },
+  "al-qadr": {
+   "baca": 1,
+   "dengar": 1,
+   "tonton": 1
+  },
+  "al-lahab": {
+   "baca": 5,
+   "dengar": 2,
+   "tonton": 0
+  },
+  "al-falaq": {
+   "baca": 14,
+   "dengar": 2,
+   "tonton": 0
+  },
+  "al-adiyat": {
+   "baca": 4,
+   "dengar": 0,
+   "tonton": 0
+  },
+  "al-bayyinah": {
+   "baca": 4,
+   "dengar": 0,
+   "tonton": 0
+  },
+  "at-tahrim": {
+   "baca": 27,
+   "dengar": 4,
+   "tonton": 2
+  },
+  "an-nasr": {
+   "baca": 2,
+   "dengar": 0,
+   "tonton": 0
+  },
+  "az-zalzalah": {
+   "baca": 7,
+   "dengar": 0,
+   "tonton": 0
+  },
+  "al-fil": {
+   "baca": 0,
+   "dengar": 0,
+   "tonton": 0
+  },
+  "quraisy": {
+   "baca": 0,
+   "dengar": 0,
+   "tonton": 0
+  }
+ }
+}

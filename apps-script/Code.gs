@@ -67,7 +67,7 @@ function handle_(p) {
       case 'hit':
         return json_(hit_(p.slug, p.kind));
       case 'stats':
-        return json_({ ok: true, stats: stats_() });
+        return json_({ ok: true, stats: stats_(), satu: migrasiSelesai_() });
       case 'comments':
         return json_(comments_(p.slug));
       case 'allComments':
@@ -309,14 +309,18 @@ function hit_(slug, kind) {
 }
 
 function stats_() {
+  ensureMigrasi_();
+  var satu = migrasiSelesai_();
   var all = PropertiesService.getScriptProperties().getProperties();
   var out = {};
-  Object.keys(all).forEach(function (k) {
-    var m = k.match(/^stat:([a-z0-9\-]+):(baca|dengar|tonton)$/);
-    if (!m) return;
-    out[m[1]] = out[m[1]] || { baca: 0, dengar: 0, tonton: 0 };
-    out[m[1]][m[2]] = parseInt(all[k], 10) || 0;
-  });
+  if (!satu) {
+    Object.keys(all).forEach(function (k) {
+      var m = k.match(/^stat:([a-z0-9\-]+):(baca|dengar|tonton)$/);
+      if (!m) return;
+      out[m[1]] = out[m[1]] || { baca: 0, dengar: 0, tonton: 0 };
+      out[m[1]][m[2]] = parseInt(all[k], 10) || 0;
+    });
+  }
   // tambahan dari pelacak: Ringkas dibuka & Story dibuka (jumlah total sepanjang waktu)
   var sh = trackSheet_('StatistikTotal');
   var vals = sh.getDataRange().getValues();
@@ -326,6 +330,12 @@ function stats_() {
     var slug = String(vals[i][1] || '');
     if (!slug) continue;
     out[slug] = out[slug] || { baca: 0, dengar: 0, tonton: 0 };
+    if (satu) {
+      // satu sistem: baca/dengar/tonton juga dari lembar pelacak (sudah berisi angka lama sebagai angka awal)
+      out[slug].baca = Number(vals[i][2 + TRACK_METRICS.indexOf('b') * 2]) || 0;
+      out[slug].dengar = Number(vals[i][2 + TRACK_METRICS.indexOf('d') * 2]) || 0;
+      out[slug].tonton = Number(vals[i][2 + TRACK_METRICS.indexOf('t') * 2]) || 0;
+    }
     out[slug].ringkas = Number(vals[i][iR]) || 0;
     out[slug].story = Number(vals[i][iS]) || 0;
   }
@@ -376,6 +386,72 @@ function trackBump_(sh, tgl, slug, idx, u) {
   rng.setValues([[(Number(v[0]) || 0) + 1, (Number(v[1]) || 0) + (u ? 1 : 0)]]);
 }
 
+// ---------- Satukan penghitung lama (baca/dengar/tonton) ke pelacak baru ----------
+// Sekali saja: angka lama menjadi angka awal "total" di lembar StatistikTotal (menimpa, bukan menambah, supaya tidak dihitung dua kali
+// karena sampai saat ini tiap kejadian terkirim ke penghitung lama DAN pelacak). Cadangan angka lama disimpan di lembar "StatistikLama";
+// data lama di Script Properties (stat:*) tidak dihapus. Sesudahnya web berhenti mengirim ke penghitung lama.
+function migrasiSelesai_() {
+  return PropertiesService.getScriptProperties().getProperty('statSatu') === '1';
+}
+
+function trackSet_(sh, tgl, slug, idx, nilai) {
+  var last = sh.getLastRow();
+  var row = -1;
+  if (last > 1) {
+    var keys = sh.getRange(2, 1, last - 1, 2).getValues();
+    for (var i = keys.length - 1; i >= 0; i--) {
+      if (Number(keys[i][0]) === tgl && keys[i][1] === slug) {
+        row = i + 2;
+        break;
+      }
+    }
+  }
+  if (row < 0) {
+    var z = [tgl, slug];
+    for (var j = 0; j < TRACK_METRICS.length * 2; j++) z.push(0);
+    sh.appendRow(z);
+    row = sh.getLastRow();
+  }
+  sh.getRange(row, 3 + idx * 2).setValue(nilai);
+}
+
+function ensureMigrasi_() {
+  if (migrasiSelesai_()) return;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    if (migrasiSelesai_()) return;
+    var props = PropertiesService.getScriptProperties();
+    var all = props.getProperties();
+    var lama = {};
+    Object.keys(all).forEach(function (k) {
+      var m = k.match(/^stat:([a-z0-9\-]+):(baca|dengar|tonton)$/);
+      if (!m) return;
+      lama[m[1]] = lama[m[1]] || { baca: 0, dengar: 0, tonton: 0 };
+      lama[m[1]][m[2]] = parseInt(all[k], 10) || 0;
+    });
+    var waktu = new Date().toISOString();
+    var ss = sheet_().getParent();
+    var cad = ss.getSheetByName('StatistikLama');
+    if (!cad) {
+      cad = ss.insertSheet('StatistikLama');
+      cad.appendRow(['Surat', 'Baca', 'Dengar', 'Tonton', 'Dipulihkan']);
+      cad.setFrozenRows(1);
+    }
+    var tot = trackSheet_('StatistikTotal');
+    Object.keys(lama).forEach(function (slug) {
+      cad.appendRow([slug, lama[slug].baca, lama[slug].dengar, lama[slug].tonton, waktu]);
+      trackSet_(tot, 0, slug, TRACK_METRICS.indexOf('b'), lama[slug].baca);
+      trackSet_(tot, 0, slug, TRACK_METRICS.indexOf('d'), lama[slug].dengar);
+      trackSet_(tot, 0, slug, TRACK_METRICS.indexOf('t'), lama[slug].tonton);
+    });
+    props.setProperty('statSatuWaktu', waktu);
+    props.setProperty('statSatu', '1');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function track_(slug, m, u, p) {
   if (!/^[a-z0-9\-]{2,40}$/.test(slug || '')) return { ok: false, error: 'Data tidak valid' };
   var key = m === 'sp' ? 'p' + parseInt(p, 10) : String(m || '');
@@ -406,7 +482,13 @@ function trackReport_(hari) {
   var tot = trackSheet_('StatistikTotal').getDataRange().getValues();
   var total = [];
   for (var j = 1; j < tot.length; j++) total.push(tot[j].map(function (x, k) { return k === 1 ? x : Number(x) || 0; }));
-  return { ok: true, metrik: TRACK_METRICS, rows: rows, total: total };
+  var awal = [];
+  var cad = PropertiesService.getScriptProperties().getProperty('statSatu') === '1' ? sheet_().getParent().getSheetByName('StatistikLama') : null;
+  if (cad) {
+    var cv = cad.getDataRange().getValues();
+    for (var c = 1; c < cv.length; c++) awal.push({ slug: cv[c][0], baca: Number(cv[c][1]) || 0, dengar: Number(cv[c][2]) || 0, tonton: Number(cv[c][3]) || 0, waktu: String(cv[c][4]) });
+  }
+  return { ok: true, metrik: TRACK_METRICS, rows: rows, total: total, awal: awal };
 }
 
 // ---------- Komentar (disimpan di lembar "Komentar" pada Google Sheet yang sama) ----------

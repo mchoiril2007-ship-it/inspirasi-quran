@@ -2,7 +2,8 @@
 import { useMemo, useState } from 'react';
 import { angkaSingkat } from '@/lib/format';
 
-type Laporan = { ok: boolean; error?: string; metrik: string[]; rows: (string | number)[][]; total: (string | number)[][] };
+type Awal = { slug: string; baca: number; dengar: number; tonton: number; waktu: string };
+type Laporan = { ok: boolean; error?: string; metrik: string[]; rows: (string | number)[][]; total: (string | number)[][]; awal?: Awal[] };
 type Doc = { slug: string; name: string; number: number };
 type Agg = Record<string, [number, number]>; // metrik → [total, unik]
 
@@ -148,6 +149,11 @@ export default function AdminDasbor({ laporan, docs, layar }: { laporan: Laporan
         </table>
       </div>
       <p className="dasbor-ket">Ketuk satu surat untuk melihat detail Story.</p>
+      {laporan.awal?.length ? (
+        <p className="dasbor-ket">
+          Sumber angka awal: penghitung lama jembatan Google (dipulihkan {new Date(laporan.awal[0].waktu).toLocaleDateString('id-ID', { dateStyle: 'long' })}): baca {laporan.awal.reduce((t, x) => t + x.baca, 0)}, didengar {laporan.awal.reduce((t, x) => t + x.dengar, 0)}, ditonton {laporan.awal.reduce((t, x) => t + x.tonton, 0)} (semua surat). Angka ini sudah termasuk di pilihan "Semua", tidak ada di pilihan 7 dan 30 hari karena tidak punya tanggal. Cadangannya ada di tab "StatistikLama" pada Google Sheet.
+        </p>
+      ) : null}
 
       {sel ? <Detail b={sel} n={layar[sel.d.slug] || 8} /> : null}
     </div>

@@ -15,8 +15,8 @@ export async function GET() {
     const [r, b] = await Promise.all([bridgeCall({ action: 'stats' }), getBeranda()]);
     if (!r.ok) throw new Error(r.error);
     // sakelar admin "Tampilkan jumlah pembaca di web": bila mati, tak ada angka yang dikirim ke publik
-    if (!b.tampilkanPembaca) return NextResponse.json({ ok: true, tampil: false, stats: {} }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600' } });
-    return NextResponse.json({ ok: true, tampil: true, stats: r.stats }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600' } });
+    if (!b.tampilkanPembaca) return NextResponse.json({ ok: true, tampil: false, satu: !!r.satu, stats: {} }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600' } });
+    return NextResponse.json({ ok: true, tampil: true, satu: !!r.satu, stats: r.stats }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600' } });
   } catch {
     return NextResponse.json({ ok: false, stats: {} }, { headers: { 'Cache-Control': 'public, s-maxage=30' } });
   }

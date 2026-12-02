@@ -57,6 +57,7 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
   Sinkron memperbarui `content/story-status.json` (`scripts/sync/story-status.mjs`) untuk daftar "tayang otomatis 24 jam terakhir" di admin.
 
 - **Pelacak pembaca**: `lib/tracker.ts` (klien) → `/api/track` → Apps Script `track` (lembar "Statistik" per hari-surat dan "StatistikTotal"; tanpa data pribadi, "unik" = perangkat pertama hari itu, ditentukan di sisi perangkat).
+  Penghitung lama (`hit`, Script Properties `stat:<slug>:<jenis>`) disatukan ke lembar StatistikTotal sekali saja (`ensureMigrasi_` di Code.gs): angka lama jadi angka awal baca/dengar/tonton, cadangan di lembar "StatistikLama" + `content/cadangan/`; sesudahnya web berhenti mengirim `hit` (flag `satu` dari `/api/stats`).
   Metrik: Ringkas/Baca/Tonton/Dengarkan + Story per layar dan klik. Tampil ke publik lewat `/api/stats` (`components/Stats.tsx`), sakelar "Tampilkan jumlah pembaca di web" di `/admin`. Dasbor: `components/AdminDasbor.tsx` (Apps Script `trackReport`). Butuh Code.gs terbaru.
 
 ## Rahasia (secret)

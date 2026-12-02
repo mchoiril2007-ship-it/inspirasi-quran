@@ -8,7 +8,7 @@ export type Kind = 'baca' | 'dengar' | 'tonton';
 type Hitung = { baca: number; dengar: number; tonton: number; ringkas?: number; story?: number };
 type Counts = Record<string, Hitung>;
 
-let cache: { stats: Counts; tampil: boolean } | null = null;
+let cache: { stats: Counts; tampil: boolean; satu: boolean } | null = null;
 let loading: Promise<unknown> | null = null;
 const listeners = new Set<() => void>();
 
@@ -16,7 +16,7 @@ function load() {
   if (!loading) {
     loading = fetch('/api/stats')
       .then((r) => r.json())
-      .then((d) => (cache = d.ok ? { stats: d.stats || {}, tampil: d.tampil !== false } : null))
+      .then((d) => (cache = d.ok ? { stats: d.stats || {}, tampil: d.tampil !== false, satu: !!d.satu } : null))
       .catch(() => null);
   }
   return loading;
@@ -26,9 +26,12 @@ const METRIK_LAMA: Record<Kind, Metrik> = { baca: 'b', dengar: 'd', tonton: 't' 
 
 /** Catat satu kunjungan/putaran (penghitung lama + pelacak baru) dan naikkan angka di layar. */
 export function trackStat(slug: string, kind: Kind) {
-  try {
-    fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, kind }), keepalive: true }).catch(() => {});
-  } catch {}
+  // Setelah penghitung lama disatukan ke pelacak (`satu`), cukup satu kiriman lewat pelacak.
+  if (!cache?.satu) {
+    try {
+      fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, kind }), keepalive: true }).catch(() => {});
+    } catch {}
+  }
   track(slug, METRIK_LAMA[kind]);
   if (cache) {
     cache.stats[slug] = Object.assign({ baca: 0, dengar: 0, tonton: 0 }, cache.stats[slug] || {});
