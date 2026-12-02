@@ -228,7 +228,7 @@ function BagikanKeStory({ s, i }: { s: TStory; i: number }) {
       const file = new File([blob], `quran-inspiration-${s.slug}.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
         setPesan(tersalin ? 'Tautan tersalin. Di Story Instagram, tambahkan stiker Tautan lalu tempel.' : '');
-        await navigator.share({ files: [file], title: `1 Menit Memahami Surat ${nm}` });
+        await navigator.share({ files: [file], title: `1 Menit Memahami Surat ${nm}`, text: `${isi.teks}\n\n1 Menit Memahami Surat ${nm}:\n${url}` }); // teks + tautan ikut sebagai keterangan (WhatsApp dll.)
       } else {
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
