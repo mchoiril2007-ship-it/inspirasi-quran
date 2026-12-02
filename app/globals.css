@@ -1459,3 +1459,8 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
   background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: #163478; color: #163478;
 }
 :root[data-sb] { --ring-1: #1c3f8f; --ring-2: #2a55b0; --ring-3: #6f9bff; }
+/* Samsung Internet: kartu surat & bingkai video diberi abu lebih tua + garis tepi abu tengah, supaya setelah digelapkan
+   Samsung hasilnya abu muda yang terlihat (bukan hitam pekat). Di mode terang tetap abu muda yang lembut. */
+:root[data-sb] .shelf-card { background: #DCDCE0; border: 1.5px solid #9A9AA0; box-shadow: none; }
+:root[data-sb] .vid-thumb { border: 1.5px solid #9A9AA0; background: #DCDCE0; }
+:root[data-sb] .shelf-nav button { background: #D1D1D6; }
