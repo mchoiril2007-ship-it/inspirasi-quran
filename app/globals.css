@@ -1246,8 +1246,8 @@ html.story-buka, html.story-buka body { overflow: hidden; }
 :root[data-tema='gelap'] .story-masalah { color: #ffb066; }
 
 /* ===== Jumlah pembaca (kalem, abu-abu) ===== */
-.hit-mini { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 12.5px; color: #86868b; }
-.hit-mini svg { flex: none; }
+.hit-mini { display: flex; align-items: flex-start; gap: 5px; padding-right: 44px; line-height: 1.35; margin-top: 8px; font-size: 12.5px; color: #86868b; }
+.hit-mini svg { flex: none; margin-top: 2px; }
 .hit-row { margin: 8px 0 0; font-size: 13px; color: #86868b; text-align: center; }
 .sr-hit { font-size: 12px; line-height: 1.2; color: #86868b; white-space: nowrap; margin-top: -4px; }
 .sr-item { width: 100px; }

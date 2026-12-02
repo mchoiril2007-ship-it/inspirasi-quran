@@ -66,16 +66,17 @@ export function SuratStats({ slug, compact = false }: { slug: string; compact?: 
   if (!stats) return null;
   const c = stats[slug] || { baca: 0, dengar: 0, tonton: 0 };
   const dibaca = (c.baca || 0) + (c.ringkas || 0) + (c.story || 0);
-  if (!dibaca && !c.dengar) return null;
+  if (!dibaca && !c.dengar && !c.tonton) return null;
   if (compact)
-    return dibaca ? (
+    return dibaca || c.tonton ? (
       <span className="hit-mini">
-        <EyeIcon /> {angkaSingkat(dibaca)} kali dibaca
+        <EyeIcon />
+        <span>{[dibaca ? `${angkaSingkat(dibaca)} kali dibaca` : '', c.tonton ? `${angkaSingkat(c.tonton)} kali ditonton` : ''].filter(Boolean).join(' · ')}</span>
       </span>
     ) : null;
   return (
     <p className="hit-row" aria-label="Jumlah pembaca surat ini">
-      {[dibaca ? `${angkaSingkat(dibaca)} kali dibaca` : '', c.dengar ? `${angkaSingkat(c.dengar)} kali didengarkan` : ''].filter(Boolean).join(' · ')}
+      {[dibaca ? `${angkaSingkat(dibaca)} kali dibaca` : '', c.dengar ? `${angkaSingkat(c.dengar)} kali didengarkan` : '', c.tonton ? `${angkaSingkat(c.tonton)} kali ditonton` : ''].filter(Boolean).join(' · ')}
     </p>
   );
 }
