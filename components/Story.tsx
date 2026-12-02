@@ -6,6 +6,7 @@ import { ShareButton } from './Share';
 import { track } from '@/lib/tracker';
 import { ambilArah, bacaUrutan, setArah, tandaiSelesai } from '@/lib/storySeen';
 import type { Story as TStory } from '@/lib/story';
+import { buatGambarStory } from '@/lib/storyGambar';
 
 const useAwal = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -119,6 +120,7 @@ export default function Story({ s, urutan = [], nama = {} }: { s: TStory; urutan
           <span className="story-no">
             {i + 1}/{n}
           </span>
+          <BagikanKeStory s={s} i={i} />
           <button type="button" className="story-x" onClick={tutup} aria-label="Tutup">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
@@ -195,5 +197,66 @@ export default function Story({ s, urutan = [], nama = {} }: { s: TStory; urutan
         </div>
       </div>
     </div>
+  );
+}
+
+/** Tombol "Bagikan ke Story": gambar tegak dari layar ini + tautan tersalin untuk stiker tautan Instagram. */
+function BagikanKeStory({ s, i }: { s: TStory; i: number }) {
+  const [pesan, setPesan] = useState('');
+  const [sibuk, setSibuk] = useState(false);
+  const bagikan = async () => {
+    if (sibuk) return;
+    setSibuk(true);
+    const L = s.layar[i];
+    const url = `${location.origin}/story/${s.slug}`;
+    const nm = s.nama;
+    const isi =
+      L.tipe === 'inspirasi'
+        ? { label: `Inspirasi ${nm} · Ayat ${L.ayat}`, teks: L.teks }
+        : L.tipe === 'penutup'
+          ? { label: `Penutup Surat ${nm}`, teks: L.teks }
+          : { label: `Esensi Surat ${nm}`, teks: s.esensi[0] || '' };
+    track(s.slug, 'kb');
+    let tersalin = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      tersalin = true;
+    } catch {}
+    try {
+      const blob = await buatGambarStory({ ...isi, nama: nm, arab: s.arab, url });
+      if (!blob) throw new Error('gambar');
+      const file = new File([blob], `quran-inspiration-${s.slug}.png`, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) {
+        setPesan(tersalin ? 'Tautan tersalin. Di Story Instagram, tambahkan stiker Tautan lalu tempel.' : '');
+        await navigator.share({ files: [file], title: `1 Menit Memahami Surat ${nm}` });
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        a.click();
+        setPesan(`Gambar tersimpan${tersalin ? ' dan tautan tersalin' : ''}. Unggah ke Story, lalu tambahkan stiker Tautan.`);
+      }
+    } catch (e) {
+      if ((e as Error)?.name !== 'AbortError') setPesan('Belum bisa membuat gambar di perangkat ini.');
+    } finally {
+      setSibuk(false);
+      setTimeout(() => setPesan(''), 6000);
+    }
+  };
+  return (
+    <>
+      <button type="button" className="story-x story-ig" onClick={bagikan} aria-label="Bagikan ke Story Instagram" disabled={sibuk}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="M7 8l5-5 5 5" />
+          <path d="M5 13v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5" />
+        </svg>
+      </button>
+      {pesan ? (
+        <div className="story-toast" role="status">
+          {pesan}
+        </div>
+      ) : null}
+    </>
   );
 }
