@@ -4,6 +4,11 @@
   "status": "tayang",
   "at": "2026-12-01T22:21:10.782Z"
  },
+ "al-alaq": {
+  "hash": "e02b8c846f88",
+  "status": "draf",
+  "at": "2026-12-02T04:06:12.105Z"
+ },
  "al-asr": {
   "hash": "5ce61e96fee7",
   "status": "tayang",
@@ -113,6 +118,11 @@
   "hash": "6a4b21d7c18c",
   "status": "tayang",
   "at": "2026-12-01T22:21:10.782Z"
+ },
+ "asy-syarh": {
+  "hash": "898ec0a8025d",
+  "status": "tayang",
+  "at": "2026-12-02T04:06:12.105Z"
  },
  "at-taghabun": {
   "hash": "eee0b58e7a68",
