@@ -1,6 +1,7 @@
 import Article from '@/components/Article';
 import { ReadingProgress } from '@/components/Client';
 import ReadAlong from '@/components/ReadAlong';
+import LanjutCatat from '@/components/LanjutCatat';
 import { TrackAkhirBaca, TrackView } from '@/components/Stats';
 import { getAudio, getDoc, getSurah, SITE_URL } from '@/lib/content';
 
@@ -25,6 +26,7 @@ export default function BacaView({ slug }: { slug: string }) {
     <div className="read">
       <ReadingProgress />
       <TrackView slug={doc.slug} kind="baca" />
+      <LanjutCatat slug={doc.slug} nama={s.name} />
       {audio?.marks?.length ? (
         <ReadAlong
           track={{ slug: doc.slug, src: `/api/audio/${doc.slug}?v=${audio.hash}`, title: doc.title, arabic: s.arabic, duration: audio.duration, chapters: audio.chapters || [] }}
