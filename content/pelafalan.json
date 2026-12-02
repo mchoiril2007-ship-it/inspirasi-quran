@@ -279,7 +279,13 @@
   "Al-Insyirah": "Al Insyirah",
   "Ad-Duha": "Ad Duha",
   "iqamah": "iqamah",
-  "al-insyirah": "al insyirah"
+  "al-insyirah": "al insyirah",
+  "An-Naba": "An Naba",
+  "Al-Waqi'ah": "Al Waqi'ah",
+  "At-Takwir": "At Takwir",
+  "Waqi'ah": "Waqi'ah",
+  "An-Nazi'at": "An Nazi'at",
+  "Nazi'at": "Nazi'at"
  },
  "_catatan2": "Istilah Inggris diganti padanan Indonesia KHUSUS untuk audio (teks web tidak berubah). Tambahkan entri baru di 'manual' bila ada istilah Inggris lain."
 }
