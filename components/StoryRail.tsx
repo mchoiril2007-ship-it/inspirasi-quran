@@ -29,6 +29,7 @@ export default function StoryRail({ items }: { items: StoryItem[] }) {
   const urut = urutkanStory(items, dilihat);
   return (
     <section className="sr" aria-label="1 Menit Memahami">
+      <p className="sr-judul">1 Menit Memahami</p>
       <div className={`sr-rail${kilau ? ' sr-kilau' : ''}`} ref={rail}>
         {urut.map((it) => (
           <Link

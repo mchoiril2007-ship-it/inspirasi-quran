@@ -1536,3 +1536,7 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
   :root:not([data-tema='terang']) .tentang-rujukan { background: #1c1c1e; border: 1px solid rgba(255,255,255,.10); }
   :root:not([data-tema='terang']) .tentang-label { color: #8fb3ff; }
 }
+/* Label kecil "1 Menit Memahami" di atas baris Story */
+.sr { height: auto; }
+.sr-judul { margin: 0; padding: 10px 20px 0; max-width: 1040px; font-size: 13px; font-weight: 600; letter-spacing: .01em; color: var(--text-2); }
+@media (min-width: 1100px) { .sr-judul { margin: 0 auto; padding-left: 0; } }

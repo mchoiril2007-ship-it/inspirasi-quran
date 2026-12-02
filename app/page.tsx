@@ -58,8 +58,8 @@ export default async function Home() {
   return (
     <>
       <BerandaBlok atas={<><StoryRail items={storyItems} /><LanjutKartu slugAda={items.map((i) => i.slug)} /></>} items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo, addedAt: i.addedAt }))} b={beranda} />
-      <VideoTerbaru videos={semuaVideo} />
       <SuratSearch items={items} />
+      <VideoTerbaru videos={semuaVideo} />
       <Tentang />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
