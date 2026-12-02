@@ -409,6 +409,8 @@ async function syncAudio(bridge) {
     }
     todo.push({ doc, segments, hash, pratinjau: true });
   }
+  // Audio Pratinjau didahulukan: pemilik perlu mendengarnya sebelum menerbitkan
+  todo.sort((a, b) => Number(!!b.pratinjau) - Number(!!a.pratinjau));
   if (!todo.length) {
     writeJson(audioFile, audio);
     writeJson(AUDIO_PR, audioP);
