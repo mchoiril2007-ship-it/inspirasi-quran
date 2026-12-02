@@ -1,6 +1,7 @@
 import type { Beranda } from '@/lib/beranda';
 import Link from 'next/link';
 import { TombolGulir, TombolLink } from './BerandaTombol';
+import SorotGeser from './SorotGeser';
 
 export type SuratBlok = { slug: string; number: number; juz: number; name: string; arabic: string; tagline: string; hasVideo: boolean; addedAt: string };
 
@@ -15,7 +16,10 @@ export default function BerandaBlok({ items, b, atas }: { items: SuratBlok[]; b:
   const sorot = manual.length ? manual.map((m) => items.find((i) => i.slug === m)).filter(Boolean) as SuratBlok[] : dalamJuz;
   const kalimat = s.kalimat.replace(/\{jumlah\}/g, String(dalamJuz.length));
   const dengarkan = items.find((i) => i.slug === s.slugDengarkan) || sorot[0] || dalamJuz[0] || items[0];
-  const terbaru = [...items].sort((x, y) => (y.addedAt || '').localeCompare(x.addedAt || '') || y.number - x.number)[0];
+  const urutBaru = [...items].sort((x, y) => (y.addedAt || '').localeCompare(x.addedAt || '') || y.number - x.number);
+  const terbaru = urutBaru[0];
+  // surat terbaru (maks. 3) yang ikut ditampilkan sebagai slide setelah sorotan juz
+  const slideBaru = urutBaru.filter((i) => i.addedAt).slice(0, 3);
   const tonton = items.find((i) => i.hasVideo) || items[0];
   const pilih = items.find((i) => i.slug === b.pilihan.slug) || items[0];
   const tema = b.pilihan.tema || pilih?.tagline || '';
@@ -47,6 +51,7 @@ export default function BerandaBlok({ items, b, atas }: { items: SuratBlok[]; b:
 
       {/* 2. SOROTAN: pengumuman aktif, atau surat terbaru otomatis */}
       {s.aktif || !terbaru ? (
+        <SorotGeser>
         <section className="blok blok-navy" aria-labelledby="blok-sorotan">
           <div className="blok-isi">
             {s.label ? <span className="blok-label">{s.label}</span> : null}
@@ -78,30 +83,16 @@ export default function BerandaBlok({ items, b, atas }: { items: SuratBlok[]; b:
             ))}
           </ul>
         </section>
+          {slideBaru.map((t) => (
+            <SlideBaru key={t.slug} t={t} id={`blok-baru-${t.slug}`} />
+          ))}
+        </SorotGeser>
       ) : (
-        <section className="blok blok-navy" aria-labelledby="blok-sorotan">
-          <div className="blok-isi">
-            <span className="blok-label">BARU</span>
-            <h2 id="blok-sorotan" className="blok-judul">
-              {terbaru.name.replace(/-/g, '\u2011')}
-            </h2>
-            {terbaru.tagline ? <p className="blok-kalimat">{terbaru.tagline}</p> : null}
-            <div className="blok-tombol">
-              <TombolLink href={`/surat/${terbaru.slug}/baca`} className="kapsul kapsul-isi2">
-                Baca
-              </TombolLink>
-              <TombolLink href={`/surat/${terbaru.slug}/dengarkan`} className="kapsul kapsul-garis2">
-                Dengarkan
-              </TombolLink>
-            </div>
-          </div>
-          <Link href={`/surat/${terbaru.slug}`} className="blok-terbaru-visual">
-            <span className="blok-terbaru-nama">{terbaru.name.replace(/-/g, '\u2011')}</span>
-            <span className="blok-latin-arab blok-terbaru-arab" lang="ar" aria-hidden="true">
-              {terbaru.arabic}
-            </span>
-          </Link>
-        </section>
+        <SorotGeser>
+          {(slideBaru.length ? slideBaru : [terbaru]).map((t, i) => (
+            <SlideBaru key={t.slug} t={t} id={i ? `blok-baru-${t.slug}` : 'blok-sorotan'} />
+          ))}
+        </SorotGeser>
       )}
 
       {/* 3. SURAT PILIHAN */}
@@ -128,5 +119,33 @@ export default function BerandaBlok({ items, b, atas }: { items: SuratBlok[]; b:
         </section>
       ) : null}
     </div>
+  );
+}
+
+function SlideBaru({ t, id }: { t: SuratBlok; id: string }) {
+  return (
+        <section className="blok blok-navy" aria-labelledby={id}>
+          <div className="blok-isi">
+            <span className="blok-label">BARU</span>
+            <h2 id={id} className="blok-judul">
+              {t.name.replace(/-/g, '\u2011')}
+            </h2>
+            {t.tagline ? <p className="blok-kalimat">{t.tagline}</p> : null}
+            <div className="blok-tombol">
+              <TombolLink href={`/surat/${t.slug}/baca`} className="kapsul kapsul-isi2">
+                Baca
+              </TombolLink>
+              <TombolLink href={`/surat/${t.slug}/dengarkan`} className="kapsul kapsul-garis2">
+                Dengarkan
+              </TombolLink>
+            </div>
+          </div>
+          <Link href={`/surat/${t.slug}`} className="blok-terbaru-visual">
+            <span className="blok-terbaru-nama">{t.name.replace(/-/g, '\u2011')}</span>
+            <span className="blok-latin-arab blok-terbaru-arab" lang="ar" aria-hidden="true">
+              {t.arabic}
+            </span>
+          </Link>
+        </section>
   );
 }

@@ -55,7 +55,7 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
   const juzList = useMemo(() => [...new Set(items.map((i) => i.juz))].sort((a, b) => a - b), [items]);
   // Surat berlabel BARU di paling kiri (terbaru dulu); sisanya urut nomor surat. Berlaku juga di dalam juz.
   const urut = useMemo(
-    () => [...items].sort((a, b) => (a.baru === b.baru ? (a.baru ? b.addedAt.localeCompare(a.addedAt) || b.number - a.number : a.number - b.number) : a.baru ? -1 : 1)),
+    () => [...items].sort((a, b) => a.number - b.number), // urut nomor surat; surat baru dikenali dari pita BARU (pilihan pemilik)
     [items],
   );
   const list = useMemo(() => (juz === null ? urut : urut.filter((i) => i.juz === juz)), [urut, juz]);
