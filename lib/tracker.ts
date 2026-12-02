@@ -23,6 +23,7 @@ function unikHariIni(kunci: string): boolean {
 
 /** Catat satu kejadian. `p` = nomor layar (0 dst.) untuk metrik 'sp'. */
 export function track(slug: string, m: Metrik, p?: number) {
+  if (slug.startsWith('pratinjau--')) return; // pratinjau tidak dihitung
   try {
     const u = unikHariIni(`${slug}:${m}${p !== undefined ? ':' + p : ''}`);
     fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, m, u, p }), keepalive: true }).catch(() => {});

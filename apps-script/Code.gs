@@ -20,6 +20,8 @@
  *  GET  ?key=..&action=allSuggestions     -> semua saran (untuk halaman admin)
  *  POST {key, action:'setSuggestionStatus', id, status}  -> Baru / Sudah dibaca / Sudah ditanggapi
  *  POST {key, action:'deleteSuggestion', id}  -> hapus saran
+ *  GET  ?key=..&action=pratinjauList     -> keputusan pemilik atas surat di Pratinjau ({setuju, tahan, catatan} per surat)
+ *  POST {key, action:'pratinjauSet', slug, aksi, versi, catatan} -> aksi: terbitkan | tahan | catatan
  *  POST {key, action:'track', slug, m, u, p?} -> pelacak pembaca (tanpa data pribadi): tambah hitungan metrik m (u=1 bila unik hari itu)
  *  GET  ?key=..&action=trackReport&hari=N -> data pelacak N hari terakhir (untuk dasbor admin)
  *  GET  ?key=..&action=storyList          -> Story "1 Menit Memahami" draf yang sudah disetujui pemilik ({slug: hash})
@@ -84,6 +86,10 @@ function handle_(p) {
         return json_(setSuggestionStatus_(p.id, p.status));
       case 'deleteSuggestion':
         return json_(deleteSuggestion_(p.id));
+      case 'pratinjauList':
+        return json_(pratinjauList_());
+      case 'pratinjauSet':
+        return json_(pratinjauSet_(p.slug, p.aksi, p.versi, p.catatan));
       case 'track':
         return json_(track_(p.slug, p.m, p.u, p.p));
       case 'trackReport':
@@ -689,6 +695,41 @@ function deleteSuggestion_(id) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ---------- Pratinjau naskah baru: keputusan Terbitkan / Tahan + catatan ----------
+function pratinjauList_() {
+  var all = PropertiesService.getScriptProperties().getProperties();
+  var out = { setuju: {}, tahan: {}, catatan: {} };
+  Object.keys(all).forEach(function (k) {
+    var m = k.match(/^pr:(setuju|tahan|catatan):([a-z0-9-]{1,60})$/);
+    if (m) out[m[1]][m[2]] = all[k];
+  });
+  return { ok: true, setuju: out.setuju, tahan: out.tahan, catatan: out.catatan };
+}
+
+function pratinjauSet_(slug, aksi, versi, catatan) {
+  if (!/^[a-z0-9-]{1,60}$/.test(String(slug || ''))) return { ok: false, error: 'Slug tidak valid' };
+  var props = PropertiesService.getScriptProperties();
+  if (aksi === 'catatan') {
+    var c = String(catatan || '').slice(0, 500);
+    if (c) props.setProperty('pr:catatan:' + slug, c);
+    else props.deleteProperty('pr:catatan:' + slug);
+    return pratinjauList_();
+  }
+  if (aksi !== 'terbitkan' && aksi !== 'tahan') return { ok: false, error: 'Aksi tidak dikenal' };
+  var v = String(versi || '').slice(0, 60);
+  if (!v) return { ok: false, error: 'Versi kosong' };
+  if (aksi === 'terbitkan') {
+    props.setProperty('pr:setuju:' + slug, v);
+    props.deleteProperty('pr:tahan:' + slug);
+  } else {
+    props.setProperty('pr:tahan:' + slug, v);
+    props.deleteProperty('pr:setuju:' + slug);
+  }
+  var c2 = String(catatan || '').slice(0, 500);
+  if (c2) props.setProperty('pr:catatan:' + slug, c2);
+  return pratinjauList_();
 }
 
 // ---------- Persetujuan Story "1 Menit Memahami" draf ----------

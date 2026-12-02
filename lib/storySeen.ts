@@ -19,6 +19,7 @@ export function bacaDilihat(): Record<string, string> | null {
 }
 
 export function tandaiSelesai(slug: string, hash: string) {
+  if (slug.startsWith('pratinjau--')) return;
   try {
     const o = bacaDilihat() || {};
     if (o[slug] === hash) return;

@@ -115,6 +115,59 @@ function BerandaForm({ pw, awal, docs }: { pw: string; awal: Bf; docs: { slug: s
   );
 }
 
+function PratinjauItem({ x, pw }: { x: any; pw: string }) {
+  const [catatan, setCatatan] = useState<string>(x.catatan || '');
+  const [label, setLabel] = useState<string>(x.label);
+  const [msg, setMsg] = useState('');
+  const [ok, setOk] = useState(true);
+  const [busy, setBusy] = useState(false);
+  async function aksi(a: 'terbitkan' | 'tahan' | 'catatan') {
+    setBusy(true);
+    setMsg('');
+    try {
+      const r = await fetch('/api/admin/pratinjau', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, slug: x.slug, aksi: a, versi: x.versi, catatan }) });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error);
+      if (d.status) setLabel(d.status);
+      setOk(true);
+      setMsg(d.pesan || 'Tersimpan.');
+    } catch (e: any) {
+      setOk(false);
+      setMsg(e.message || 'Gagal');
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="row story-draf-row">
+      <b>
+        {x.number}. {x.name}
+      </b>
+      <small>
+        {x.baruSurat ? 'Surat baru' : 'Versi baru dari surat yang sudah terbit'} · masuk {dt(x.masuk)} · {label} · {x.audio === 'siap' ? 'Audio siap' : 'Audio sedang dibuat'}
+      </small>
+      <p style={{ margin: '8px 0' }}>
+        <a href={x.tautan} target="_blank" rel="noreferrer">
+          Buka pratinjau ›
+        </a>
+      </p>
+      <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={2} maxLength={500} placeholder="Catatan koreksi (opsional)" style={{ width: '100%', borderRadius: 12, border: '1px solid var(--line)', padding: '10px 12px', font: 'inherit', background: 'var(--card)', color: 'var(--text)' }} />
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+        <button className="btn btn-teal" disabled={busy} onClick={() => aksi('terbitkan')}>
+          Terbitkan
+        </button>
+        <button className="btn" disabled={busy} onClick={() => aksi('tahan')}>
+          Tahan dulu
+        </button>
+        <button className="btn" disabled={busy} onClick={() => aksi('catatan')}>
+          Simpan catatan
+        </button>
+      </div>
+      {msg ? <p className={`form-msg ${ok ? '' : 'err'}`}>{msg}</p> : null}
+    </div>
+  );
+}
+
 function StoryDraf({ x, pw, onDone }: { x: any; pw: string; onDone: () => void }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -189,6 +242,8 @@ export default function Admin() {
       if (!d.ok) throw new Error(d.error);
       setData(d);
       sessionStorage.setItem('qi-admin', password);
+      const lanjut = new URLSearchParams(window.location.search).get('lanjut');
+      if (lanjut && lanjut.startsWith('/')) window.location.href = lanjut;
     } catch (e: any) {
       setErr(e.message || 'Gagal memuat');
       sessionStorage.removeItem('qi-admin');
@@ -309,14 +364,24 @@ export default function Admin() {
   return (
     <div className="wrap admin">
       <h1>Admin Quran Inspiration</h1>
-      {(data.storyDraf || []).length ? (
-        <a className="story-status warn" href="#story-draf">
-          <b>{(data.storyDraf || []).length} draf Story perlu dicek</b>
-          <span>Lihat daftar ›</span>
-        </a>
+      {(data.storyDraf || []).length || (data.pratinjau || []).some((x: any) => x.keputusan !== 'diterbitkan') ? (
+        <div className="story-status warn story-status-banyak">
+          {(data.pratinjau || []).filter((x: any) => x.keputusan !== 'diterbitkan').length ? (
+            <a href="#pratinjau">
+              <b>{(data.pratinjau || []).filter((x: any) => x.keputusan !== 'diterbitkan').length} surat menunggu pratinjau</b>
+              <span>Lihat daftar ›</span>
+            </a>
+          ) : null}
+          {(data.storyDraf || []).length ? (
+            <a href="#story-draf">
+              <b>{(data.storyDraf || []).length} draf Story perlu dicek</b>
+              <span>Lihat daftar ›</span>
+            </a>
+          ) : null}
+        </div>
       ) : (
         <div className="story-status ok">
-          <b>Tidak ada draf Story. Semua sudah tayang.</b>
+          <b>Tidak ada draf Story dan pratinjau. Semua sudah tayang.</b>
         </div>
       )}
       <div className="story-auto">
@@ -430,6 +495,18 @@ export default function Admin() {
           </div>
         ))}
         {data.suggestions?.ok !== false && !sugg.length ? <div className="row">Belum ada saran.</div> : null}
+      </div>
+
+      <h2 id="pratinjau">Pratinjau ({(data.pratinjau || []).length})</h2>
+      <p style={{ color: 'var(--text-2)', fontSize: 16, marginTop: 0 }}>
+        Naskah baru dari Drive masuk ke sini dulu dan belum tayang. Buka pratinjau untuk memeriksa tampilan, Story, dan audionya, lalu tekan "Terbitkan" atau "Tahan dulu".
+      </p>
+      {data.pratinjauInfo ? <p className="form-msg err">Keputusan belum terbaca dari jembatan Google: {data.pratinjauInfo}</p> : null}
+      <div className="list">
+        {(data.pratinjau || []).map((x: any) => (
+          <PratinjauItem key={x.slug} x={x} pw={pw} />
+        ))}
+        {!(data.pratinjau || []).length ? <div className="row">Tidak ada surat yang menunggu. ✓</div> : null}
       </div>
 
       <h2 id="pembaca">Dasbor Pembaca</h2>

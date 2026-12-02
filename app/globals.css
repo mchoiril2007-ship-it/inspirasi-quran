@@ -1317,3 +1317,19 @@ html.story-buka body { visibility: hidden; }
 html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay, html.story-buka .share-overlay *, html.story-buka .share-toast { visibility: visible; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema='terang']).story-buka, :root:not([data-tema='terang']).story-buka body { background: #1c1c1e; } }
 :root[data-tema='gelap'].story-buka, :root[data-tema='gelap'].story-buka body { background: #1c1c1e; }
+
+/* ===== Pratinjau pribadi (admin) ===== */
+.pratinjau-bar { position: relative; z-index: 60; }
+.pratinjau-pita { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 16px; background: #ffd84d; color: #3d2f00; font-size: 13px; }
+.pratinjau-pita b { font-weight: 700; letter-spacing: .02em; }
+.pratinjau-pita a { margin-left: auto; color: #3d2f00; font-weight: 600; text-decoration: underline; }
+.pratinjau-aksi { background: #fff7d1; color: #3d2f00; padding: 8px 16px 12px; font-size: 14px; }
+.pratinjau-aksi summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.pratinjau-aksi label { display: block; margin: 8px 0 4px; font-weight: 600; font-size: 13px; }
+.pratinjau-aksi textarea { width: 100%; border-radius: 12px; border: 1px solid #e6d27a; background: #fffef5; padding: 10px 12px; font: inherit; font-size: 15px; color: #1d1d1f; }
+.pratinjau-tombol { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pratinjau-tombol .kapsul { height: 40px; font-size: 15px; padding: 0 18px; }
+.pratinjau-tombol .kapsul-garis { background: #fffef5; }
+.pratinjau-aksi .form-msg { margin-top: 10px; text-align: left; background: rgba(255, 255, 255, .7); }
+.story-status-banyak { flex-direction: column; align-items: stretch; gap: 10px; }
+.story-status-banyak a { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: inherit; text-decoration: none; }

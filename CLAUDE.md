@@ -60,6 +60,12 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
   Penghitung lama (`hit`, Script Properties `stat:<slug>:<jenis>`) disatukan ke lembar StatistikTotal sekali saja (`ensureMigrasi_` di Code.gs): angka lama jadi angka awal baca/dengar/tonton, cadangan di lembar "StatistikLama" + `content/cadangan/`; sesudahnya web berhenti mengirim `hit` (flag `satu` dari `/api/stats`).
   Metrik: Ringkas/Baca/Tonton/Dengarkan + Story per layar dan klik. Tampil ke publik lewat `/api/stats` (`components/Stats.tsx`), sakelar "Tampilkan jumlah pembaca di web" di `/admin`. Dasbor: `components/AdminDasbor.tsx` (Apps Script `trackReport`). Butuh Code.gs terbaru.
 
+- **Pratinjau sebelum terbit**: naskah BARU dari Drive tidak langsung tayang. Sinkron menaruhnya di `content/pratinjau/<slug>.json` (+ `content/pratinjau-status.json`, audio di `content/audio-pratinjau.json`).
+  Naskah yang sudah terbit lalu diubah: versi lama tetap tayang, versi baru masuk Pratinjau. Pratinjau tidak ikut `getDocs()` (beranda, menu, pencarian, Story, sitemap), alamatnya `/surat/pratinjau--<slug>` (dan `/story/…`, `/api/audio/…`)
+  hanya terbuka bagi admin yang sudah login (`middleware.ts`, cookie `qi_adm` dipasang oleh `/api/admin`), `noindex`. Admin: bagian "Pratinjau" (tombol Terbitkan / Tahan dulu / Catatan → `/api/admin/pratinjau` → Apps Script `pratinjauList`/`pratinjauSet`).
+  Sinkron berikutnya memindahkan pratinjau yang diterbitkan ke `content/surat` (`terbitkanPratinjau` di `scripts/sync/index.mjs`), memberi penanda BARU (surat baru) dan membawa audio yang sudah jadi. Opsional: env `GH_DISPATCH_TOKEN` di Vercel (token GitHub, izin Actions) supaya Terbitkan langsung menjalankan sinkron.
+- **Story antarsurat**: baris Story di paling atas beranda (`components/StoryRail.tsx`): belum dilihat (cincin biru) di depan, sudah dilihat sampai layar penutup (hash isi sama) di ujung kanan, disimpan di perangkat (`lib/storySeen.ts`). Ketuk kanan di layar penutup / geser kiri → Story berikutnya sesuai urutan baris.
+
 ## Rahasia (secret)
 - GitHub Actions secrets: `BRIDGE_KEY` (wajib), opsional `BRIDGE_URL` (default: `content/config.json` → `bridgeUrl`) dan `VERCEL_DEPLOY_HOOK`.
 - Vercel env: `BRIDGE_KEY`, `ADMIN_PASSWORD` (URL jembatan dibaca dari `content/config.json`).

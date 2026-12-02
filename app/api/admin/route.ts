@@ -5,6 +5,7 @@ import { getAudio, getDocs, getVideosData } from '@/lib/content';
 import { bacaKamus, gabungPersetujuan } from '@/lib/nama-surat.mjs';
 import { getBeranda } from '@/lib/beranda';
 import { getStorySetuju, semuaStory } from '@/lib/storyData';
+import { bacaKeputusan, daftarPratinjau } from '@/lib/pratinjau';
 import storyStatus from '../../../content/story-status.json';
 import { getSurah } from '@/lib/content';
 import fs from 'node:fs';
@@ -90,6 +91,8 @@ export async function POST(req: Request) {
 
   const vd = getVideosData();
   const beranda = await getBeranda(true);
+  const keputusan = await bacaKeputusan();
+  const pratinjau = daftarPratinjau(keputusan);
   let pembaca: any = { ok: false, error: 'Jembatan Google belum diatur' };
   if (bridgeConfig()) {
     try {
@@ -109,9 +112,11 @@ export async function POST(req: Request) {
     .filter(([slug, v]) => v.status === 'tayang' && Date.parse(v.at) >= batas && storyAll.find((x) => x.slug === slug)?.bersih)
     .map(([slug, v]) => ({ slug, name: storyAll.find((x) => x.slug === slug)?.nama || slug, at: v.at }))
     .sort((p, q) => q.at.localeCompare(p.at));
-  return NextResponse.json({
+  const res = NextResponse.json({
     ok: true,
     beranda,
+    pratinjau,
+    pratinjauInfo: keputusan.error || null,
     pembaca,
     storyDraf,
     layarStory: Object.fromEntries(storyAll.map((x) => [x.slug, x.layar.length])),
@@ -128,4 +133,8 @@ export async function POST(req: Request) {
     docs: getDocs().map((d) => ({ slug: d.slug, name: d.name, number: d.number, file: d.source?.fileName, updatedAt: d.source?.updatedAt, videos: (vd.bySurah?.[d.slug] || []).length, audio: !!getAudio(d.slug) })),
     deployedAt: process.env.VERCEL_GIT_COMMIT_SHA ? process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7) : null,
   });
+  // cookie untuk membuka alamat pratinjau (hanya admin yang sudah login)
+  const tanda = crypto.createHash('sha256').update(`${expected}:pratinjau`).digest('hex');
+  res.cookies.set('qi_adm', tanda, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 7 });
+  return res;
 }

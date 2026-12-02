@@ -1,11 +1,13 @@
 import audio from '@/content/audio.json';
+import audioPratinjau from '@/content/audio-pratinjau.json';
 
 export const runtime = 'edge';
 
 // Meneruskan file audio dari GitHub Releases dengan tipe audio/mpeg agar bisa diputar & digeser di semua HP.
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const info = (audio as Record<string, { url: string }>)[slug];
+  // alamat berawalan "pratinjau--" hanya bisa dibuka admin (dijaga middleware)
+  const info = slug.startsWith('pratinjau--') ? (audioPratinjau as Record<string, { url: string }>)[slug.slice(11)] : (audio as Record<string, { url: string }>)[slug];
   if (!info) return new Response('Audio tidak ditemukan', { status: 404 });
   const headers: Record<string, string> = {};
   const range = req.headers.get('range');

@@ -18,6 +18,9 @@ const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const CONTENT = path.join(ROOT, 'content');
 const SURAT_DIR = path.join(CONTENT, 'surat');
+const PRATINJAU_DIR = path.join(CONTENT, 'pratinjau');
+const PR_STATUS = path.join(CONTENT, 'pratinjau-status.json');
+const AUDIO_PR = path.join(CONTENT, 'audio-pratinjau.json');
 const WORK = path.join(ROOT, '.sync');
 const MAX_AUDIO_PER_RUN = +(process.env.MAX_AUDIO_PER_RUN || 3);
 
@@ -42,6 +45,27 @@ const status = {
 };
 const log = (...a) => console.log('[sync]', ...a);
 
+// Pratinjau: naskah baru / versi baru dari Drive TIDAK langsung tayang. Disimpan di content/pratinjau sampai pemilik menekan "Terbitkan" di admin.
+function loadPreviews() {
+  const docs = {};
+  fs.mkdirSync(PRATINJAU_DIR, { recursive: true });
+  for (const f of fs.readdirSync(PRATINJAU_DIR).filter((f) => f.endsWith('.json'))) {
+    const d = readJson(path.join(PRATINJAU_DIR, f), null);
+    if (d) docs[d.slug] = d;
+  }
+  return docs;
+}
+
+function hapusPratinjau(slug) {
+  fs.rmSync(path.join(PRATINJAU_DIR, `${slug}.json`), { force: true });
+  fs.rmSync(path.join(ROOT, 'public', 'img', 'pratinjau', slug), { recursive: true, force: true });
+  const st = readJson(PR_STATUS, {});
+  if (st[slug]) {
+    delete st[slug];
+    writeJson(PR_STATUS, st);
+  }
+}
+
 function loadDocs() {
   const docs = {};
   for (const f of fs.readdirSync(SURAT_DIR).filter((f) => f.endsWith('.json'))) {
@@ -52,8 +76,8 @@ function loadDocs() {
 }
 
 // Simpan gambar naskah (mis. peta surat) ke public/img/surat/<slug>/ dan ganti datanya dengan alamat file.
-function saveImages(doc) {
-  const dir = path.join(ROOT, 'public', 'img', 'surat', doc.slug);
+function saveImages(doc, sub = 'surat') {
+  const dir = path.join(ROOT, 'public', 'img', sub, doc.slug);
   fs.rmSync(dir, { recursive: true, force: true });
   let n = 0;
   for (const b of doc.blocks) {
@@ -62,7 +86,7 @@ function saveImages(doc) {
     const hash = crypto.createHash('sha1').update(b.data).digest('hex').slice(0, 10);
     const name = `gambar-${++n}-${hash}.${b.ext || 'png'}`;
     fs.writeFileSync(path.join(dir, name), b.data);
-    b.src = `/img/surat/${doc.slug}/${name}`;
+    b.src = `/img/${sub}/${doc.slug}/${name}`;
     delete b.data;
     delete b.ext;
   }
@@ -70,13 +94,12 @@ function saveImages(doc) {
 
 async function syncNaskah(bridge) {
   const docs = loadDocs();
+  const previews = loadPreviews();
   const files = await bridge.list();
   log(`${files.length} naskah di Drive`);
   // Kelompokkan per surat; kalau ada dua file untuk surat yang sama, pakai yang terbaru.
   const bySlug = {};
   const gate = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'persetujuan.json'), 'utf8'));
-  const needApproval = gate.wajib !== false; // false = semua naskah di folder Drive langsung tayang
-  const approved = new Set(gate.disetujui || []);
   for (const f of files) {
     const base = f.name.replace(/\.[a-z]+$/i, '');
     // Nama biasa ("Al-Mumtahanah"), lalu penulisan menyambung ("AshShaff", "AlKahfi") per kata
@@ -101,13 +124,16 @@ async function syncNaskah(bridge) {
       status.naskah.push({ file: f.name, slug: s.slug, status: 'ok', message: 'Disembunyikan dari web sampai naskah diganti di Drive.' });
       continue;
     }
-    // Surat baru hanya tayang setelah disetujui pemilik (content/persetujuan.json → "disetujui").
-    if (needApproval && !existing && !approved.has(s.slug)) {
-      status.naskah.push({ file: f.name, slug: s.slug, status: 'warning', message: 'Menunggu persetujuan pemilik, belum ditayangkan.' });
+    const pre = previews[s.slug];
+    const sama = (src) => src?.fileId === f.id && src?.modifiedTime === f.modifiedTime;
+    if (sama(existing?.source)) {
+      // Drive kembali ke versi yang sudah terbit: pratinjau usang dibuang
+      if (pre) hapusPratinjau(s.slug);
+      status.naskah.push({ file: f.name, slug: s.slug, status: 'ok', message: 'Tidak berubah' });
       continue;
     }
-    if (existing?.source?.fileId === f.id && existing?.source?.modifiedTime === f.modifiedTime) {
-      status.naskah.push({ file: f.name, slug: s.slug, status: 'ok', message: 'Tidak berubah' });
+    if (sama(pre?.source)) {
+      status.naskah.push({ file: f.name, slug: s.slug, status: 'ok', message: 'Menunggu pratinjau (belum tayang)' });
       continue;
     }
     try {
@@ -117,19 +143,15 @@ async function syncNaskah(bridge) {
       const doc = parseNaskah(raw, { fileName: f.name, surah: s });
       const ayahCount = doc.blocks.filter((b) => b.type === 'ayah').length;
       if (doc.blocks.length < 8) throw new Error('Isi naskah terlalu sedikit atau formatnya tidak terbaca');
-      saveImages(doc);
+      saveImages(doc, 'pratinjau');
       doc.source = { fileId: f.id, fileName: f.name, modifiedTime: f.modifiedTime, updatedAt: f.modifiedTime };
-      writeJson(path.join(SURAT_DIR, `${s.slug}.json`), doc);
-      if (!existing) {
-        // catat kapan surat pertama kali tayang (label BARU 14 hari di halaman depan)
-        const fTambah = path.join(CONTENT, 'ditambahkan.json');
-        const tambah = readJson(fTambah, {});
-        if (!tambah[s.slug]) {
-          tambah[s.slug] = new Date().toISOString();
-          writeJson(fTambah, tambah);
-        }
-      }
-      status.naskah.push({ file: f.name, slug: s.slug, status: 'ok', message: existing ? `Diperbarui (${ayahCount} kutipan ayat)` : `Halaman baru dibuat (${ayahCount} kutipan ayat)` });
+      // masuk Pratinjau dulu; yang sudah terbit tetap tayang versi lamanya sampai pemilik menekan "Terbitkan"
+      fs.mkdirSync(PRATINJAU_DIR, { recursive: true });
+      writeJson(path.join(PRATINJAU_DIR, `${s.slug}.json`), doc);
+      const stp = readJson(PR_STATUS, {});
+      stp[s.slug] = { masuk: new Date().toISOString(), versi: f.modifiedTime };
+      writeJson(PR_STATUS, stp);
+      status.naskah.push({ file: f.name, slug: s.slug, status: 'ok', message: existing ? `Versi baru masuk Pratinjau (${ayahCount} kutipan ayat); versi lama tetap tayang` : `Surat baru masuk Pratinjau (${ayahCount} kutipan ayat); belum tayang` });
     } catch (e) {
       status.naskah.push({ file: f.name, slug: s.slug, status: 'error', message: 'Gagal diproses: ' + e.message });
     }
@@ -144,6 +166,60 @@ async function syncNaskah(bridge) {
         status.naskah.push({ file: d.source.fileName, slug: d.slug, status: 'warning', message: 'Naskah tidak ada lagi di folder Drive, halaman disembunyikan dari web.' });
       }
     }
+    for (const d of Object.values(loadPreviews())) {
+      if (d.source?.fileId && !liveIds.has(d.source.fileId) && !bySlug[d.slug]) {
+        hapusPratinjau(d.slug);
+        status.naskah.push({ file: d.source.fileName, slug: d.slug, status: 'warning', message: 'Naskah pratinjau tidak ada lagi di folder Drive, pratinjau dibuang.' });
+      }
+    }
+  }
+  await terbitkanPratinjau(bridge);
+}
+
+// Pratinjau yang sudah diberi "Terbitkan" di admin (keputusan di jembatan Google, berlaku untuk versi yang sama) → tayang.
+async function terbitkanPratinjau(bridge) {
+  let k;
+  try {
+    k = await bridge.pratinjauList();
+  } catch (e) {
+    if (!/tidak dikenal/i.test(e.message || '')) status.naskah.push({ status: 'warning', message: 'Keputusan pratinjau tidak terbaca: ' + e.message });
+    return;
+  }
+  for (const [slug, pre] of Object.entries(loadPreviews())) {
+    if (!pre.source?.modifiedTime || k.setuju?.[slug] !== pre.source.modifiedTime) continue;
+    const barus = !fs.existsSync(path.join(SURAT_DIR, `${slug}.json`));
+    const dari = path.join(ROOT, 'public', 'img', 'pratinjau', slug);
+    const ke = path.join(ROOT, 'public', 'img', 'surat', slug);
+    if (fs.existsSync(dari)) {
+      fs.rmSync(ke, { recursive: true, force: true });
+      fs.mkdirSync(path.dirname(ke), { recursive: true });
+      fs.cpSync(dari, ke, { recursive: true });
+      fs.rmSync(dari, { recursive: true, force: true });
+    }
+    for (const b of pre.blocks) if (b.type === 'image' && b.src?.startsWith('/img/pratinjau/')) b.src = b.src.replace('/img/pratinjau/', '/img/surat/');
+    writeJson(path.join(SURAT_DIR, `${slug}.json`), pre);
+    fs.rmSync(path.join(PRATINJAU_DIR, `${slug}.json`), { force: true });
+    const stp = readJson(PR_STATUS, {});
+    delete stp[slug];
+    writeJson(PR_STATUS, stp);
+    // audio yang sudah dibuat untuk pratinjau ikut terbit (tidak dibuat ulang)
+    const ap = readJson(AUDIO_PR, {});
+    if (ap[slug]) {
+      const af = path.join(CONTENT, 'audio.json');
+      const au = readJson(af, {});
+      au[slug] = ap[slug];
+      delete ap[slug];
+      writeJson(af, au);
+      writeJson(AUDIO_PR, ap);
+    }
+    if (barus) {
+      // penanda BARU 14 hari + Story paling depan sebagai belum dilihat
+      const fTambah = path.join(CONTENT, 'ditambahkan.json');
+      const tambah = readJson(fTambah, {});
+      tambah[slug] = new Date().toISOString();
+      writeJson(fTambah, tambah);
+    }
+    status.naskah.push({ file: pre.source.fileName, slug, status: 'ok', message: barus ? 'Surat baru diterbitkan dari Pratinjau (diberi penanda BARU)' : 'Versi baru diterbitkan dari Pratinjau' });
   }
 }
 
@@ -264,6 +340,10 @@ async function syncAudio(bridge) {
   const docs = loadDocs();
   const audioFile = path.join(CONTENT, 'audio.json');
   const audio = readJson(audioFile, {});
+  // Audio untuk Pratinjau dibuat juga (supaya bisa dicek pelafalannya sebelum terbit), disimpan terpisah di audio-pratinjau.json
+  const previews = loadPreviews();
+  const audioP = readJson(AUDIO_PR, {});
+  for (const slug of Object.keys(audioP)) if (!previews[slug]) delete audioP[slug];
   // Hapus audio untuk surat yang halamannya sudah tidak ada
   for (const slug of Object.keys(audio)) if (!docs[slug]) delete audio[slug];
 
@@ -287,7 +367,7 @@ async function syncAudio(bridge) {
   const dict = loadDict(dictFile);
   dict.otomatis ||= {};
   let added = 0;
-  for (const doc of Object.values(docs)) {
+  for (const doc of [...Object.values(docs), ...Object.values(previews)]) {
     for (const [k, v] of Object.entries(collectTerms(doc, dict))) {
       dict.otomatis[k] = v;
       added++;
@@ -319,38 +399,56 @@ async function syncAudio(bridge) {
     if (audio[doc.slug]?.hash === hash) continue;
     todo.push({ doc, segments, hash });
   }
+  for (const doc of Object.values(previews).sort((a, b) => a.number - b.number)) {
+    const segments = buildScript(doc, useDict, { arabicWords: !!config.arabicWords, namaSuratDisetujui });
+    const hash = scriptHash(segments, config);
+    if (audioP[doc.slug]?.hash === hash) continue;
+    if (audio[doc.slug]?.hash === hash) {
+      audioP[doc.slug] = { ...audio[doc.slug] }; // isi suaranya sama dengan versi terbit: pakai audio yang ada
+      continue;
+    }
+    todo.push({ doc, segments, hash, pratinjau: true });
+  }
   if (!todo.length) {
     writeJson(audioFile, audio);
+    writeJson(AUDIO_PR, audioP);
     return;
   }
   if (!(await haveTools())) {
     status.audio.push({ status: 'error', message: 'ffmpeg atau edge-tts tidak tersedia di mesin sinkron' });
     return;
   }
-  for (const { doc, segments, hash } of todo.slice(0, MAX_AUDIO_PER_RUN)) {
+  for (const { doc, segments, hash, pratinjau } of todo.slice(0, MAX_AUDIO_PER_RUN)) {
     try {
       log(`membuat audio ${doc.slug} (${segments.length} segmen)`);
       const r = await renderAudio(doc, segments, config, WORK);
-      const name = `${String(doc.number).padStart(3, '0')}-${doc.slug}.mp3`;
+      const name = pratinjau ? `pratinjau-${String(doc.number).padStart(3, '0')}-${doc.slug}.mp3` : `${String(doc.number).padStart(3, '0')}-${doc.slug}.mp3`;
       const url = await uploadRelease(r.file, name);
-      let driveId = audio[doc.slug]?.driveId || null;
+      let driveId = pratinjau ? null : audio[doc.slug]?.driveId || null;
       let driveNote = '';
-      if (bridge) {
+      if (bridge && !pratinjau) {
         try {
           driveId = (await bridge.uploadAudio(name, fs.readFileSync(r.file))).id;
         } catch (e) {
           driveNote = ' (salinan ke Drive gagal: ' + e.message + ')';
         }
       }
-      audio[doc.slug] = { hash, url, file: name, duration: r.duration, chapters: r.chapters, marks: r.marks, reciterName: config.reciterName || '', driveId, generatedAt: new Date().toISOString() };
-      writeJson(audioFile, audio);
-      status.audio.push({ slug: doc.slug, status: driveNote ? 'warning' : 'ok', message: `Audio dibuat (${Math.round(r.duration / 60)} menit)${driveNote}` });
+      const entri = { hash, url, file: name, duration: r.duration, chapters: r.chapters, marks: r.marks, reciterName: config.reciterName || '', driveId, generatedAt: new Date().toISOString() };
+      if (pratinjau) {
+        audioP[doc.slug] = entri;
+        writeJson(AUDIO_PR, audioP);
+      } else {
+        audio[doc.slug] = entri;
+        writeJson(audioFile, audio);
+      }
+      status.audio.push({ slug: doc.slug, status: driveNote ? 'warning' : 'ok', message: `${pratinjau ? 'Audio pratinjau' : 'Audio'} dibuat (${Math.round(r.duration / 60)} menit)${driveNote}` });
     } catch (e) {
       status.audio.push({ slug: doc.slug, status: 'error', message: 'Gagal membuat audio: ' + e.message });
     }
   }
   if (todo.length > MAX_AUDIO_PER_RUN) status.audio.push({ status: 'info', message: `${todo.length - MAX_AUDIO_PER_RUN} audio lagi menunggu giliran pada sinkron berikutnya.` });
   writeJson(audioFile, audio);
+  writeJson(AUDIO_PR, audioP);
 }
 
 async function main() {

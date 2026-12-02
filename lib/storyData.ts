@@ -1,4 +1,4 @@
-import { getDocs, getSurah } from './content';
+import { getDoc, getDocs, getSurah, isPratinjau, slugAsli } from './content';
 import { buatStory, type Story } from './story';
 import { bridgeConfig } from './bridge';
 import { ditambahkan } from './baru';
@@ -35,12 +35,19 @@ export function semuaStory(setuju: Record<string, string>): (Story & { tayang: b
 
 /** Story yang tayang untuk satu surat, atau null bila belum tayang. */
 export async function ambilStory(slug: string): Promise<Story | null> {
+  if (isPratinjau(slug)) {
+    // pratinjau: Story ditampilkan apa adanya (admin melihat persis seperti nanti); status lolos/draf ada di `bersih`
+    const doc = getDoc(slug);
+    const sr = getSurah(slug);
+    return doc && sr ? buatStory(doc, { arab: sr.arabic, nama: sr.name }, null) : null;
+  }
   const s = semuaStory(await getStorySetuju()).find((x) => x.slug === slug);
   return s && s.tayang ? s : null;
 }
 
 /** Urutan dasar Story yang tayang (surat terbaru di depan) + nama tiap surat, untuk perpindahan antarsurat. */
-export async function urutanStory(): Promise<{ urutan: string[]; nama: Record<string, string> }> {
+export async function urutanStory(slug = ''): Promise<{ urutan: string[]; nama: Record<string, string> }> {
+  if (isPratinjau(slug)) return { urutan: [slug], nama: {} };
   const tayang = semuaStory(await getStorySetuju()).filter((x) => x.tayang);
   const tambah = new Map(getDocs().map((d) => [d.slug, ditambahkan(d.slug)]));
   const urut = [...tayang].sort((a, b) => (tambah.get(b.slug) || '').localeCompare(tambah.get(a.slug) || '') || b.nomor - a.nomor);

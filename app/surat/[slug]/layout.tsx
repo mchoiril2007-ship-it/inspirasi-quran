@@ -4,14 +4,22 @@ import { Tabs } from '@/components/Client';
 import { SuratStats } from '@/components/Stats';
 import { ShareButton } from '@/components/Share';
 import Comments from '@/components/Comments';
-import { getDoc, getDocs, getSurah } from '@/lib/content';
+import type { Metadata } from 'next';
+import PratinjauBar from '@/components/PratinjauBar';
+import { AWALAN_PRATINJAU, getDoc, getDocs, getPratinjauDocs, getSurah, isPratinjau, slugAsli } from '@/lib/content';
 import { buatRingkas } from '@/lib/ringkas';
 import { ambilStory } from '@/lib/storyData';
 
 export const dynamicParams = false;
 export const revalidate = 300;
 export function generateStaticParams() {
-  return getDocs().map((d) => ({ slug: d.slug }));
+  return [...getDocs().map((d) => ({ slug: d.slug })), ...getPratinjauDocs().map((d) => ({ slug: AWALAN_PRATINJAU + d.slug }))];
+}
+
+// Pratinjau tidak boleh masuk mesin pencari
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  return isPratinjau(slug) ? { robots: { index: false, follow: false } } : {};
 }
 
 export default async function SuratLayout({ children, params }: { children: React.ReactNode; params: Promise<{ slug: string }> }) {
@@ -19,14 +27,16 @@ export default async function SuratLayout({ children, params }: { children: Reac
   const doc = getDoc(slug);
   const s = getSurah(slug);
   if (!doc || !s) notFound();
+  const pratinjau = isPratinjau(slug);
   const all = getDocs();
-  const i = all.findIndex((d) => d.slug === slug);
+  const i = pratinjau ? -1 : all.findIndex((d) => d.slug === slug);
   const prevDoc = i > 0 ? all[i - 1] : null;
-  const nextDoc = i < all.length - 1 ? all[i + 1] : null;
+  const nextDoc = i >= 0 && i < all.length - 1 ? all[i + 1] : null;
   const prev = prevDoc ? getSurah(prevDoc.slug) : null;
   const next = nextDoc ? getSurah(nextDoc.slug) : null;
   return (
     <>
+      {pratinjau ? <PratinjauBar slug={slugAsli(slug)} versi={doc.source?.modifiedTime || ''} baruSurat={!getDocs().some((d) => d.slug === slugAsli(slug))} /> : null}
       <header className="surat-head wrap">
         <div className="eyebrow">Surat ke-{s.number}</div>
         <div className="surat-title-row">
@@ -48,7 +58,7 @@ export default async function SuratLayout({ children, params }: { children: Reac
         <p className="meta">
           {s.ayat} ayat · {s.place}
         </p>
-        <SuratStats slug={slug} />
+        {pratinjau ? null : <SuratStats slug={slug} />}
         {(await ambilStory(slug)) ? (
           <p className="story-masuk">
             <Link href={`/story/${slug}`} className="story-masuk-tombol">
@@ -59,7 +69,7 @@ export default async function SuratLayout({ children, params }: { children: Reac
       </header>
       <Tabs slug={slug} ringkas={!!buatRingkas(doc)} />
       {children}
-      <Comments slug={slug} />
+      {pratinjau ? null : <Comments slug={slug} />}
       <nav className="surat-pager read" aria-label="Surat lain">
         {prev ? (
           <Link href={`/surat/${prev.slug}`} className="pager-prev">
