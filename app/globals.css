@@ -1452,12 +1452,10 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 :root[data-tema='gelap'] .shelf-nav button:hover:not(:disabled) { background: #48484A; }
 :root[data-tema='gelap'] .shelf-nav button:disabled { background: #1C1C1E; color: #48484A; opacity: 1; }
 
-/* ===== Samsung Internet + mode gelap HP: web tampil versi terang, lalu Samsung menggelapkannya sendiri (seperti apple.com).
-   Samsung tidak bisa mengubah teks bergradasi (tetap biru tua di latar gelap), jadi khusus di sini logo Q, judul dan القرآن
-   memakai warna solid gelap yang oleh Samsung diubah menjadi putih. Cincin Story memakai gradasi terang agar tetap terlihat. */
-@media (prefers-color-scheme: dark) {
-  :root[data-sb] .brand-mark, :root[data-sb] .blok-judul-grad, :root[data-sb] .blok-arab-grad {
-    background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: #1d1d1f; color: #1d1d1f;
-  }
-  :root[data-sb] { --ring-1: #2a55b0; --ring-2: #6f9bff; --ring-3: #a8c1ff; }
+/* ===== Samsung Internet: browser ini menggelapkan halaman sendiri (mode gelap Samsung) dan TIDAK melaporkan prefers-color-scheme,
+   serta tidak bisa mengubah teks bergradasi (tetap biru tua di latar gelap). Khusus Samsung: logo Q, judul, القرآن warna solid
+   (di mode terang tetap biru tua, saat digelapkan Samsung berubah jadi biru muda terang); cincin Story gradasi lebih terang. */
+:root[data-sb] .brand-mark, :root[data-sb] .blok-judul-grad, :root[data-sb] .blok-arab-grad {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: #163478; color: #163478;
 }
+:root[data-sb] { --ring-1: #1c3f8f; --ring-2: #2a55b0; --ring-3: #6f9bff; }
