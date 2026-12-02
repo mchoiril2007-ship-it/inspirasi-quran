@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { bacaDilihat, simpanUrutan, urutkanStory } from '@/lib/storySeen';
 
@@ -8,17 +8,22 @@ export type StoryItem = { slug: string; name: string; arabic: string; hash: stri
 /** Baris "1 Menit Memahami" (paling atas, ringkas): cincin biru = belum dilihat sampai habis, abu = sudah. Urutan seperti Instagram. */
 export default function StoryRail({ items }: { items: StoryItem[] }) {
   const [dilihat, setDilihat] = useState<Record<string, string> | null>(null);
+  const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const baca = () => setDilihat(bacaDilihat());
     baca();
     window.addEventListener('pageshow', baca);
     return () => window.removeEventListener('pageshow', baca);
   }, []);
+  // baris selalu mulai dari kiri (Story belum dilihat paling depan), tidak ikut terseret ke Story yang baru dipindah ke kanan
+  useLayoutEffect(() => {
+    rail.current?.scrollTo({ left: 0 });
+  }, [dilihat]);
   if (!items.length) return null;
   const urut = urutkanStory(items, dilihat);
   return (
     <section className="sr" aria-label="1 Menit Memahami">
-      <div className="sr-rail">
+      <div className="sr-rail" ref={rail}>
         {urut.map((it) => (
           <Link
             key={it.slug}
