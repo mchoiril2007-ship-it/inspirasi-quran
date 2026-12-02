@@ -108,7 +108,7 @@ export default function Article({ blocks }: { blocks: Block[] }) {
       case 'callout':
         out.push(
           <aside key={k} data-b={k} className={`callout ${b.variant}`}>
-            <div className="c-label">{b.label || (b.variant === 'reflection' ? 'Renungkan' : '')}</div>
+            <div className="c-label">{b.label || (b.variant === 'reflection' ? 'Renungkan' : b.variant === 'golden' ? 'Kalimat Kunci' : '')}</div>
             <p>
               <Rich text={b.text} />
             </p>

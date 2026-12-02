@@ -47,7 +47,7 @@ function toCallout(paras) {
   const text = texts.join('\n').trim();
   let variant = 'reflection';
   if (!label && paras.length === 1 && paras[0].bold && paras[0].align === 'center') variant = 'golden';
-  if (/GOLDEN/i.test(label)) variant = 'golden';
+  if (/GOLDEN|KALIMAT KUNCI/i.test(label)) variant = 'golden';
   else if (/RENUNG|REFLEKSI|PERTANYAAN|COBA/i.test(label)) variant = 'reflection';
   else if (label) variant = 'key';
   return { type: 'callout', variant, label: label ? titleCase(label) : '', text };
