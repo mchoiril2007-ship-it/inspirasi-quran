@@ -13,13 +13,16 @@ const OPSI: { v: Tema; label: string }[] = [
 export default function ThemeSwitch() {
   const [tema, setTema] = useState<Tema>('otomatis');
   useEffect(() => {
-    const t = document.documentElement.dataset.tema;
+    let simpan: string | null = null;
+    try { simpan = localStorage.getItem('qi-tema'); } catch {}
+    const t = simpan || (document.documentElement.dataset.sb ? 'otomatis' : document.documentElement.dataset.tema);
     if (t === 'terang' || t === 'gelap') setTema(t);
   }, []);
   const pilih = (v: Tema) => {
     setTema(v);
     const el = document.documentElement;
-    if (v === 'otomatis') delete el.dataset.tema;
+    // Samsung Internet menggelapkan halaman sendiri: mode otomatis di sana = versi terang, digelapkan oleh Samsung (seperti apple.com)
+    if (v === 'otomatis') { if (el.dataset.sb) el.dataset.tema = 'terang'; else delete el.dataset.tema; }
     else el.dataset.tema = v;
     try {
       if (v === 'otomatis') localStorage.removeItem('qi-tema');
