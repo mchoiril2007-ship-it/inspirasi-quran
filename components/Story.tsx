@@ -200,16 +200,31 @@ export default function Story({ s, urutan = [], nama = {} }: { s: TStory; urutan
   );
 }
 
-/** Tombol "Bagikan ke Story": gambar tegak dari layar ini + tautan tersalin untuk stiker tautan Instagram. */
+/** Tombol "Bagikan ke Story": tautan disalin + petunjuk singkat, lalu gambar tegak dari layar ini dibagikan. */
 function BagikanKeStory({ s, i }: { s: TStory; i: number }) {
   const [pesan, setPesan] = useState('');
+  const [panel, setPanel] = useState(false);
+  const [tersalin, setTersalin] = useState(false);
   const [sibuk, setSibuk] = useState(false);
+  const url = () => `${location.origin}/story/${s.slug}`;
+
+  // ketukan pertama: salin tautan dan tampilkan petunjuk (pengunjung perlu tahu caranya SEBELUM masuk Instagram)
+  const buka = async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(url());
+      ok = true;
+    } catch {}
+    setTersalin(ok);
+    setPanel(true);
+  };
+
   const bagikan = async () => {
     if (sibuk) return;
     setSibuk(true);
     const L = s.layar[i];
-    const url = `${location.origin}/story/${s.slug}`;
     const nm = s.nama;
+    const u = url();
     const isi =
       L.tipe === 'inspirasi'
         ? { label: `Inspirasi ${nm} · Ayat ${L.ayat}`, teks: L.teks }
@@ -217,41 +232,61 @@ function BagikanKeStory({ s, i }: { s: TStory; i: number }) {
           ? { label: `Penutup Surat ${nm}`, teks: L.teks }
           : { label: `Esensi Surat ${nm}`, teks: s.esensi[0] || '' };
     track(s.slug, 'kb');
-    let tersalin = false;
     try {
-      await navigator.clipboard.writeText(url);
-      tersalin = true;
-    } catch {}
-    try {
-      const blob = await buatGambarStory({ ...isi, nama: nm, arab: s.arab, url });
+      const blob = await buatGambarStory({ ...isi, nama: nm, arab: s.arab, url: u });
       if (!blob) throw new Error('gambar');
       const file = new File([blob], `quran-inspiration-${s.slug}.png`, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
-        setPesan(tersalin ? 'Tautan tersalin. Di Story Instagram, tambahkan stiker Tautan lalu tempel.' : '');
-        await navigator.share({ files: [file], title: `1 Menit Memahami Surat ${nm}`, text: `${isi.teks}\n\n1 Menit Memahami Surat ${nm}:\n${url}` }); // teks + tautan ikut sebagai keterangan (WhatsApp dll.)
+        // teks + tautan ikut sebagai keterangan (WhatsApp dll.); Instagram memakai stiker Tautan
+        await navigator.share({ files: [file], title: `1 Menit Memahami Surat ${nm}`, text: `${isi.teks}\n\n1 Menit Memahami Surat ${nm}:\n${u}` });
       } else {
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = file.name;
         a.click();
-        setPesan(`Gambar tersimpan${tersalin ? ' dan tautan tersalin' : ''}. Unggah ke Story, lalu tambahkan stiker Tautan.`);
+        setPesan('Gambar tersimpan. Unggah ke Story, lalu tambahkan stiker Tautan.');
+        setTimeout(() => setPesan(''), 8000);
       }
+      setPanel(false);
     } catch (e) {
-      if ((e as Error)?.name !== 'AbortError') setPesan('Belum bisa membuat gambar di perangkat ini.');
+      if ((e as Error)?.name !== 'AbortError') {
+        setPesan('Belum bisa membuat gambar di perangkat ini.');
+        setTimeout(() => setPesan(''), 6000);
+      }
     } finally {
       setSibuk(false);
-      setTimeout(() => setPesan(''), 6000);
     }
   };
+
   return (
     <>
-      <button type="button" className="story-x story-ig" onClick={bagikan} aria-label="Bagikan ke Story Instagram" disabled={sibuk}>
+      <button type="button" className="story-x story-ig" onClick={buka} aria-label="Bagikan ke Story">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 3v12" />
           <path d="M7 8l5-5 5 5" />
           <path d="M5 13v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5" />
         </svg>
       </button>
+      {panel ? (
+        <div className="story-bagi" role="dialog" aria-label="Bagikan ke Story" onClick={(e) => e.stopPropagation()}>
+          <p className="story-bagi-judul">Bagikan ke Story</p>
+          <ol className="story-bagi-langkah">
+            <li>{tersalin ? 'Tautan surat ini sudah disalin.' : 'Salin tautan: ' + url()}</li>
+            <li>Ketuk &ldquo;Bagikan gambar&rdquo;, lalu pilih Instagram Story atau WhatsApp.</li>
+            <li>
+              Di Instagram: ketuk ikon <b>stiker</b>, pilih <b>Tautan</b>, lalu <b>tempel</b>. Di WhatsApp tautannya ikut otomatis.
+            </li>
+          </ol>
+          <div className="story-bagi-aksi">
+            <button type="button" className="kapsul kapsul-garis story-kapsul" onClick={() => setPanel(false)}>
+              Batal
+            </button>
+            <button type="button" className="kapsul kapsul-isi story-kapsul" onClick={bagikan} disabled={sibuk}>
+              {sibuk ? 'Menyiapkan…' : 'Bagikan gambar'}
+            </button>
+          </div>
+        </div>
+      ) : null}
       {pesan ? (
         <div className="story-toast" role="status">
           {pesan}
