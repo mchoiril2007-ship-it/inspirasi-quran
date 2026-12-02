@@ -1466,3 +1466,14 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 :root[data-sb] .shelf-nav button { background: #D1D1D6; }
 /* Samsung Internet: tile Juz 30 biru lebih terang (senada judul), supaya halaman tidak gelap semua setelah digelapkan Samsung */
 :root[data-sb] { --tile-bg: linear-gradient(135deg, #2a55b0 0%, #4a7be0 100%); --tile-label: #e5e5ea; --tile-teks-2: rgba(255, 255, 255, .9); --tile-arab: rgba(255, 255, 255, .75); }
+/* Samsung Internet: tile Juz 30 berlatar biru muda senada judul. Tulisan di dalamnya memakai "teks bergradasi" biru tua
+   (Samsung tidak mengubah teks bergradasi), supaya tetap gelap dan terbaca setelah halaman digelapkan Samsung. */
+:root[data-sb] { --tile-bg: linear-gradient(135deg, #a8c1ff 0%, #c9d8ff 100%); }
+:root[data-sb] .blok-navy .blok-label, :root[data-sb] .blok-navy .blok-judul, :root[data-sb] .blok-navy .blok-kalimat,
+:root[data-sb] .blok-navy .blok-latin-nama, :root[data-sb] .blok-navy .blok-latin-arab, :root[data-sb] .blok-navy .blok-terbaru-nama,
+:root[data-sb] .blok-navy .kapsul-garis2 {
+  background-image: linear-gradient(#0a1a3f, #0a1a3f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #0a1a3f;
+}
+:root[data-sb] .blok-navy .blok-kalimat, :root[data-sb] .blok-navy .blok-latin-arab { background-image: linear-gradient(#2a3a5f, #2a3a5f); }
+:root[data-sb] .blok-navy .kapsul-garis2 { border-color: #0a1a3f; background-color: transparent; }
+:root[data-sb] .blok-navy .blok-latin-link { border-color: rgba(10, 26, 63, .18); }
