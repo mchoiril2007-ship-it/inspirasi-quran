@@ -1,6 +1,7 @@
 // Mengubah blok mentah naskah menjadi struktur halaman web (lihat content/surat/*.json).
 import { findSurah, surahByName } from '../../lib/match.mjs';
 import { pointifyMap } from './points.mjs';
+import { tandaiGolden } from '../../lib/golden.mjs';
 
 const AR = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/g;
 const LATIN = /[A-Za-z]/g;
@@ -251,7 +252,7 @@ export function parseNaskah(raw, { fileName = '', surah: forced = null } = {}) {
     meta: metaLine,
     author: authorLine,
     description,
-    blocks: pointifyMap(blocks),
+    blocks: tandaiGolden(pointifyMap(blocks)),
   };
 }
 
