@@ -9,11 +9,17 @@ export type StoryItem = { slug: string; name: string; arabic: string; hash: stri
 export default function StoryRail({ items }: { items: StoryItem[] }) {
   const [dilihat, setDilihat] = useState<Record<string, string> | null>(null);
   const rail = useRef<HTMLDivElement>(null);
+  const [kilau, setKilau] = useState(false);
   useEffect(() => {
     const baca = () => setDilihat(bacaDilihat());
     baca();
+    // kilau cincin satu kali, dimulai setelah urutan final terpasang (supaya tidak berulang saat disusun ulang)
+    const t = window.setTimeout(() => setKilau(true), 60);
     window.addEventListener('pageshow', baca);
-    return () => window.removeEventListener('pageshow', baca);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('pageshow', baca);
+    };
   }, []);
   // baris selalu mulai dari kiri (Story belum dilihat paling depan), tidak ikut terseret ke Story yang baru dipindah ke kanan
   useLayoutEffect(() => {
@@ -23,7 +29,7 @@ export default function StoryRail({ items }: { items: StoryItem[] }) {
   const urut = urutkanStory(items, dilihat);
   return (
     <section className="sr" aria-label="1 Menit Memahami">
-      <div className="sr-rail" ref={rail}>
+      <div className={`sr-rail${kilau ? ' sr-kilau' : ''}`} ref={rail}>
         {urut.map((it) => (
           <Link
             key={it.slug}
