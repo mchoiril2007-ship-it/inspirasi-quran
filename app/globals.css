@@ -1417,3 +1417,37 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 :root[data-tema='gelap'] .shelf-ar { color: var(--d-arab); }
 :root[data-tema='gelap'] .pita-isi { background: var(--d-pita-bg); color: var(--d-pita-teks); }
 :root[data-tema='gelap'] .story-q { color: var(--text); }
+
+/* ===== Kartu "Surat tersedia" di mode gelap: kartu abu bergradasi + garis tepi, pita & panah biru muda (mockup KartuGelap) ===== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='terang']) .shelf-card { background: linear-gradient(180deg, #2C2C2E 0%, #1C1C1E 55%); border: 1px solid rgba(255,255,255,.10); box-shadow: none; }
+  :root:not([data-tema='terang']) .shelf-card:hover { box-shadow: none; }
+  :root:not([data-tema='terang']) .shelf-eyebrow { color: #A1A1A6; }
+  :root:not([data-tema='terang']) .shelf-card h3 { color: #F5F5F7; }
+  :root:not([data-tema='terang']) .shelf-meaning { color: #A1A1A6; }
+  :root:not([data-tema='terang']) .shelf-tagline { color: #F5F5F7; }
+  :root:not([data-tema='terang']) .shelf-ar { color: #E5E5EA; }
+  :root:not([data-tema='terang']) .shelf-lower { border-top: 1px solid rgba(255,255,255,.10); margin: 0 24px; padding-left: 0; padding-right: 0; padding-top: 12px; }
+  :root:not([data-tema='terang']) .shelf-facts, :root:not([data-tema='terang']) .shelf-card .stats-mini, :root:not([data-tema='terang']) .shelf-card .stats-mini svg { color: #A1A1A6; }
+  :root:not([data-tema='terang']) .shelf-go { right: 0; width: 36px; height: 36px; background: #6F9BFF; color: #0A1A3F; }
+  :root:not([data-tema='terang']) .pita { filter: none; }
+  :root:not([data-tema='terang']) .pita-isi { background: #6F9BFF; color: #0A1A3F; }
+  :root:not([data-tema='terang']) .shelf-nav button { background: #3A3A3C; color: #F5F5F7; }
+  :root:not([data-tema='terang']) .shelf-nav button:hover:not(:disabled) { background: #48484A; }
+  :root:not([data-tema='terang']) .shelf-nav button:disabled { background: #1C1C1E; color: #48484A; opacity: 1; }
+}
+:root[data-tema='gelap'] .shelf-card { background: linear-gradient(180deg, #2C2C2E 0%, #1C1C1E 55%); border: 1px solid rgba(255,255,255,.10); box-shadow: none; }
+:root[data-tema='gelap'] .shelf-card:hover { box-shadow: none; }
+:root[data-tema='gelap'] .shelf-eyebrow { color: #A1A1A6; }
+:root[data-tema='gelap'] .shelf-card h3 { color: #F5F5F7; }
+:root[data-tema='gelap'] .shelf-meaning { color: #A1A1A6; }
+:root[data-tema='gelap'] .shelf-tagline { color: #F5F5F7; }
+:root[data-tema='gelap'] .shelf-ar { color: #E5E5EA; }
+:root[data-tema='gelap'] .shelf-lower { border-top: 1px solid rgba(255,255,255,.10); margin: 0 24px; padding-left: 0; padding-right: 0; padding-top: 12px; }
+:root[data-tema='gelap'] .shelf-facts, :root[data-tema='gelap'] .shelf-card .stats-mini, :root[data-tema='gelap'] .shelf-card .stats-mini svg { color: #A1A1A6; }
+:root[data-tema='gelap'] .shelf-go { right: 0; width: 36px; height: 36px; background: #6F9BFF; color: #0A1A3F; }
+:root[data-tema='gelap'] .pita { filter: none; }
+:root[data-tema='gelap'] .pita-isi { background: #6F9BFF; color: #0A1A3F; }
+:root[data-tema='gelap'] .shelf-nav button { background: #3A3A3C; color: #F5F5F7; }
+:root[data-tema='gelap'] .shelf-nav button:hover:not(:disabled) { background: #48484A; }
+:root[data-tema='gelap'] .shelf-nav button:disabled { background: #1C1C1E; color: #48484A; opacity: 1; }
