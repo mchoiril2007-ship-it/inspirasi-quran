@@ -54,6 +54,15 @@ export default function VideoTerbaru({ videos }: { videos: V[] }) {
         {videos.map((v) => (
           <Kartu key={v.id} v={v} />
         ))}
+        <article className="vid-card vid-semua-card">
+          <a className="vid-thumb vid-semua" href="https://www.youtube.com/@QuranInspiration/videos" target="_blank" rel="noopener noreferrer">
+            <span className="vid-semua-ikon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+            </span>
+            <span className="vid-semua-teks">Lihat semua video</span>
+            <span className="vid-semua-sub">di YouTube Quran Inspiration</span>
+          </a>
+        </article>
       </div>
     </section>
   );

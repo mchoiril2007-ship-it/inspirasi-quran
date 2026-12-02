@@ -44,7 +44,7 @@ export default async function Home() {
     ...(vd.unmatched || []).map((v) => ({ ...v, slug: '' })),
   ]
     .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
-    .slice(0, 5)
+    .slice(0, 10)
     .map((v) => ({ id: v.id, title: v.title, slug: v.slug, surat: v.slug ? getSurah(v.slug)?.name || '' : '' }));
   const jsonLd = {
     '@context': 'https://schema.org',
