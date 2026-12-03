@@ -39,6 +39,22 @@ fs.writeFileSync(path.join(ROOT, 'content', 'surat', `${doc.slug}.json`), JSON.s
 // pratinjau lama untuk surat ini (bila ada) tidak berlaku lagi
 fs.rmSync(path.join(ROOT, 'content', 'pratinjau', `${doc.slug}.json`), { force: true });
 fs.rmSync(path.join(ROOT, 'public', 'img', 'pratinjau', doc.slug), { recursive: true, force: true });
+// status pratinjau dibuang; audio yang sudah dibuat untuk pratinjau (isinya sama) ikut terbit
+const rj = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+const wj = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 1) + '\n');
+const fst = path.join(ROOT, 'content', 'pratinjau-status.json');
+const st = rj(fst, {});
+if (st[doc.slug]) { delete st[doc.slug]; wj(fst, st); }
+const fap = path.join(ROOT, 'content', 'audio-pratinjau.json');
+const ap = rj(fap, {});
+if (ap[doc.slug]) {
+  const fa = path.join(ROOT, 'content', 'audio.json');
+  const au = rj(fa, {});
+  au[doc.slug] = ap[doc.slug];
+  delete ap[doc.slug];
+  wj(fa, au);
+  wj(fap, ap);
+}
 const fl = path.join(ROOT, 'content', 'terbit-langsung.json');
 try {
   const l = JSON.parse(fs.readFileSync(fl, 'utf8'));
