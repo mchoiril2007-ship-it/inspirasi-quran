@@ -59,11 +59,11 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
 
       {/* 2. PETA SURAT: kartu peta dari naskah format baru (bisa dicari & disaring per juz) */}
       {peta.length ? (
-        <section className="blok blok-abu blok-peta" aria-labelledby="blok-peta">
+        <section className="blok blok-peta bv-a" aria-labelledby="blok-peta">
           <div className="blok-isi">
-            <span className="blok-label blok-label-biru">PETA SURAT</span>
+            <span className="blok-label">PETA SURAT</span>
             <h2 id="blok-peta" className="blok-judul">
-              Lihat bentuk suratnya dulu.
+              Lihat bentuk suratnya <span className="bv-grad">dulu.</span>
             </h2>
             <p className="blok-kalimat">Setiap surat punya susunan. Satu gambar menunjukkan bagian-bagiannya dan bagaimana bagian itu saling menjawab.</p>
             <Link href="/peta" className="blok-semua">
@@ -84,14 +84,7 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
       ) : null}
       {/* 2b. PETA HUBUNGAN: tiap surat tersambung dengan surat sebelum & sesudahnya (blok terpisah, gaya sama dengan Peta Surat) */}
       {peta.some((k) => k.sebelum || k.sesudah) ? (
-        <section className="blok blok-putih blok-peta blok-hub" aria-labelledby="blok-hub">
-          <div className="blok-isi">
-            <span className="blok-label blok-label-biru">PETA HUBUNGAN</span>
-            <h2 id="blok-hub" className="blok-judul">
-              Lihat sambungannya.
-            </h2>
-            <p className="blok-kalimat">Al-Qur&apos;an tidak tersusun acak. Setiap surat tersambung dengan surat sebelum dan sesudahnya.</p>
-          </div>
+        <section className="blok blok-peta blok-hub bv-b" aria-labelledby="blok-hub">
           <PetaGeser juzList={petaJuz}>
             {peta.map((k) => {
               const s = items.find((i) => i.slug === k.slug);
@@ -102,39 +95,66 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
               );
             })}
           </PetaGeser>
+          <div className="blok-isi bv-b-teks">
+            <span className="blok-label blok-label-biru">PETA HUBUNGAN</span>
+            <h2 id="blok-hub" className="blok-judul bv-besar">
+              Tersambung.
+            </h2>
+            <p className="blok-kalimat">Al-Qur&apos;an tidak tersusun acak. Setiap surat tersambung dengan surat sebelum dan sesudahnya.</p>
+          </div>
         </section>
       ) : null}
       {/* Blok sorotan juz & surat terbaru dihapus atas permintaan pemilik: sudah tercakup di daftar "Surat tersedia" (pilihan juz + penanda BARU). */}
 
       {/* 4. SURAT PILIHAN: kurasi bertema (isi di content/beranda.json → tematik) */}
       {tematik.length ? (
-        <section className="blok blok-putih blok-peta" aria-labelledby="blok-pilihan">
-          <div className="blok-isi">
+        <section className="bv-c" aria-labelledby="blok-pilihan">
+          <div className="bv-c-kepala">
             <span className="blok-label blok-label-biru">SURAT PILIHAN</span>
-            <h2 id="blok-pilihan" className="blok-judul">
-              Mulai dari yang kamu rasakan.
+            <h2 id="blok-pilihan" className="bv-c-judul">
+              Mulai dari yang kamu rasakan. <span className="bv-abu">Pilih tema yang paling dekat dengan keadaanmu hari ini.</span>
             </h2>
-            <p className="blok-kalimat">Pilih tema yang paling dekat dengan keadaanmu hari ini.</p>
           </div>
-          <PetaGeser>
-            {tematik.map((t) => (
-              <div key={t.judul} className="peta-kartu tema-kartu">
-                <span className="tema-judul">{t.judul}</span>
-                <span className="tema-ket">{t.keterangan}</span>
-                <span className="tema-daftar">
-                  {t.surat.map((sl) => {
-                    const it = items.find((i) => i.slug === sl);
-                    return it ? (
-                      <Link key={sl} href={`/surat/${sl}`} className="tema-surat">
-                        <span>{it.name.replace(/-/g, '\u2011')}</span>
-                        <span className="tema-arab" lang="ar" aria-hidden="true">{it.arabic}</span>
-                      </Link>
-                    ) : null;
-                  })}
-                </span>
-              </div>
-            ))}
-          </PetaGeser>
+          <div className="bv-kisi">
+            {tematik.map((t, n) => {
+              const daftar = t.surat.map((sl) => items.find((i) => i.slug === sl)).filter(Boolean) as SuratBlok[];
+              // pola ubin: lebar navy, dua sejajar (terang & hitam), lebar terang, lalu berulang
+              const pola = ['bv-t-navy bv-lebar', 'bv-t-terang', 'bv-t-hitam', 'bv-t-terang bv-lebar'][n % 4];
+              const lebar = pola.includes('bv-lebar') || (n === tematik.length - 1 && n % 4 === 1);
+              return (
+                <div key={t.judul} className={`bv-ubin ${pola}${lebar ? ' bv-lebar' : ''}`}>
+                  <h3 className="bv-ubin-judul">{t.judul}</h3>
+                  <p className="bv-ubin-ket">{t.keterangan}</p>
+                  {lebar ? (
+                    <div className="bv-ubin-baris">
+                      {daftar.map((it) => (
+                        <Link key={it.slug} href={`/surat/${it.slug}`} className="bv-ubin-surat">
+                          <span className="bv-ubin-arab" lang="ar" aria-hidden="true">{it.arabic}</span>
+                          <span className="bv-ubin-nama">{it.name.replace(/-/g, '\u2011')}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="bv-ubin-bawah">
+                      {daftar[0] ? (
+                        <Link href={`/surat/${daftar[0].slug}`} className="bv-ubin-arab bv-ubin-arab1" lang="ar" aria-label={daftar[0].name}>
+                          {daftar[0].arabic}
+                        </Link>
+                      ) : null}
+                      <span className="bv-ubin-nama">
+                        {daftar.map((it, j) => (
+                          <span key={it.slug}>
+                            {j ? ' · ' : ''}
+                            <Link href={`/surat/${it.slug}`}>{it.name.replace(/-/g, '\u2011')}</Link>
+                          </span>
+                        ))}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </section>
       ) : null}
 

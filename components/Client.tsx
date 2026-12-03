@@ -107,9 +107,15 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
   return (
     <>
       <section id="daftar-surat" className="shelf" aria-labelledby="shelf-title">
-        <h2 id="shelf-title" className="shelf-title wrap">
-          <b>Surat tersedia.</b> Geser, pilih, lalu mulai memahami.
-        </h2>
+        <div className="shelf-head wrap">
+          <span className="blok-label blok-label-biru">SURAT TERSEDIA</span>
+          <h2 id="shelf-title" className="shelf-head-judul">
+            Pilih satu.
+            <br />
+            Pahami utuh.
+          </h2>
+          <p className="shelf-head-sub">Setiap surat dibahas dari awal sampai akhir: maknanya, susunannya, dan pesannya untuk hidup kita.</p>
+        </div>
         <div className="juz-filter wrap" ref={filterRef}>
           <button type="button" className="juz-btn" onClick={() => setMenu((m) => !m)} aria-haspopup="listbox" aria-expanded={menu}>
             {juz === null ? 'Semua Juz' : `Juz ${juz}`}

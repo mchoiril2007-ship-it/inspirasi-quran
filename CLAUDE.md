@@ -48,6 +48,9 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
   - Draf peta dari naskah: `node scripts/buat-draf-peta.mjs` → `content/peta/_draf/` (+ `DAFTAR.md`). Tidak dipakai web; pindahkan ke `content/peta/` hanya setelah pemilik setuju.
   - Cek ringkasan semua surat: `node scripts/cek-ringkas.mjs` (Node 22.18+).
 
+- **Gaya halaman depan (Des 2026, ala apple.com/id, disetujui pemilik lewat mockup)**: layar 1 (logo, Story, pembuka abu + القرآن) JANGAN diubah. Sesudahnya selang-seling terang/gelap, tiap bagian beda bentuk tulisan (CSS `.bv-*` di akhir `app/globals.css`):
+  Surat tersedia = pengantar tengah "SURAT TERSEDIA / Pilih satu. Pahami utuh." (kartu tetap); Peta Surat = hitam bercahaya biru, rata kiri, "dulu." bergradasi (`bv-a`); Peta Hubungan = abu, kartu dulu lalu kata besar "Tersambung." (`bv-b`);
+  Surat Pilihan = judul besar rata kiri + ubin navy/terang/hitam (`bv-c`); Video = hitam, video terbaru besar dengan judul di atas gambar (`bv-d`, `components/VideoTerbaru.tsx`); Tentang = angka "5" rujukan (`bv-e`); Langganan = biru tua (`SubscribeForm`, semua halaman).
 - **Halaman depan** (`components/Beranda.tsx`, urutan pilihan pemilik Des 2026): Story → pembuka abu "Quran Inspiration" (TANPA tombol; jarak kaligrafi jangan dirapatkan) → daftar "Surat tersedia" (`SuratSearch`, dikirim lewat prop `daftar` dari `app/page.tsx`) → Peta Surat → Peta Hubungan → Surat Pilihan bertema → Video terbaru → Tentang.
   Blok sorotan juz/slide surat terbaru DIHAPUS (pemilik: sudah tercakup di daftar surat). Surat Pilihan = kartu tema ("Mulai dari yang kamu rasakan."): isi di `content/beranda.json` → `tematik` `[{judul, keterangan, surat:[slug]}]` (belum bisa diubah dari admin).
   Peta Surat & Peta Hubungan punya kolom "Cari surat" (nama/nomor) + menu tarik-turun "Semua juz" (`components/PetaGeser.tsx` prop `juzList`; kartu dibungkus `.peta-item` ber-`data-cari`/`data-juz`).

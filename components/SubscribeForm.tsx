@@ -43,7 +43,8 @@ export default function SubscribeForm() {
     <section className="subscribe" id="langganan" aria-labelledby="sub-title">
       <div className="wrap">
         <div className="sub-box">
-          <h2 id="sub-title">Dapatkan inspirasi surat terbaru</h2>
+          <span className="blok-label sub-label">LANGGANAN</span>
+          <h2 id="sub-title">Satu surat baru, langsung sampai ke kamu.</h2>
           <p>Setiap ada surat baru, kami kabari lewat email atau WhatsApp. Gratis.</p>
           {state === 'ok' ? (
             <p className="form-msg ok" role="status">
