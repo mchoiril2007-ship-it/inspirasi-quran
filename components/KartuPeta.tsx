@@ -43,7 +43,8 @@ export default function KartuPetaItem({ k, nama, arab }: { k: KartuPeta; nama: s
       </Link>
       {k.sebelum || k.sesudah ? (
         <Link href={`${baca}#hubungan-dengan-surat-sebelum-dan-sesudah`} className="peta-hub" aria-label={`Hubungan ${nama} dengan surat sebelum dan sesudahnya`}>
-          <span className="hub-judul">Surat sebelum &amp; sesudahnya</span>
+          <span className="hub-judul">Hubungan antarsurat</span>
+          <span className="hub-sub">Setiap surat tersambung dengan surat sebelum dan sesudahnya.</span>
           {k.sebelum ? (
             <>
               <KotakSisi label="SEBELUMNYA" s={k.sebelum} />

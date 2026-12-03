@@ -1606,3 +1606,11 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .peta-hub .peta-lihat { text-align: left; padding-top: 14px; margin-top: 0; }
 /* Lompat ke judul di tab Baca tanpa tertutup header & tab */
 .article h2[id], .article h3[id] { scroll-margin-top: 150px; }
+/* Kartu Peta Surat: peta dan hubungan antarsurat jadi dua blok terpisah (peta dulu, lalu hubungan) */
+.peta-kartu { background: transparent; box-shadow: none; overflow: visible; gap: 12px; }
+.peta-kartu:hover { transform: none; }
+.peta-atas, .peta-hub { background: var(--blok-putih-bg); border-radius: 22px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(10,26,63,.07); transition: transform .2s; }
+.peta-atas:hover, .peta-hub:hover { transform: translateY(-2px); }
+.peta-hub { border-top: 0; padding: 18px 18px 20px; }
+.hub-judul { font-size: 13px; margin-bottom: 2px; }
+.hub-sub { display: block; text-align: center; font-size: 13px; line-height: 1.4; color: var(--text-2, #6e6e73); margin-bottom: 12px; }
