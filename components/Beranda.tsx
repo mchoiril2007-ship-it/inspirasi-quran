@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { TombolGulir, TombolLink } from './BerandaTombol';
 import SorotGeser from './SorotGeser';
 import PetaGeser from './PetaGeser';
-import KartuPetaItem from './KartuPeta';
+import KartuPetaItem, { KartuHubungan } from './KartuPeta';
 import type { KartuPeta } from '@/lib/petaBeranda';
 
 export type SuratBlok = { slug: string; number: number; juz: number; name: string; arabic: string; tagline: string; hasVideo: boolean; addedAt: string };
@@ -66,6 +66,24 @@ export default function BerandaBlok({ items, b, atas, peta = [] }: { items: Sura
             {peta.map((k) => {
               const s = items.find((i) => i.slug === k.slug);
               return <KartuPetaItem key={k.slug} k={k} nama={s?.name || k.slug} arab={s?.arabic} />;
+            })}
+          </PetaGeser>
+        </section>
+      ) : null}
+      {/* 2b. PETA HUBUNGAN: tiap surat tersambung dengan surat sebelum & sesudahnya (blok terpisah, gaya sama dengan Peta Surat) */}
+      {peta.some((k) => k.sebelum || k.sesudah) ? (
+        <section className="blok blok-putih blok-peta blok-hub" aria-labelledby="blok-hub">
+          <div className="blok-isi">
+            <span className="blok-label blok-label-biru">PETA HUBUNGAN</span>
+            <h2 id="blok-hub" className="blok-judul">
+              Lihat sambungannya.
+            </h2>
+            <p className="blok-kalimat">Al-Qur&apos;an tidak tersusun acak. Setiap surat tersambung dengan surat sebelum dan sesudahnya.</p>
+          </div>
+          <PetaGeser>
+            {peta.map((k) => {
+              const s = items.find((i) => i.slug === k.slug);
+              return <KartuHubungan key={k.slug} k={k} nama={s?.name || k.slug} />;
             })}
           </PetaGeser>
         </section>

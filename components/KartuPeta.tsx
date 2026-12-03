@@ -41,33 +41,44 @@ export default function KartuPetaItem({ k, nama, arab }: { k: KartuPeta; nama: s
           <span className="peta-lihat">Lihat peta ›</span>
         </span>
       </Link>
-      {k.sebelum || k.sesudah ? (
-        <Link href={`${baca}#hubungan-dengan-surat-sebelum-dan-sesudah`} className="peta-hub" aria-label={`Hubungan ${nama} dengan surat sebelum dan sesudahnya`}>
-          {/* komposisi sama dengan blok peta: diagram besar di atas, judul + kalimat kecil di bawah */}
-          <span className="hub-gambar">
-            {k.sebelum ? (
-              <>
-                <KotakSisi label="SEBELUMNYA" s={k.sebelum} />
-                <span className="hub-panah" aria-hidden="true">↓</span>
-              </>
-            ) : null}
-            <span className="hub-kotak hub-ini">{tanpaPotong(nama)}</span>
-            {k.sesudah ? (
-              <>
-                <span className="hub-panah" aria-hidden="true">↓</span>
-                <KotakSisi label="SESUDAHNYA" s={k.sesudah} />
-              </>
-            ) : null}
+    </div>
+  );
+}
+
+/** Kartu "Peta Hubungan": diagram surat sebelum → surat ini → surat sesudah, lalu nama dan kalimat kecil. Blok terpisah di beranda. */
+export function KartuHubungan({ k, nama }: { k: KartuPeta; nama: string }) {
+  if (!k.sebelum && !k.sesudah) return null;
+  const baca = `/surat/${k.slug}/baca`;
+  const sb = k.sebelum ? tanpaPotong(k.sebelum.nama) : '';
+  const ss = k.sesudah ? tanpaPotong(k.sesudah.nama) : '';
+  const kalimat = sb && ss ? `Tersambung dengan ${sb} sebelumnya dan ${ss} sesudahnya.` : sb ? `Tersambung dengan ${sb} sebelumnya.` : `Tersambung dengan ${ss} sesudahnya.`;
+  return (
+    <div className="peta-kartu">
+      <Link href={`${baca}#hubungan-dengan-surat-sebelum-dan-sesudah`} className="peta-hub" aria-label={`Hubungan ${nama} dengan surat sebelum dan sesudahnya`}>
+        {/* komposisi sama dengan blok peta: diagram besar di atas, judul + kalimat kecil di bawah */}
+        <span className="hub-gambar">
+          {k.sebelum ? (
+            <>
+              <KotakSisi label="SEBELUMNYA" s={k.sebelum} />
+              <span className="hub-panah" aria-hidden="true">↓</span>
+            </>
+          ) : null}
+          <span className="hub-kotak hub-ini">{tanpaPotong(nama)}</span>
+          {k.sesudah ? (
+            <>
+              <span className="hub-panah" aria-hidden="true">↓</span>
+              <KotakSisi label="SESUDAHNYA" s={k.sesudah} />
+            </>
+          ) : null}
+        </span>
+        <span className="peta-teks">
+          <span className="peta-nama">
+            <span>{tanpaPotong(nama)}</span>
           </span>
-          <span className="peta-teks">
-            <span className="peta-nama">
-              <span>Hubungan antarsurat</span>
-            </span>
-            <span className="peta-inti">Lihat bagaimana {tanpaPotong(nama)} tersambung dengan surat sebelum dan sesudahnya.</span>
-            <span className="peta-lihat">Lihat hubungannya ›</span>
-          </span>
-        </Link>
-      ) : null}
+          <span className="peta-inti">{kalimat}</span>
+          <span className="peta-lihat">Lihat hubungannya ›</span>
+        </span>
+      </Link>
     </div>
   );
 }
