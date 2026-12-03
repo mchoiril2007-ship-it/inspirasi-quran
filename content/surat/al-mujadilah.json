@@ -81,19 +81,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Mujadilah",
-   "width": 540,
-   "height": 405,
-   "src": "/img/surat/al-mujadilah/gambar-1-b9261201f0.png"
-  },
-  {
    "type": "p",
-   "text": "Al-Mujadilah tersusun seperti cincin. Bagian awal surat bercermin dengan bagian akhirnya, dan di tengahnya ada satu pusat: ayat 11 sampai 13, tentang memberi tempat untuk orang lain."
-  },
-  {
-   "type": "p",
-   "text": "Garis putus-putus di gambar menghubungkan bagian yang berpasangan. Awal dan akhir surat sama-sama tentang keluarga, sedangkan dua bagian yang mengapit pusat sama-sama tentang obrolan tertutup. Di tengah dua ruang tertutup itu, Allah menaruh perintah untuk membuka ruang bagi orang lain."
+   "text": "Inti surat ini: Allah mendengar suara yang paling pelan dan hadir di obrolan yang paling rahasia; karena itu, bicaralah untuk kebaikan dan beri ruang bagi orang lain."
   },
   {
    "type": "h3",
@@ -101,12 +90,61 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Surat sebelumnya, Al-Hadid, mengajak kita sadar bahwa Allah selalu bersama kita di mana pun kita berada. Al-Mujadilah membawa kesadaran itu ke tempat yang lebih dekat: ke dalam rumah tangga, dan ke obrolan kecil yang kita kira rahasia."
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Mujadilah",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-mujadilah/gambar-1-93fe556910.png"
   },
   {
    "type": "p",
-   "text": "Surat sesudahnya, Al-Hasyr, memperlihatkan contoh nyata dari peringatan di Al-Mujadilah: janji rahasia kaum munafik yang ternyata kosong, dan janji Allah bahwa kebenaran pasti menang."
+   "text": "Al-Hadid menegaskan bahwa Allah bersama kita di mana pun kita berada, lalu Al-Mujadilah membawa kesadaran itu ke dalam rumah tangga dan ke obrolan yang kita kira rahasia."
+  },
+  {
+   "type": "p",
+   "text": "Al-Mujadilah ditutup dengan janji bahwa Allah dan rasul-rasul-Nya pasti menang, lalu Al-Hasyr memperlihatkan contoh nyatanya: janji rahasia kaum munafik yang ternyata kosong."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Mujadilah",
+   "width": 420,
+   "height": 637,
+   "src": "/img/surat/al-mujadilah/gambar-2-9dc769d346.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini tersusun seperti cincin: tiga pasang bagian saling bercermin, dan di tengahnya ada satu pusat."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': keduanya tentang keluarga."
+  },
+  {
+   "type": "li",
+   "n": 1,
+   "text": "Di awal, seorang istri mengadu kepada Rasulullah karena suaminya berkata \"kau seperti ibuku\" (zihar)."
+  },
+  {
+   "type": "li",
+   "n": 2,
+   "text": "Allah mendengar aduannya, lalu meluruskan perkara itu. Di akhir, orang beriman memilih Allah meskipun harus berbeda pihak dengan ayah, anak, atau saudaranya sendiri, dan Allah menuliskan iman di hati mereka."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': keduanya tentang penentang Allah. Kalimat \"hari ketika Allah membangkitkan mereka semua\" muncul di ayat 6 dan terulang di ayat 18."
+  },
+  {
+   "type": "p",
+   "text": "C dan C': keduanya tentang cara bersembunyi. Di C, orang berbisik-bisik merencanakan keburukan, padahal setiap tiga orang yang berbisik, Allah yang keempat. Di C', orang munafik menjadikan sumpah sebagai perisai untuk menutupi niat aslinya. Dua-duanya tidak tersembunyi dari Allah."
+  },
+  {
+   "type": "p",
+   "text": "D adalah pusatnya: di antara dua cara bersembunyi itu, Allah memerintahkan kita membuka ruang. Kalau diminta melapangkan tempat duduk di majelis, berilah tempat untuk orang lain, dan Allah akan mengangkat derajat orang beriman dan berilmu."
   },
   {
    "type": "h2",
@@ -212,7 +250,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Ada suara yang tidak terdengar oleh orang di sebelah kita. Tidak ada suara yang tidak terdengar oleh Allah.”"
   },
   {
@@ -329,7 +367,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Ucapan kita tidak mampu mengubah siapa seseorang bagi kita, tapi cukup kuat untuk melukainya. Karena itu Allah meluruskan kenyataannya, lalu meminta kita menebus lukanya.”"
   },
   {
@@ -459,7 +497,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Setiap obrolan rahasia punya satu yang menyimak tanpa tercatat di daftar anggota, dan Dia mendengar semuanya.”"
   },
   {
@@ -601,7 +639,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Berbisik itu boleh. Yang perlu dijaga, jangan sampai bisikan kita membuat orang lain merasa jadi bahan.”"
   },
   {
@@ -696,7 +734,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Sedikit ruang yang kita berikan kepada orang lain bisa Allah balas dengan derajat yang tidak bisa diukur.”"
   },
   {
@@ -961,7 +999,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Ketika kita memilih Allah sampai harus kehilangan tempat di hati orang terdekat, Allah sendiri yang menuliskan iman di hati kita.”"
   },
   {
@@ -1010,7 +1048,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Setiap obrolan kita punya pendengar yang tidak pernah lupa. Pilih kata yang sanggup kita dengar lagi di hadapan-Nya.”"
   },
   {
@@ -1020,9 +1058,9 @@
   }
  ],
  "source": {
-  "fileId": "1PoLUovGDeC_qLYzhgkVxHkXfsiqfINjJ",
+  "fileId": "1KXaPqZpSv-R8t-NKVurqdrHfpFV6r3-N",
   "fileName": "Inspirasi_Quran_Al-Mujadilah.docx",
-  "modifiedTime": "2026-11-28T07:19:44.867Z",
-  "updatedAt": "2026-11-28T07:19:44.867Z"
+  "modifiedTime": "2026-12-03T05:41:15.919Z",
+  "updatedAt": "2026-12-03T05:41:15.919Z"
  }
 }
