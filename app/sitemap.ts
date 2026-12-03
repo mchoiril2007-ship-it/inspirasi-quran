@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const docs = getDocs();
   return [
     { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}/peta`, changeFrequency: 'weekly', priority: 0.8 },
     ...docs.flatMap((d) => {
       const lastModified = d.source?.updatedAt ? new Date(d.source.updatedAt) : undefined;
       return [
