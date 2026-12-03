@@ -51,6 +51,7 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
 - **Halaman depan** (`components/Beranda.tsx`): tiga blok berwarna ala apple.com (pembuka abu, sorotan juz navy, surat pilihan putih). Isi blok sorotan & surat pilihan
   bisa diganti pemilik di `/admin` → "Blok Halaman Depan"; disimpan di jembatan Apps Script (aksi `berandaGet`/`berandaSet`, Script Properties), bawaan di `content/beranda.json`.
   Butuh Code.gs terbaru ter-deploy. Tombol "Selengkapnya" mengirim event `qi-juz` ke `SuratSearch` (penyaring juz).
+  Blok keempat "Peta Surat" (abu, kartu geser `components/PetaGeser.tsx`): otomatis dari naskah ber-Peta Surat format baru ("Inti surat ini:" + sub-judul "Bagian-Bagian Surat" bergambar), `lib/petaBeranda.ts`, urut nomor surat; kartu → `/surat/<slug>`.
 
 - **1 Menit Memahami (Story)** `/story/<slug>` (`lib/story.ts`, `components/Story.tsx`): isi HANYA dari materi di web (Inti Pesan, Golden Sentence per ayat maks. 6 layar, Golden Sentence penutup), dikutip persis.
   Tiap kalimat dicocokkan lagi dengan materi (`verifikasi`); lolos = tayang otomatis, selain itu = draf di `/admin` ("Draf Story perlu dicek", tombol Setujui → Apps Script `storyList`/`storySetuju`, berlaku untuk hash materi itu).

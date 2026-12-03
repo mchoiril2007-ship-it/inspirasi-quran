@@ -2,11 +2,13 @@ import type { Beranda } from '@/lib/beranda';
 import Link from 'next/link';
 import { TombolGulir, TombolLink } from './BerandaTombol';
 import SorotGeser from './SorotGeser';
+import PetaGeser from './PetaGeser';
+import type { KartuPeta } from '@/lib/petaBeranda';
 
 export type SuratBlok = { slug: string; number: number; juz: number; name: string; arabic: string; tagline: string; hasVideo: boolean; addedAt: string };
 
 /** Tiga blok berwarna di halaman depan (pola apple.com): pembuka, sorotan juz, surat pilihan. */
-export default function BerandaBlok({ items, b, atas }: { items: SuratBlok[]; b: Beranda; atas?: React.ReactNode }) {
+export default function BerandaBlok({ items, b, atas, peta = [] }: { items: SuratBlok[]; b: Beranda; atas?: React.ReactNode; peta?: KartuPeta[] }) {
   const s = b.sorotan;
   const dalamJuz = s.juz ? items.filter((i) => i.juz === s.juz) : items;
   const manual = s.daftarSurat
@@ -116,6 +118,43 @@ export default function BerandaBlok({ items, b, atas }: { items: SuratBlok[]; b:
           <div className="blok-visual blok-arab-grad" lang="ar" aria-hidden="true">
             {pilih.arabic}
           </div>
+        </section>
+      ) : null}
+
+      {/* 4. PETA SURAT: kartu peta dari naskah format baru */}
+      {peta.length ? (
+        <section className="blok blok-abu blok-peta" aria-labelledby="blok-peta">
+          <div className="blok-isi">
+            <span className="blok-label blok-label-biru">PETA SURAT</span>
+            <h2 id="blok-peta" className="blok-judul">
+              Lihat bentuk suratnya dulu.
+            </h2>
+            <p className="blok-kalimat">Setiap surat punya susunan. Satu gambar menunjukkan bagian-bagiannya dan bagaimana bagian itu saling menjawab.</p>
+          </div>
+          <PetaGeser>
+            {peta.map((k) => {
+              const s = items.find((i) => i.slug === k.slug);
+              return (
+                <Link key={k.slug} href={`/surat/${k.slug}`} className="peta-kartu">
+                  <span className="peta-gambar">
+                    <img src={k.src} alt={k.alt} loading="lazy" decoding="async" />
+                  </span>
+                  <span className="peta-teks">
+                    <span className="peta-nama">
+                      <span>{(s?.name || k.slug).replace(/-/g, '\u2011')}</span>
+                      {s?.arabic ? (
+                        <span className="peta-arab" lang="ar" aria-hidden="true">
+                          {s.arabic}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="peta-inti">{k.inti}</span>
+                    <span className="peta-lihat">Lihat peta ›</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </PetaGeser>
         </section>
       ) : null}
     </div>

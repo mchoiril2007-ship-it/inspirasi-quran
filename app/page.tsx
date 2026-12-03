@@ -8,6 +8,7 @@ import StoryRail from '@/components/StoryRail';
 import { getStorySetuju, semuaStory } from '@/lib/storyData';
 import VideoTerbaru from '@/components/VideoTerbaru';
 import { juzOf } from '@/lib/juz';
+import { kartuPeta } from '@/lib/petaBeranda';
 import { getAudio, getDocs, getSurah, getVideos, getVideosData } from '@/lib/content';
 
 export const revalidate = 60;
@@ -57,7 +58,7 @@ export default async function Home() {
   };
   return (
     <>
-      <BerandaBlok atas={<><StoryRail items={storyItems} /><LanjutKartu slugAda={items.map((i) => i.slug)} /></>} items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo, addedAt: i.addedAt }))} b={beranda} />
+      <BerandaBlok atas={<><StoryRail items={storyItems} /><LanjutKartu slugAda={items.map((i) => i.slug)} /></>} items={items.map((i) => ({ slug: i.slug, number: i.number, juz: i.juz, name: i.name, arabic: i.arabic, tagline: i.tagline, hasVideo: i.hasVideo, addedAt: i.addedAt }))} b={beranda} peta={kartuPeta(getDocs())} />
       <SuratSearch items={items} />
       <VideoTerbaru videos={semuaVideo} />
       <Tentang />
