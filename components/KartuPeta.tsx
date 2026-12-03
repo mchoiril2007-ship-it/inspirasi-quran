@@ -14,9 +14,7 @@ export default function KartuPetaItem({ k, nama, arab }: { k: KartuPeta; nama: s
   return (
     <div className="peta-kartu">
       <Link href={`${baca}#bagian-bagian-surat`} className="peta-atas">
-        <span className="peta-gambar">
-          <img src={k.src} alt={k.alt} loading="lazy" decoding="async" />
-        </span>
+        <GambarZoom className="peta-gambar" src={k.src} alt={k.alt} />
         <span className="peta-teks">
           <span className="peta-nama">
             <span>{tanpaPotong(nama)}</span>

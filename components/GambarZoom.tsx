@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 export default function GambarZoom({ src, alt, className }: { src: string; alt: string; className?: string }) {
   const [buka, setBuka] = useState(false);
   const [besar, setBesar] = useState(true);
+  const [tegak, setTegak] = useState(false);
 
   useEffect(() => {
     if (!buka) return;
@@ -57,7 +58,7 @@ export default function GambarZoom({ src, alt, className }: { src: string; alt: 
         ? createPortal(
             <div className="gz-layar" role="dialog" aria-modal="true" aria-label={alt}>
               <div className="gz-gulir">
-                <img src={src} alt={alt} className={besar ? 'gz-besar' : 'gz-pas'} onClick={() => setBesar((b) => !b)} />
+                <img src={src} alt={alt} className={(besar ? 'gz-besar' : 'gz-pas') + (tegak ? ' gz-tegak' : '')} onLoad={(e) => setTegak(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)} onClick={() => setBesar((b) => !b)} />
               </div>
               <p className="gz-petunjuk">{besar ? 'Geser untuk melihat semua · ketuk gambar untuk melihat utuh' : 'Ketuk gambar untuk memperbesar'}</p>
               <button type="button" className="gz-tutup" onClick={() => history.back()} aria-label="Tutup">
