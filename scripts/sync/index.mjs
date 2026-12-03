@@ -13,6 +13,7 @@ import { parseNaskah } from './parse.mjs';
 import { renderNamaKlip, buildScript, scriptHash, renderAudio } from './audio.mjs';
 import { loadDict, collectTerms } from './pronounce.mjs';
 import { findSurah, findSurahInTag } from '../../lib/match.mjs';
+import { terbitkanSemua } from './terbit.mjs';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -176,51 +177,16 @@ async function syncNaskah(bridge) {
   await terbitkanPratinjau(bridge);
 }
 
-// Pratinjau yang sudah diberi "Terbitkan" di admin (keputusan di jembatan Google, berlaku untuk versi yang sama) → tayang.
+// Pratinjau yang sudah diberi "Terbitkan" di admin (keputusan di jembatan Google, berlaku untuk versi yang sama)
+// atau disetujui pemilik lewat chat (content/terbit-langsung.json) → tayang.
 async function terbitkanPratinjau(bridge) {
-  let k;
+  let k = {};
   try {
     k = await bridge.pratinjauList();
   } catch (e) {
     if (!/tidak dikenal/i.test(e.message || '')) status.naskah.push({ status: 'warning', message: 'Keputusan pratinjau tidak terbaca: ' + e.message });
-    return;
   }
-  for (const [slug, pre] of Object.entries(loadPreviews())) {
-    if (!pre.source?.modifiedTime || k.setuju?.[slug] !== pre.source.modifiedTime) continue;
-    const barus = !fs.existsSync(path.join(SURAT_DIR, `${slug}.json`));
-    const dari = path.join(ROOT, 'public', 'img', 'pratinjau', slug);
-    const ke = path.join(ROOT, 'public', 'img', 'surat', slug);
-    if (fs.existsSync(dari)) {
-      fs.rmSync(ke, { recursive: true, force: true });
-      fs.mkdirSync(path.dirname(ke), { recursive: true });
-      fs.cpSync(dari, ke, { recursive: true });
-      fs.rmSync(dari, { recursive: true, force: true });
-    }
-    for (const b of pre.blocks) if (b.type === 'image' && b.src?.startsWith('/img/pratinjau/')) b.src = b.src.replace('/img/pratinjau/', '/img/surat/');
-    writeJson(path.join(SURAT_DIR, `${slug}.json`), pre);
-    fs.rmSync(path.join(PRATINJAU_DIR, `${slug}.json`), { force: true });
-    const stp = readJson(PR_STATUS, {});
-    delete stp[slug];
-    writeJson(PR_STATUS, stp);
-    // audio yang sudah dibuat untuk pratinjau ikut terbit (tidak dibuat ulang)
-    const ap = readJson(AUDIO_PR, {});
-    if (ap[slug]) {
-      const af = path.join(CONTENT, 'audio.json');
-      const au = readJson(af, {});
-      au[slug] = ap[slug];
-      delete ap[slug];
-      writeJson(af, au);
-      writeJson(AUDIO_PR, ap);
-    }
-    if (barus) {
-      // penanda BARU 14 hari + Story paling depan sebagai belum dilihat
-      const fTambah = path.join(CONTENT, 'ditambahkan.json');
-      const tambah = readJson(fTambah, {});
-      tambah[slug] = new Date().toISOString();
-      writeJson(fTambah, tambah);
-    }
-    status.naskah.push({ file: pre.source.fileName, slug, status: 'ok', message: barus ? 'Surat baru diterbitkan dari Pratinjau (diberi penanda BARU)' : 'Versi baru diterbitkan dari Pratinjau' });
-  }
+  status.naskah.push(...terbitkanSemua(k?.setuju || {}));
 }
 
 // Mencocokkan video ke surat, berurutan: judul → hashtag/tag → playlist → deskripsi.
