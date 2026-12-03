@@ -85,6 +85,13 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
       {/* 2b. PETA HUBUNGAN: tiap surat tersambung dengan surat sebelum & sesudahnya (blok terpisah, gaya sama dengan Peta Surat) */}
       {peta.some((k) => k.sebelum || k.sesudah) ? (
         <section className="blok blok-peta blok-hub bv-b" aria-labelledby="blok-hub">
+          <div className="blok-isi bv-b-teks">
+            <span className="blok-label blok-label-biru">PETA HUBUNGAN</span>
+            <h2 id="blok-hub" className="blok-judul bv-besar">
+              Tersambung.
+            </h2>
+            <p className="blok-kalimat">Al-Qur&apos;an tidak tersusun acak. Setiap surat tersambung dengan surat sebelum dan sesudahnya.</p>
+          </div>
           <PetaGeser juzList={petaJuz}>
             {peta.map((k) => {
               const s = items.find((i) => i.slug === k.slug);
@@ -95,13 +102,6 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
               );
             })}
           </PetaGeser>
-          <div className="blok-isi bv-b-teks">
-            <span className="blok-label blok-label-biru">PETA HUBUNGAN</span>
-            <h2 id="blok-hub" className="blok-judul bv-besar">
-              Tersambung.
-            </h2>
-            <p className="blok-kalimat">Al-Qur&apos;an tidak tersusun acak. Setiap surat tersambung dengan surat sebelum dan sesudahnya.</p>
-          </div>
         </section>
       ) : null}
       {/* Blok sorotan juz & surat terbaru dihapus atas permintaan pemilik: sudah tercakup di daftar "Surat tersedia" (pilihan juz + penanda BARU). */}

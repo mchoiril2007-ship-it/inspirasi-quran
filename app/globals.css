@@ -1797,3 +1797,7 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .bv-e .tentang-tautan { display: flex; margin: 10px 0 0; }
 .subscribe { padding: 48px 6px 44px; }
 .bv-e .tentang-tautan { justify-content: flex-start; }
+/* Peta Hubungan: tulisan di atas kartu (permintaan pemilik) */
+.bv-b { padding-top: 0; }
+.bv-b-teks { padding-top: 56px; }
+.bv-b .peta-saring { padding-top: 24px; }
