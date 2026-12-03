@@ -1642,3 +1642,6 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .hub-sambung .hub-panah { grid-column: 2; text-align: center; font-size: 22px; }
 .hub-ket { grid-column: 3; font-size: 12px; line-height: 1.4; color: #3a4a6b; }
 .hub-img { min-height: 0; padding: 10px 6px; }
+/* Penjelas hubungan dari naskah (dikutip persis), tidak dipotong */
+.hub-ket-naskah { display: flex; flex-direction: column; gap: 8px; -webkit-line-clamp: unset; overflow: visible; }
+.hub-par { display: block; }

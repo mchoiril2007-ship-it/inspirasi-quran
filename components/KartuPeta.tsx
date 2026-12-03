@@ -83,7 +83,15 @@ export function KartuHubungan({ k, nama }: { k: KartuPeta; nama: string }) {
           <span className="peta-nama">
             <span>{tanpaPotong(nama)}</span>
           </span>
-          <span className="peta-inti">{kalimat}</span>
+          {k.ketHub.length ? (
+            <span className="peta-inti hub-ket-naskah">
+              {k.ketHub.map((t, n) => (
+                <span key={n} className="hub-par">{t}</span>
+              ))}
+            </span>
+          ) : (
+            <span className="peta-inti">{kalimat}</span>
+          )}
           <span className="peta-lihat">Lihat hubungannya ›</span>
         </span>
       </Link>
