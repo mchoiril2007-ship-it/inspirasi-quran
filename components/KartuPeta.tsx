@@ -4,7 +4,7 @@ import type { KartuPeta } from '@/lib/petaBeranda';
 /** Satu kartu Peta Surat: gambar peta, nama surat, inti surat. Dipakai di beranda dan halaman /peta. */
 export default function KartuPetaItem({ k, nama, arab }: { k: KartuPeta; nama: string; arab?: string }) {
   return (
-    <Link href={`/surat/${k.slug}`} className="peta-kartu">
+    <Link href={`/surat/${k.slug}/baca#peta-surat`} className="peta-kartu">
       <span className="peta-gambar">
         <img src={k.src} alt={k.alt} loading="lazy" decoding="async" />
       </span>
