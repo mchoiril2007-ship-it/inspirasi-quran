@@ -1,6 +1,8 @@
 import type { Doc } from './content';
+import { buatPetaSurat } from './ringkas';
 
-export type KartuPeta = { slug: string; number: number; inti: string; src: string; alt: string };
+export type Sisi = { nama: string; slug: string | null; kalimat: string };
+export type KartuPeta = { slug: string; number: number; inti: string; src: string; alt: string; sebelum: Sisi | null; sesudah: Sisi | null };
 
 /** Kartu blok "Peta Surat" di beranda: hanya naskah ber-Peta Surat format baru
  *  (kalimat "Inti surat ini:" + sub-judul "Bagian-Bagian Surat" berisi gambar peta). Diambil apa adanya dari naskah. */
@@ -19,7 +21,10 @@ export function kartuPeta(docs: Doc[]): KartuPeta[] {
     if (!p || !g?.src) continue;
     let inti = String(p.text).replace(/^inti surat ini\s*:\s*/i, '').trim();
     inti = inti.charAt(0).toUpperCase() + inti.slice(1);
-    hasil.push({ slug: d.slug, number: d.number, inti, src: g.src, alt: `Peta Surat ${d.name}` });
+    // hubungan dengan surat sebelum dan sesudah: kalimat ringkas yang sama dengan tab Ringkas
+    const ps = buatPetaSurat(d);
+    const sisi = (x: any): Sisi | null => (x && x.kalimat ? { nama: x.nama, slug: x.slug || null, kalimat: x.kalimat } : null);
+    hasil.push({ slug: d.slug, number: d.number, inti, src: g.src, alt: `Peta Surat ${d.name}`, sebelum: sisi(ps?.sebelum), sesudah: sisi(ps?.sesudah) });
   }
   return hasil.sort((a, b) => a.number - b.number);
 }

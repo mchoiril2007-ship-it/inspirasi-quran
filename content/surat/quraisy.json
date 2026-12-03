@@ -73,30 +73,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Quraisy",
-   "width": 430,
-   "height": 470,
-   "src": "/img/surat/quraisy/gambar-1-6295903f55.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini bergerak dari nikmat, ke perintah, lalu ke Pemberi nikmat."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Baca gambarnya dari atas ke bawah: kotak atas (ayat 1 dan 2) berisi nikmat yang sudah jadi kebiasaan, kotak tengah (ayat 3) berisi perintahnya, dan kotak bawah (ayat 4) menyebut siapa yang memberi semua itu."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Garis oranye di kiri dan kanan memasangkan isi kotak atas dengan kotak bawah: musim dingin dengan lapar, musim panas dengan takut."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Garis hijau paling kanan mengingatkan bahwa nikmat di atas dan Pemberinya di bawah tidak bisa dipisahkan."
+   "text": "Inti surat ini: rutinitas yang terasa biasa, makan cukup dan rasa aman, sebenarnya pemberian, dan jawabannya hanya satu: menyembah Pemilik Ka'bah."
   },
   {
    "type": "h3",
@@ -104,8 +82,43 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Quraisy",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/quraisy/gambar-1-5c8eedadd8.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Al-Fil, bercerita tentang Allah yang melindungi Ka'bah dari pasukan bergajah, dan Surat Quraisy melanjutkannya dengan nikmat yang dirasakan orang-orang yang tinggal di dekat Ka'bah itu. Surat sesudahnya, Al-Ma'un, menegur orang yang menghardik anak yatim dan tidak peduli pada makan orang miskin, padahal dirinya sendiri sudah dicukupkan."
+   "text": "Al-Fil menceritakan Ka'bah yang dijaga dari pasukan bergajah, lalu Quraisy menyebut penduduk di sekitarnya hidup aman dan dagangnya lancar."
+  },
+  {
+   "type": "p",
+   "text": "Quraisy mengingatkan Allah yang memberi makan saat lapar, lalu Al-Ma'un memperlihatkan orang yang sudah dicukupkan tapi enggan memberi makan orang miskin."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Quraisy",
+   "width": 420,
+   "height": 440,
+   "src": "/img/surat/quraisy/gambar-2-68217dcd9c.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak dari nikmat, ke perintah, lalu ke Pemberi nikmat. Huruf yang sama menandai pasangan."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A menyebut kebiasaan yang sudah jadi rutinitas, perjalanan dagang musim dingin ke Yaman dan musim panas ke Syam. A' menyebut siapa di balik semua itu: Dia yang memberi makan saat lapar dan rasa aman saat takut. Musim dingin berpasangan dengan lapar, musim panas dengan takut."
+  },
+  {
+   "type": "p",
+   "text": "B di tengah: perintahnya, maka sembahlah Pemilik Rumah ini. Nikmat di atas dan Pemberinya di bawah tidak bisa dipisahkan."
   },
   {
    "type": "h2",
@@ -196,13 +209,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Apa satu hal dalam hidup kita yang datang setiap hari, sampai kita lupa bahwa itu pemberian?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Makin rutin sebuah nikmat, makin perlu kita sengaja melihatnya."
   },
   {
@@ -277,13 +290,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Di bagian hidup kita yang sedang lancar, ibadah apa yang diam-diam mulai kita longgarkan?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Terima kasih yang paling jujur kepada Allah adalah taat kepada-Nya."
   },
   {
@@ -366,13 +379,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Dari dua hal ini, makan yang cukup dan rasa aman, mana yang paling sering kita anggap hasil usaha kita sendiri?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kita yang berjalan, tapi Allah yang menjaga jalannya tetap aman."
   },
   {
@@ -421,14 +434,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang setiap hari ada bukan berarti pasti ada. Ia ada karena terus diberi."
   }
  ],
  "source": {
-  "fileId": "1CLS7vxtWMA_JBcEUrDbHvnCXdmkixOo2",
+  "fileId": "1qI-O4-DyQZtnzh4TRMdPdzwtP_G1o4Fb",
   "fileName": "Inspirasi_Quran_Quraisy.docx",
-  "modifiedTime": "2026-11-29T12:01:33.573Z",
-  "updatedAt": "2026-11-29T12:01:33.573Z"
+  "modifiedTime": "2026-12-03T00:55:26.443Z",
+  "updatedAt": "2026-12-03T00:55:26.443Z"
  }
 }

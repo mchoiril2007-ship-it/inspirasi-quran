@@ -69,25 +69,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-'Asr",
-   "width": 430,
-   "height": 438,
-   "src": "/img/surat/al-asr/gambar-1-ccae6d582d.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini bergerak seperti kabar buruk yang langsung disusul jalan keluarnya."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Gambar dibaca dari atas ke bawah: kotak paling atas (ayat 1) adalah sumpah demi waktu, kotak abu-abu (ayat 2) adalah kabar bahwa semua manusia berada di dalam kerugian, lalu kata \"kecuali\" membuka kotak ayat 3."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Empat kotak hijau di bawahnya dibaca dari kiri ke kanan; dua yang kiri dikerjakan untuk diri sendiri, dua yang kanan dikerjakan bersama orang lain. Keempatnya satu paket, jadi tidak ada yang boleh dilewati."
+   "text": "Inti surat ini: ukuran untung-rugi hidup bukan seberapa banyak yang dikumpulkan, tapi jadi apa waktu yang dipakai."
   },
   {
    "type": "h3",
@@ -95,8 +78,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-'Asr",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-asr/gambar-1-c55348a79d.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, At-Takatsur, menegur manusia yang sibuk memperbanyak harta sampai lupa diri, sampai masuk kubur. Al-'Asr datang membawa ukuran untung-rugi yang lain: bukan seberapa banyak yang dikumpulkan, tapi jadi apa waktu yang dipakai. Surat sesudahnya, Al-Humazah, memperlihatkan contoh orang yang rugi: suka mencela, sibuk mengumpulkan dan menghitung hartanya, lalu mengira harta itu akan membuatnya kekal."
+   "text": "At-Takatsur menegur manusia yang sibuk memperbanyak harta sampai masuk kubur, lalu Al-'Asr memberi ukuran lain: jadi apa waktu yang dipakai."
+  },
+  {
+   "type": "p",
+   "text": "Al-'Asr menyebut manusia berada dalam kerugian, lalu Al-Humazah memperlihatkan wujud kerugian yang paling parah."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-'Asr",
+   "width": 420,
+   "height": 423,
+   "src": "/img/surat/al-asr/gambar-2-cb4b075663.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak seperti kabar buruk yang langsung disusul jalan keluarnya."
+  },
+  {
+   "type": "p",
+   "text": "A: sumpah demi waktu, yang terus berkurang setiap hari."
+  },
+  {
+   "type": "p",
+   "text": "B: kabarnya, semua manusia berada di dalam kerugian."
+  },
+  {
+   "type": "p",
+   "text": "C: kecuali empat hal yang dijalani lengkap. Dua dikerjakan untuk diri sendiri, yaitu beriman dan beramal saleh. Dua dikerjakan bersama orang lain, yaitu saling berpesan untuk kebenaran dan untuk kesabaran. Kurang satu, belum lengkap."
   },
   {
    "type": "h2",
@@ -174,13 +196,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri",
+   "label": "",
    "text": "Apa satu hal baik yang sudah lama kita tunda dengan alasan \"nanti kalau sudah siap\"?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Waktu tidak pernah memusuhi kita. Ia hanya tidak pernah menunggu."
   },
   {
@@ -259,13 +281,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri",
+   "label": "",
    "text": "Kalau umur kita yang sudah lewat dihitung sebagai modal, sudah berubah jadi apa saja modal itu?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Untuk rugi, kita tidak perlu berbuat apa-apa. Cukup membiarkan waktu lewat."
   },
   {
@@ -350,13 +372,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri",
+   "label": "",
    "text": "Hal benar apa yang sudah lama kita ketahui, tapi belum juga kita kerjakan?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Iman yang hidup tidak betah diam di kepala. Ia mencari jalan ke tangan."
   },
   {
@@ -441,13 +463,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri",
+   "label": "",
    "text": "Siapa yang selama ini menjaga kita tetap di jalan yang benar, dan sudahkah kita menjaganya juga?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Tidak ada yang keluar dari kerugian sendirian. Kita saling menarik."
   },
   {
@@ -496,14 +518,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hari ini akan habis juga. Pastikan ia habis untuk sesuatu."
   }
  ],
  "source": {
-  "fileId": "1RrhIC8UEqO2JnQ3i7krszifqdLwvY7Y3",
+  "fileId": "1npPplLQg84tQbRnoLC43EBN68OrxWGed",
   "fileName": "Inspirasi_Quran_Al-Asr.docx",
-  "modifiedTime": "2026-11-29T23:09:36.480Z",
-  "updatedAt": "2026-11-29T23:09:36.480Z"
+  "modifiedTime": "2026-12-03T01:24:09.102Z",
+  "updatedAt": "2026-12-03T01:24:09.102Z"
  }
 }

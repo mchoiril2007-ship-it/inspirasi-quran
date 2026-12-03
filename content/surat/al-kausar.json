@@ -104,30 +104,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta susunan Surat Al-Kautsar",
-   "width": 600,
-   "height": 245,
-   "src": "/img/surat/al-kausar/gambar-1-db8bcfb489.png"
-  },
-  {
    "type": "p",
-   "text": "Al-Kautsar tersusun seperti tiga langkah yang berurutan."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Baca gambarnya dari kiri ke kanan: kotak kiri (ayat 1) adalah pemberian Allah, kotak tengah (ayat 2) adalah jawaban kita atas pemberian itu, dan kotak kanan (ayat 3) adalah jaminan dari Allah."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Panah menunjukkan bahwa tiap langkah lahir dari langkah sebelumnya; ayat 2 bahkan dibuka dengan kata \"maka\"."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Garis lengkung di bawah menghubungkan kata pembuka dan penutup surat: melimpah di awal, terputus di akhir."
+   "text": "Inti surat ini: pemberian Allah datang lebih dulu, lalu dijawab dengan salat dan berkurban, sementara yang memusuhi kebaikan justru terputus sendiri."
   },
   {
    "type": "h3",
@@ -135,8 +113,43 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Kausar",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-kausar/gambar-1-b88aa7fd96.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Al-Ma'un, bercerita tentang orang yang pelit dan salat supaya dilihat orang; Al-Kautsar menjawabnya dengan ajakan salat yang tulus dan memberi. Surat sesudahnya, Al-Kafirun, meneguhkan sikap itu: ibadah kita hanya untuk Allah, dan tidak bisa ditawar."
+   "text": "Al-Ma'un menegur orang yang salat supaya dilihat dan enggan memberi, lalu Al-Kautsar mengajak salat dan berkurban hanya untuk Allah."
+  },
+  {
+   "type": "p",
+   "text": "Al-Kautsar mengajak salat dan berkurban hanya untuk Allah, lalu Al-Kafirun meneguhkan bahwa ibadah itu tidak bisa ditawar."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Kausar",
+   "width": 420,
+   "height": 333,
+   "src": "/img/surat/al-kausar/gambar-2-5b92e41379.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini tersusun seperti tiga langkah: Allah memberi, kita menjawab, Allah menjaga."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': kata pembuka dan penutupnya berpasangan. A menyebut Allah sudah memberi kebaikan yang melimpah. A' menyebut yang membenci Nabi ﷺ, dialah yang terputus. Melimpah di awal, terputus di akhir."
+  },
+  {
+   "type": "p",
+   "text": "B di tengah: jawaban kita atas pemberian itu, salat karena Allah dan berkurban. Ayatnya dibuka dengan kata \"maka\", karena jawaban ini lahir dari pemberian sebelumnya."
   },
   {
    "type": "h2",
@@ -220,7 +233,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang"
   },
   {
@@ -238,13 +251,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri",
+   "label": "",
    "text": "Kalau malam ini kita menulis daftar \"yang sudah Allah berikan\", apa tiga hal pertama yang muncul, dan kapan terakhir kali kita berterima kasih untuk itu?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Sebelum kita sempat meminta, Allah sudah lebih dulu memberi. Yang sering terlambat hanyalah kesadaran kita."
   },
   {
@@ -319,7 +332,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-2"
   },
   {
@@ -337,13 +350,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri",
+   "label": "",
    "text": "Dalam salat terakhir kita, sebenarnya untuk siapa kita salat: untuk Allah, sekadar menggugurkan kewajiban, atau supaya tidak ditegur orang?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Salat mengembalikan hati kepada Sang Pemberi, dan memberi mengembalikan hati kepada sesama. Dari keduanya, rasa cukup tumbuh."
   },
   {
@@ -418,7 +431,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-3"
   },
   {
@@ -436,13 +449,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri",
+   "label": "",
    "text": "Komentar atau label apa yang selama ini paling menentukan cara kita memandang diri sendiri, dan apakah label itu sejalan dengan cara Allah memandang kita?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Orang boleh memotong kita dengan kata-kata. Yang benar-benar terputus adalah dia yang memutus dirinya dari kebaikan."
   },
   {
@@ -495,14 +508,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hidup yang tersambung dengan Allah tidak akan pernah benar-benar terputus, sekecil apa pun ia di mata manusia."
   }
  ],
  "source": {
-  "fileId": "1_8vwMzRUXPMFtg_DWolVLGjn9dkcoB44",
+  "fileId": "1sOU7dQT3PhGHQ0ZfUp8Zyia6fW_ywpKN",
   "fileName": "Inspirasi_Quran_Al-Kautsar.docx",
-  "modifiedTime": "2026-11-29T05:46:50.684Z",
-  "updatedAt": "2026-11-29T05:46:50.684Z"
+  "modifiedTime": "2026-12-03T00:55:31.347Z",
+  "updatedAt": "2026-12-03T00:55:31.347Z"
  }
 }

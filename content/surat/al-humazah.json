@@ -69,25 +69,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Humazah",
-   "width": 560,
-   "height": 486,
-   "src": "/img/surat/al-humazah/gambar-1-20251774b0.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini terbagi dua: ayat 1 sampai 3 memotret pelakunya, ayat 4 sampai 9 menunjukkan balasannya."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Kalimat \"Sekali-kali tidak!\" yang membuka ayat 4 menjadi titik baliknya. Bacalah kotak kiri dari atas ke bawah, lalu kotak kanan dari atas ke bawah."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Satu panah di tengah menghubungkan ayat 1 dengan ayat 4: kata pengumpat dan pencela punya pola yang sama dengan Hutamah, tanda bahwa yang meremukkan orang akan diremukkan."
+   "text": "Inti surat ini: yang biasa meremukkan harga diri orang lain akan diremukkan; balasannya sepadan dengan perbuatannya."
   },
   {
    "type": "h3",
@@ -95,8 +78,53 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Humazah",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-humazah/gambar-1-7cb63fdda6.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Al-'Ashr, mengingatkan bahwa manusia berada dalam kerugian kecuali yang beriman, beramal baik, dan saling menasihati; Al-Humazah memperlihatkan wujud kerugian yang paling parah. Surat sesudahnya, Al-Fil, menceritakan pasukan bergajah yang merasa kuat lalu dihancurkan Allah lewat burung-burung kecil, bukti nyata bahwa kekuatan dan harta tidak bisa melindungi."
+   "text": "Al-'Asr menyebut manusia berada dalam kerugian, lalu Al-Humazah memperlihatkan wujud kerugian yang paling parah."
+  },
+  {
+   "type": "p",
+   "text": "Al-Humazah menegaskan harta yang ditumpuk tidak bisa menyelamatkan, lalu Al-Fil menunjukkan pasukan bergajah pun tidak bisa."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Humazah",
+   "width": 420,
+   "height": 473,
+   "src": "/img/surat/al-humazah/gambar-2-a09f1384a8.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terbagi dua: pelakunya, lalu balasannya. Kalimat \"Sekali-kali tidak!\" di awal ayat 4 menjadi titik baliknya."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A memotret si pencela."
+  },
+  {
+   "type": "li",
+   "n": 1,
+   "text": "Lidahnya mengumpat dan mencela orang, hartanya dikumpulkan dan dihitung-hitung, dan hatinya mengira harta itu membuatnya kekal."
+  },
+  {
+   "type": "li",
+   "n": 2,
+   "text": "A' adalah balasannya. Ia dilempar ke Hutamah, api Allah yang dinyalakan sampai ke hati, lalu dikunci rapat dan diikat pada tiang-tiang yang panjang."
+  },
+  {
+   "type": "p",
+   "text": "Kata pengumpat dan pencela punya pola yang sama dengan Hutamah: yang biasa meremukkan orang akan diremukkan."
   },
   {
    "type": "h2",
@@ -188,7 +216,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Orang yang kita rendahkan tidak pernah sendirian. Allah yang membelanya."
   },
   {
@@ -269,7 +297,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Harta yang dipeluk terlalu erat akhirnya memisahkan kita dari manusia."
   },
   {
@@ -354,7 +382,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Rindu untuk abadi itu wajar. Yang keliru adalah menitipkannya pada harta."
   },
   {
@@ -456,7 +484,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kata yang dipakai untuk meremukkan orang, kelak kembali kepada yang mengucapkannya."
   },
   {
@@ -558,7 +586,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Rapikan hati sebelum merapikan citra."
   },
   {
@@ -655,14 +683,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Jaga lidah, alirkan harta, rawat hati. Di situlah jalan menjauh dari Hutamah."
   }
  ],
  "source": {
-  "fileId": "1DlWUcTbjo9cavKbrfBR9pWCwy-NmgtVW",
+  "fileId": "1Pq4hAXZARrZfAwky2j63NT9CgGD4M3AL",
   "fileName": "Inspirasi_Quran_Al-Humazah.docx",
-  "modifiedTime": "2026-11-29T13:59:59.748Z",
-  "updatedAt": "2026-11-29T13:59:59.748Z"
+  "modifiedTime": "2026-12-03T01:37:13.467Z",
+  "updatedAt": "2026-12-03T01:37:13.467Z"
  }
 }

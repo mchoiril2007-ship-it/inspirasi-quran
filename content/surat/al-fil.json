@@ -81,30 +81,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Fil",
-   "width": 560,
-   "height": 586,
-   "src": "/img/surat/al-fil/gambar-1-62f3b2751b.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini terdiri dari dua bagian."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Dua kotak putih di atas (ayat 1 dan 2) berisi dua pertanyaan yang mengajak kita mengingat."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Tiga kotak hijau di bawahnya (ayat 3 sampai 5) dibaca dari atas ke bawah; warnanya makin gelap karena kejadiannya makin memuncak, dari burung yang datang sampai pasukan yang hancur."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Garis lengkung oranye di kanan menunjukkan bahwa ayat 1 bertanya \"bagaimana\", lalu ayat 3 sampai 5 menjawab caranya."
+   "text": "Inti surat ini: kekuatan terbesar pun tidak berdaya di hadapan Allah, dan Dia bisa memakai yang paling kecil untuk menjaga apa yang Dia kehendaki."
   },
   {
    "type": "h3",
@@ -112,8 +90,49 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Fil",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-fil/gambar-1-3e6af622c4.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Al-Humazah, menegaskan bahwa harta yang ditumpuk tidak bisa menyelamatkan orang dari hukuman Allah; Al-Fil menunjukkan bahwa pasukan dan gajah pun tidak bisa. Surat sesudahnya, Quraisy, melanjutkan ceritanya: setelah Ka'bah dijaga, orang Quraisy hidup aman dan dagangnya lancar, maka sepantasnya mereka menyembah Pemilik rumah itu."
+   "text": "Al-Humazah menegaskan harta yang ditumpuk tidak bisa menyelamatkan, lalu Al-Fil menunjukkan pasukan bergajah pun tidak bisa."
+  },
+  {
+   "type": "p",
+   "text": "Al-Fil menceritakan Ka'bah yang dijaga dari pasukan bergajah, lalu Quraisy menyebut penduduk di sekitarnya hidup aman dan dagangnya lancar."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Fil",
+   "width": 420,
+   "height": 535,
+   "src": "/img/surat/al-fil/gambar-2-53d695ad96.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terdiri dari dua bagian yang saling menjawab: dua pertanyaan, lalu jawabannya dalam tiga langkah yang makin memuncak."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A berisi dua pertanyaan yang mengajak kita mengingat."
+  },
+  {
+   "type": "li",
+   "n": 1,
+   "text": "Tidakkah engkau lihat bagaimana Tuhanmu bertindak terhadap pasukan bergajah? Bukankah rencana mereka dibuat sia-sia?"
+  },
+  {
+   "type": "li",
+   "n": 2,
+   "text": "A' menjawab \"bagaimana\" itu: burung dikirim rombongan demi rombongan, batu kecil dari tanah yang dibakar dilemparkan, sampai pasukan itu seperti daun dimakan ulat."
   },
   {
    "type": "h2",
@@ -209,7 +228,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Pertolongan yang kita ingat dari kemarin adalah pegangan paling dekat saat cemas datang hari ini."
   },
   {
@@ -298,7 +317,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Rencana yang paling rapi pun bisa tersesat jalan kalau Allah tidak mengizinkannya sampai."
   },
   {
@@ -396,7 +415,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Di tangan Allah, yang kecil tidak pernah terlalu kecil."
   },
   {
@@ -491,7 +510,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Sebesar apa pun gajahnya, ujungnya hanya sisa daun yang rapuh ketika Allah sudah berkehendak."
   },
   {
@@ -540,14 +559,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Rumah itu ada Pemiliknya. Hidup kita pun begitu."
   }
  ],
  "source": {
-  "fileId": "1P3VNakPcXUJBBmWG4ghGXC_gYvE0YKMT",
+  "fileId": "15C_s9tfIYeSjo1kaaEn0h4kcW0127xW9",
   "fileName": "Inspirasi_Quran_Al-Fil.docx",
-  "modifiedTime": "2026-11-29T10:11:59.690Z",
-  "updatedAt": "2026-11-29T10:11:59.690Z"
+  "modifiedTime": "2026-12-03T01:37:14.983Z",
+  "updatedAt": "2026-12-03T01:37:14.983Z"
  }
 }

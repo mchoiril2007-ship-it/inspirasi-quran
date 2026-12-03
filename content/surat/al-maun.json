@@ -69,30 +69,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Ma'un",
-   "width": 600,
-   "height": 401,
-   "src": "/img/surat/al-maun/gambar-1-86cfc7d849.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini terbagi dua bagian yang saling bercermin, disambung oleh ayat 4 di tengah."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Bagian kiri (ayat 1 sampai 3) membicarakan satu orang, bagian kanan (ayat 5 sampai 7) membicarakan banyak orang."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Baris atas berisi urusan hati dengan Allah yang tidak terlihat, baris bawah berisi perbuatan kepada manusia yang terlihat, dan panah ke bawah berarti urusan hati itu terbukti lewat perbuatan."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Di kiri, satu masalah hati terbukti lewat dua perbuatan; di kanan, dua masalah hati terbukti lewat satu perbuatan."
+   "text": "Inti surat ini: urusan hati dengan Allah yang tidak terlihat selalu terbukti lewat perlakuan kepada manusia yang terlihat."
   },
   {
    "type": "h3",
@@ -100,8 +78,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Ma'un",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-maun/gambar-1-4348696b19.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Quraisy, mengingatkan bahwa Allah memberi makan suku Quraisy saat lapar dan rasa aman saat takut; Al-Ma'un lalu memperlihatkan orang yang sudah diberi makan tapi enggan memberi makan orang lain. Surat sesudahnya, Al-Kautsar, berisi karunia untuk Nabi ﷺ beserta perintah salat dan berkurban karena Allah, gambaran yang berlawanan dengan orang-orang di Al-Ma'un."
+   "text": "Quraisy mengingatkan Allah yang memberi makan saat lapar, lalu Al-Ma'un memperlihatkan orang yang sudah dicukupkan tapi enggan memberi makan orang miskin."
+  },
+  {
+   "type": "p",
+   "text": "Al-Ma'un menegur orang yang salat supaya dilihat dan enggan memberi, lalu Al-Kautsar mengajak salat dan berkurban hanya untuk Allah."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Ma'un",
+   "width": 420,
+   "height": 367,
+   "src": "/img/surat/al-maun/gambar-2-e346bc7a20.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terbagi dua bagian yang saling bercermin, disambung oleh ayat 4 di tengah. Huruf yang sama menandai pasangan."
+  },
+  {
+   "type": "p",
+   "text": "A dan B: satu orang. A adalah masalah hatinya, mendustakan agama dan hari pembalasan. B adalah buktinya dalam perbuatan: menghardik anak yatim dan tidak mendorong memberi makan orang miskin."
+  },
+  {
+   "type": "p",
+   "text": "A' dan B': banyak orang. A' adalah masalah hati mereka: lalai dalam salat dan ingin dilihat orang. B' adalah buktinya: enggan memberi bantuan kecil."
+  },
+  {
+   "type": "p",
+   "text": "C di tengah: \"maka celakalah orang yang salat\". Ayat ini menyambung dua bagian. Di kiri, satu masalah hati terbukti lewat dua perbuatan; di kanan, dua masalah hati terbukti lewat satu perbuatan."
   },
   {
    "type": "h2",
@@ -193,7 +210,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Keyakinan yang sungguh-sungguh selalu meninggalkan jejak di perbuatan."
   },
   {
@@ -284,7 +301,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Iman diuji paling jujur di hadapan orang yang tidak bisa membalas."
   },
   {
@@ -375,7 +392,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kalau tangan belum mampu memberi, suara masih bisa mengajak."
   },
   {
@@ -467,7 +484,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Salat yang hidup selalu terlihat di luar sajadah."
   },
   {
@@ -576,7 +593,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hati yang lapang terlihat dari timba yang ringan dipinjamkan."
   },
   {
@@ -624,14 +641,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Agama yang benar dimulai di sajadah dan terbukti di depan pintu rumah."
   }
  ],
  "source": {
-  "fileId": "1a6yupkxGwN5_n2u840S62GutVMA0At35",
+  "fileId": "1lyZjNFivh_O6Zx0POgvKZ00AzKzB13Xo",
   "fileName": "Inspirasi_Quran_Al-Maun.docx",
-  "modifiedTime": "2026-11-29T04:23:23.967Z",
-  "updatedAt": "2026-11-29T04:23:23.967Z"
+  "modifiedTime": "2026-12-03T00:55:29.332Z",
+  "updatedAt": "2026-12-03T00:55:29.332Z"
  }
 }

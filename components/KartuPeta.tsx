@@ -18,6 +18,22 @@ export default function KartuPetaItem({ k, nama, arab }: { k: KartuPeta; nama: s
           ) : null}
         </span>
         <span className="peta-inti">{k.inti}</span>
+        {k.sebelum || k.sesudah ? (
+          <span className="peta-hub">
+            {k.sebelum ? (
+              <span className="peta-hub-baris">
+                <span className="peta-hub-label">← {k.sebelum.nama.replace(/-/g, '\u2011')}</span>
+                <span className="peta-hub-kal">{k.sebelum.kalimat}</span>
+              </span>
+            ) : null}
+            {k.sesudah ? (
+              <span className="peta-hub-baris">
+                <span className="peta-hub-label">{k.sesudah.nama.replace(/-/g, '\u2011')} →</span>
+                <span className="peta-hub-kal">{k.sesudah.kalimat}</span>
+              </span>
+            ) : null}
+          </span>
+        ) : null}
         <span className="peta-lihat">Lihat peta ›</span>
       </span>
     </Link>
