@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { KartuPeta } from '@/lib/petaBeranda';
+import GambarZoom from './GambarZoom';
 
 const tanpaPotong = (s: string) => s.replace(/-/g, '‑');
 
@@ -46,9 +47,7 @@ export function KartuHubungan({ k, nama }: { k: KartuPeta; nama: string }) {
         {/* komposisi sama dengan blok peta: diagram besar di atas, judul + kalimat kecil di bawah */}
         {k.gambarHub ? (
           /* diagram hubungan ASLI dari naskah: isinya persis sama dengan naskah */
-          <span className="peta-gambar hub-img">
-            <img src={k.gambarHub} alt={`Hubungan ${nama} dengan surat sebelum dan sesudahnya`} loading="lazy" decoding="async" />
-          </span>
+          <GambarZoom className="peta-gambar hub-img" src={k.gambarHub} alt={`Hubungan ${nama} dengan surat sebelum dan sesudahnya`} />
         ) : (
         <span className="hub-gambar">
           {/* label di atas kotak; kalimat penghubung di samping panah (seperti diagram di naskah) */}
