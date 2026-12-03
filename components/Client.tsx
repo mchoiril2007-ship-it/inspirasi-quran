@@ -19,7 +19,19 @@ export function Tabs({ slug, ringkas = false }: { slug: string; ringkas?: boolea
       <div className="wrap">
         <div className="tabs">
           {items.map((it) => (
-            <Link key={it.href} href={it.href} aria-current={p === it.href ? 'page' : undefined} scroll={false}>
+            <Link
+              key={it.href}
+              href={it.href}
+              aria-current={p === it.href ? 'page' : undefined}
+              scroll={false}
+              onClick={() => {
+                // Ketuk tab Dengarkan = langsung putar (dibuka lewat tautan langsung tetap diam)
+                if (it.href.endsWith('/dengarkan'))
+                  try {
+                    sessionStorage.setItem('qi-putar', slug);
+                  } catch {}
+              }}
+            >
               {it.icon}
               {it.label}
             </Link>

@@ -11,6 +11,18 @@ export default function AudioPlayer({ src, title, arabic, duration, chapters: ra
 
   // Siapkan audio surat ini bila belum ada yang diputar (tanpa memutar otomatis)
   useEffect(() => {
+    let putar = false;
+    try {
+      putar = sessionStorage.getItem('qi-putar') === slug;
+      sessionStorage.removeItem('qi-putar');
+    } catch {}
+    // Datang dari ketukan tab "Dengarkan": langsung putar
+    if (putar) {
+      if (ctx.track?.slug === slug) {
+        if (!ctx.playing) ctx.toggle();
+      } else ctx.load(track, true);
+      return;
+    }
     if (!ctx.track) ctx.load(track);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
