@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { docxToRawBlocks } from './sync/docx.mjs';
 import { parseNaskah } from './sync/parse.mjs';
-import { findSurah } from '../lib/match.mjs';
+import { findSurah, findSurahInTag } from '../lib/match.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [file, fileId, fileName, modifiedTime] = process.argv.slice(2);
@@ -16,7 +16,8 @@ if (!file || !fileId || !fileName || !modifiedTime) {
   process.exit(1);
 }
 const base = fileName.replace(/\.[a-z]+$/i, '');
-const s = findSurah(base, { strict: false });
+// sama dengan sinkron: nama biasa, lalu penulisan menyambung per kata ("AshShaff", "AlKahfi")
+const s = findSurah(base, { strict: false }) || base.split(/[\s_\-.]+/).map((w) => (/^(inspirasi|quran|surat|surah|tafsir)$/i.test(w) ? null : findSurahInTag(w))).find(Boolean) || null;
 if (!s) throw new Error('Nama file tidak cocok dengan surat mana pun: ' + fileName);
 const raw = await docxToRawBlocks(fs.readFileSync(file));
 const doc = parseNaskah(raw, { fileName, surah: s });

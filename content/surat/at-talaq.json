@@ -5,7 +5,7 @@
  "title": "Inspirasi Quran Surat At-Talaq",
  "tagline": "Ketika Hati Retak, Takwa Tetap Menjaga",
  "meta": "Surat ke-65 • 12 ayat • Turun di Madinah",
- "author": "@quran.insp",
+ "author": "M. Choiril Alam • @quran.insp",
  "description": "Malam itu rumah terasa sunyi setelah suara yang tadi meninggi. Dua orang yang sudah bertahun-tahun satu atap duduk di ruangan yang berbeda. Salah satunya…",
  "blocks": [
   {
@@ -92,44 +92,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Dua bagian surat At-Talaq",
-   "width": 600,
-   "height": 471,
-   "src": "/img/surat/at-talaq/gambar-1-6fe758b9c5.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini terbagi dua."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Bagian pertama, ayat 1 sampai 7 (bingkai hijau), berisi aturan saat suami-istri berpisah: waktu talak, masa tunggu, tempat tinggal, nafkah, dan anak."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Bagian kedua, ayat 8 sampai 12 (bingkai oranye), mengangkat pandangan kita dari urusan rumah ke sejarah negeri-negeri, ke Rasul yang membawa cahaya, lalu ke tujuh langit."
-  },
-  {
-   "type": "p",
-   "text": "Label oranye bertuliskan \"takwa\" menandai ayat yang menyebut takwa."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Di ayat 1 dan ayat 10, takwa berupa perintah: bertakwalah. Di ayat 2, 4, dan 5, takwa selalu diikuti janji: jalan keluar, rezeki, kemudahan, dan penghapusan kesalahan."
-  },
-  {
-   "type": "li",
-   "n": 4,
-   "text": "Garis putus-putus di kanan menghubungkan ayat yang saling menjawab. Ayat 1 berkata \"kamu tidak tahu\", dan ayat 12 menutup dengan \"agar kamu tahu\" bahwa ilmu Allah meliputi segala sesuatu."
-  },
-  {
-   "type": "li",
-   "n": 5,
-   "text": "Kata \"keluar\" juga muncul di ayat 1, 2, dan 11, yang akan kita bahas saat membedah ayatnya."
+   "text": "Inti surat ini: bahkan saat hubungan paling retak, tetaplah bertakwa; Allah menjanjikan jalan keluar bagi yang menjaganya."
   },
   {
    "type": "h3",
@@ -137,8 +101,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat At-Talaq",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/at-talaq/gambar-1-220ddeabd1.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, At-Taghabun, menutup dengan peringatan bahwa di antara pasangan dan anak ada yang bisa menjadi \"musuh\", lalu mengajak memaafkan dan bertakwa semampunya (QS. At-Taghabun: 14-16). At-Talaq melanjutkan ke keadaan ketika perselisihan itu sampai pada perpisahan. Surat sesudahnya, At-Tahrim, dibuka dengan sapaan yang sama, \"Wahai Nabi\", lalu membahas gesekan di dalam rumah tangga Nabi sendiri."
+   "text": "At-Taghabun membahas keluarga dari sisi hati, yaitu waspada sekaligus memaafkan, lalu At-Talaq masuk ke aturan keluarga ketika hubungan suami-istri sampai pada perpisahan."
+  },
+  {
+   "type": "p",
+   "text": "At-Talaq membahas rumah tangga yang sampai pada perpisahan, lalu At-Tahrim membahas gesekan di dalam rumah tangga Nabi sendiri; keduanya dibuka dengan \"Wahai Nabi\"."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat At-Talaq",
+   "width": 420,
+   "height": 726,
+   "src": "/img/surat/at-talaq/gambar-2-bab074305e.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terbagi dua bagian."
+  },
+  {
+   "type": "p",
+   "text": "A (ayat 1-7): aturan saat suami-istri berpisah, yaitu waktu talak, masa tunggu, tempat tinggal, nafkah, dan hak anak. Di sela aturan itu, takwa diperintahkan di ayat 1, lalu diikuti janji di ayat 2, 4, dan 5: jalan keluar, rezeki, kemudahan, dan kesalahan yang dihapus."
+  },
+  {
+   "type": "p",
+   "text": "B (ayat 8-12): pandangan diangkat dari urusan rumah ke sejarah negeri-negeri yang mengabaikan perintah, ke Rasul yang membawa dari gelap ke cahaya, lalu ke tujuh langit."
+  },
+  {
+   "type": "p",
+   "text": "Garis di sisi kanan menghubungkan kedua bagian: ayat 1 berkata \"kamu tidak tahu\", dan ayat 12 menutup dengan \"agar kamu tahu\" bahwa ilmu Allah meliputi segala sesuatu."
   },
   {
    "type": "h2",
@@ -234,7 +237,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Allah tidak melarang berpisah, tetapi melarang berpisah dengan terburu-buru dan dengan cara mengusir."
   },
   {
@@ -340,7 +343,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Jalan keluar dijanjikan untuk orang yang tetap adil di dalam masalah, bukan untuk yang paling pintar kabur darinya."
   },
   {
@@ -494,7 +497,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Anak bukan alat tawar, uang bukan senjata, dan Allah tidak menagih melebihi yang Dia titipkan."
   },
   {
@@ -639,7 +642,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Gelap itu banyak macamnya, cahaya hanya satu arah."
   },
   {
@@ -734,7 +737,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Allah yang mengatur tujuh langit juga mengatur jam berapa sebuah talak boleh diucapkan."
   },
   {
@@ -782,14 +785,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Kita tidak tahu apa yang akan Allah adakan sesudahnya, tetapi kita tahu Siapa yang mengadakannya."
   }
  ],
  "source": {
-  "fileId": "1t1D063dQ0XY-4tn1G_jqEULLZgjQsVvX",
+  "fileId": "1UMdVYK3AzBQfw0ffm1VIYESP6VNqxJ4g",
   "fileName": "Inspirasi_Quran_At-Talaq.docx",
-  "modifiedTime": "2026-12-01T01:08:31.209Z",
-  "updatedAt": "2026-12-01T01:08:31.209Z"
+  "modifiedTime": "2026-12-03T07:21:35.713Z",
+  "updatedAt": "2026-12-03T07:21:35.713Z"
  }
 }

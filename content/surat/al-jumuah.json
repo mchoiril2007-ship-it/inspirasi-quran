@@ -99,98 +99,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "table",
-   "head": [
-    "Ayat",
-    "Isi dalam satu kalimat"
-   ],
-   "rows": [
-    [
-     "1",
-     "Seluruh isi langit dan bumi terus bertasbih, menyucikan Allah dari segala kekurangan, Raja Yang Mahasuci, Mahaperkasa, Mahabijaksana."
-    ],
-    [
-     "2",
-     "Allah mengutus seorang rasul kepada kaum yang buta huruf untuk membacakan ayat, menyucikan jiwa, dan mengajarkan Kitab serta hikmah."
-    ],
-    [
-     "3",
-     "Rasul itu juga diutus untuk generasi lain yang belum menyusul mereka."
-    ],
-    [
-     "4",
-     "Semua itu karunia Allah, yang diberikan kepada siapa yang Dia kehendaki."
-    ],
-    [
-     "5",
-     "Orang yang diberi Taurat tapi tidak menjalankannya diumpamakan keledai yang memikul kitab-kitab tebal."
-    ],
-    [
-     "6",
-     "Kepada yang mengaku paling dicintai Allah: kalau benar, harapkanlah kematian."
-    ],
-    [
-     "7",
-     "Mereka tidak akan mengharapkannya, karena tahu apa yang sudah diperbuat tangan mereka sendiri."
-    ],
-    [
-     "8",
-     "Kematian yang dihindari pasti datang, lalu semua perbuatan diberitahukan kembali."
-    ],
-    [
-     "9",
-     "Saat dipanggil untuk salat Jumat, bersegeralah mengingat Allah dan tinggalkan jual beli."
-    ],
-    [
-     "10",
-     "Selesai salat, bertebaranlah, carilah karunia Allah, dan ingatlah Allah sebanyak-banyaknya."
-    ],
-    [
-     "11",
-     "Ada yang bubar menuju dagangan dan meninggalkan Nabi yang sedang berdiri; yang di sisi Allah lebih baik, dan Allah pemberi rezeki yang terbaik."
-    ]
-   ]
-  },
-  {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Jumu'ah",
-   "width": 600,
-   "height": 461,
-   "src": "/img/surat/al-jumuah/gambar-1-2a47873293.png"
-  },
-  {
    "type": "p",
-   "text": "Dilihat secara utuh, susunan surat ini mirip cincin."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Ayat pertama dan ayat terakhir saling berhadapan. Di awal, seluruh alam digambarkan tidak pernah berhenti bertasbih."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Di akhir, ada manusia yang bubar dari dzikir, dari mengingat Allah, begitu kafilah datang."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Lapisan berikutnya juga berpasangan: ayat 2 sampai 4 berbicara tentang petunjuk yang Allah turunkan, dan ayat 9 sampai 10 tentang rezeki yang kita cari setelah salat."
-  },
-  {
-   "type": "li",
-   "n": 4,
-   "text": "Di bagian tengah, ayat 5 sampai 8, ada peringatan tentang petunjuk yang cuma dipikul tanpa dijalani, dan tentang orang yang mengaku dekat dengan Allah tapi tidak siap diuji."
-  },
-  {
-   "type": "li",
-   "n": 5,
-   "text": "Dengan susunan seperti ini, aturan salat Jumat di bagian akhir terasa seperti obat untuk penyakit yang disebut di tengah."
-  },
-  {
-   "type": "li",
-   "n": 6,
-   "text": "Setiap pekan petunjuk dibacakan lagi, lalu kita bawa pulang ke tempat kita mencari nafkah."
+   "text": "Inti surat ini: petunjuk adalah karunia terbesar, tapi baru bermanfaat kalau dijalani; hari Jumat adalah jeda untuk kembali mengingatnya."
   },
   {
    "type": "h3",
@@ -198,12 +108,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Surat sebelumnya, Ash-Shaff (surat ke-61), juga dibuka dengan tasbih seluruh alam. Ash-Shaff menegur orang beriman yang mengatakan hal-hal yang tidak mereka kerjakan (61: 2). Al-Jumu'ah lalu memberi gambarannya lewat keledai yang memikul kitab tanpa menjalankannya. Ash-Shaff juga memuat kabar gembira dari Nabi Isa tentang akan datangnya seorang rasul bernama Ahmad (61: 6), dan Al-Jumu'ah ayat 2 seperti menyambung kabar itu: Dialah yang mengutus seorang rasul kepada kaum yang buta huruf."
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Jumu'ah",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-jumuah/gambar-1-258b3c36fc.png"
   },
   {
    "type": "p",
-   "text": "Surat sesudahnya, Al-Munafiqun (surat ke-63), adalah pasangan yang biasa dibaca Nabi ﷺ bersama Al-Jumu'ah dalam salat Jumat. Al-Jumu'ah ditutup dengan kisah dagangan yang membuat orang lupa berdzikir. Menjelang akhir Al-Munafiqun, ada larangan agar harta dan anak tidak membuat kita lalai dari mengingat Allah (63: 9). Yang satu memperlihatkan kejadiannya, yang lain merumuskan pelajarannya."
+   "text": "Ash-Shaff menegur orang yang mengucapkan apa yang tidak ia kerjakan, lalu Al-Jumu'ah menegur orang yang diberi kitab tapi tidak mengamalkannya; keduanya sama-sama dibuka dengan tasbih."
+  },
+  {
+   "type": "p",
+   "text": "Al-Jumu'ah memperlihatkan celah antara ilmu dan amal, sampai orang bubar dari zikir karena dagangan, lalu Al-Munafiqun membongkar celah antara ucapan dan perbuatan, dan mengingatkan agar harta dan anak tidak melalaikan kita dari mengingat Allah."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Jumu'ah",
+   "width": 420,
+   "height": 497,
+   "src": "/img/surat/al-jumuah/gambar-2-fdd4949da2.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini tersusun seperti cincin: dua pasang bagian saling bercermin, dan peringatan utamanya ada di tengah."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': di awal, seluruh alam tidak pernah berhenti bertasbih. Di akhir, ada manusia yang bubar dari zikir begitu kafilah dagang datang."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': keduanya menyebut karunia Allah. B tentang Rasul yang diutus membacakan ayat, \"itulah karunia Allah\". B' tentang salat Jumat, lalu bertebaran \"mencari karunia Allah\" sambil banyak berzikir."
+  },
+  {
+   "type": "p",
+   "text": "C adalah pusatnya: perumpamaan keledai yang memikul kitab tanpa menjalankannya, dan orang yang mengaku dekat dengan Allah tapi takut mati. Aturan salat Jumat sesudahnya menjadi obat untuk penyakit itu."
   },
   {
    "type": "h2",
@@ -334,7 +279,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hati mulai bersih ketika ayat dibaca pelan-pelan dan kita biarkan ia bertanya kepada kita."
   },
   {
@@ -435,7 +380,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ayat ini sudah menyebut kita jauh sebelum kita lahir. Tugas kita tinggal menyusul."
   },
   {
@@ -537,7 +482,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kita tidak butuh ceramah baru. Kita butuh satu ilmu lama yang akhirnya dipakai."
   },
   {
@@ -670,7 +615,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "\"Nanti\" bukan rencana. \"Nanti\" hanya harapan bahwa waktu masih ada."
   },
   {
@@ -760,7 +705,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Allah menyuruh kita bekerja, dan Allah juga menyuruh kita berhenti."
   },
   {
@@ -846,7 +791,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ilmu yang didengar di mimbar baru terasa artinya kalau ikut sampai ke tempat kita bekerja."
   },
   {
@@ -940,7 +885,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Rezeki tidak pindah tangan hanya karena kita berhenti sebentar untuk Allah."
   },
   {
@@ -1047,7 +992,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kita tidak diminta berhenti mencari dunia. Kita diminta berhenti sebentar, supaya ingat siapa yang memberinya."
   },
   {
@@ -1057,9 +1002,9 @@
   }
  ],
  "source": {
-  "fileId": "14-tf9UQOEmX1VOQR4cCBaNcGV_pi0SUZ",
+  "fileId": "1d_cWitwaFcE_7l6sikoQXY5qA-ySTiLk",
   "fileName": "Inspirasi_Quran_Al-Jumuah.docx",
-  "modifiedTime": "2026-11-25T00:01:39.947Z",
-  "updatedAt": "2026-11-25T00:01:39.947Z"
+  "modifiedTime": "2026-12-03T07:21:27.735Z",
+  "updatedAt": "2026-12-03T07:21:27.735Z"
  }
 }

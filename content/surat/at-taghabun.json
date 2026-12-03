@@ -70,116 +70,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "table",
-   "head": [
-    "Ayat",
-    "Isi dalam satu kalimat"
-   ],
-   "rows": [
-    [
-     "1",
-     "Seluruh langit dan bumi bertasbih, dan semuanya milik Allah."
-    ],
-    [
-     "2",
-     "Manusia diciptakan lalu memilih jalan sendiri, dan pilihannya disaksikan."
-    ],
-    [
-     "3",
-     "Penciptaan punya tujuan, rupa manusia dibaguskan, dan semua kembali kepada-Nya."
-    ],
-    [
-     "4",
-     "Allah mengetahui yang dirahasiakan, yang dinyatakan, sampai isi dada."
-    ],
-    [
-     "5",
-     "Umat terdahulu sudah merasakan akibat buruk perbuatan mereka."
-    ],
-    [
-     "6",
-     "Mereka menolak rasul karena pembawanya manusia biasa, dan yang rugi hanya mereka."
-    ],
-    [
-     "7",
-     "Klaim tidak akan dibangkitkan dijawab dengan sumpah bahwa semua pasti dibangkitkan dan diberitakan."
-    ],
-    [
-     "8",
-     "Perintah beriman kepada Allah, Rasul-Nya, dan cahaya Al-Qur'an."
-    ],
-    [
-     "9",
-     "Hari Taghabun: yang beriman dan beramal saleh dihapus kesalahannya dan meraih kemenangan agung."
-    ],
-    [
-     "10",
-     "Yang kafir dan mendustakan ayat-ayat Allah menjadi penghuni neraka."
-    ],
-    [
-     "11",
-     "Musibah terjadi dengan izin Allah, dan orang beriman ditunjuki hatinya."
-    ],
-    [
-     "12",
-     "Perintah taat, dan tugas rasul hanya menyampaikan dengan jelas."
-    ],
-    [
-     "13",
-     "Tidak ada tuhan selain Allah, maka hanya kepada-Nya orang beriman bertawakal."
-    ],
-    [
-     "14",
-     "Sebagian istri dan anak bisa menjadi penghalang, maka waspadalah dan tetaplah memaafkan."
-    ],
-    [
-     "15",
-     "Harta dan anak adalah ujian, dan pahala besar ada di sisi Allah."
-    ],
-    [
-     "16",
-     "Bertakwalah semampumu, berinfaklah, dan terjaga dari kikir adalah keberuntungan."
-    ],
-    [
-     "17",
-     "Pinjaman yang baik kepada Allah dilipatgandakan dan disertai ampunan."
-    ],
-    [
-     "18",
-     "Allah mengetahui yang gaib dan yang nyata, Mahaperkasa dan Mahabijaksana."
-    ]
-   ]
-  },
-  {
-   "type": "image",
-   "alt": "Peta susunan Surat At-Taghabun",
-   "width": 600,
-   "height": 553,
-   "src": "/img/surat/at-taghabun/gambar-1-a52e7e9c5c.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini tersusun seperti cincin: bagian awal dan akhir saling memantul, dan pesan terpenting diletakkan di tengah."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Ayat 1 sampai 4 membuka dengan Allah sebagai Pemilik, Pencipta, dan Yang Maha Mengetahui, dan ayat 18 menutup dengan gema yang sama tentang pengetahuan-Nya atas yang gaib dan yang nyata."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Di dalamnya ada dua bagian yang berpasangan. Ayat 5 sampai 8 bercerita tentang kerugian umat terdahulu, dan ayat 14 sampai 17 tentang titik rawan kerugian kita sendiri: keluarga, harta, dan kikir."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Keduanya ditutup dengan perintah, yaitu berimanlah (ayat 8) dan bertakwalah, dengarlah, taatlah, berinfaklah (ayat 16)."
-  },
-  {
-   "type": "li",
-   "n": 4,
-   "text": "Pusatnya ayat 9 sampai 13: Hari Taghabun dengan kolom untung dan kolom rugi yang disejajarkan (ayat 9 dan 10), disusul cara menang sejak di dunia lewat hati yang ditunjuki saat musibah, ketaatan, dan tawakal (ayat 11 sampai 13)."
+   "text": "Inti surat ini: untung-rugi hidup baru terbukti di Hari Taghabun; jangan tertipu oleh yang paling kita sayangi dan yang paling kita takuti."
   },
   {
    "type": "h3",
@@ -187,16 +79,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Sebelumnya, Al-Munafiqun (surat 63). Hubungannya kuat secara tema, tidak sekadar urutan. Al-Munafiqun ditutup dengan peringatan agar harta dan anak-anak tidak melalaikan kita dari mengingat Allah, dan dengan perintah berinfak sebelum ajal datang (63:9-10). At-Taghabun mengambil tema yang sama lalu memperdalamnya: harta dan anak adalah ujian, sebagian keluarga bisa menahan langkah, dan infak adalah pinjaman yang dilipatgandakan (64:14-17)."
+   "type": "image",
+   "alt": "Peta struktur Surat At-Taghabun",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/at-taghabun/gambar-1-c1c3d3e687.png"
   },
   {
    "type": "p",
-   "text": "Sesudahnya, Ath-Thalaq (surat 65). At-Taghabun bicara tentang keluarga dari sisi hati, yaitu waspada sekaligus memaafkan. Ath-Thalaq lalu masuk ke hukum keluarga yang konkret ketika hubungan suami istri berada di titik tersulit. Urutannya berjalan dari prinsip hati ke aturan."
+   "text": "Al-Munafiqun ditutup dengan perintah berinfak sebelum ajal datang, lalu At-Taghabun menyebut infak sebagai pinjaman kepada Allah yang dilipatgandakan, serta harta dan anak sebagai ujian."
   },
   {
    "type": "p",
-   "text": "Kelompok surat bertasbih. At-Taghabun dibuka dengan tasbih (menyucikan Allah), seperti Al-Hadid, Al-Hasyr, Ash-Shaff, dan Al-Jumu'ah, dan merupakan yang terakhir dari kelompok surat yang dibuka dengan pengumuman bahwa seluruh alam memuji Allah."
+   "text": "At-Taghabun membahas keluarga dari sisi hati, yaitu waspada sekaligus memaafkan, lalu At-Talaq masuk ke aturan keluarga ketika hubungan suami-istri sampai pada perpisahan."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat At-Taghabun",
+   "width": 420,
+   "height": 553,
+   "src": "/img/surat/at-taghabun/gambar-2-265677f63c.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini tersusun seperti cincin: bagian awal dan akhir saling memantul, dan pesan terpentingnya ada di tengah."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': keduanya tentang Allah. Di awal, Dia Pemilik, Pencipta, dan Maha Mengetahui segala yang ada di langit dan bumi. Di akhir, gema yang sama: Dia mengetahui yang gaib dan yang nyata."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': B tentang kerugian umat terdahulu yang menolak kebenaran karena rasulnya manusia biasa, ditutup dengan perintah \"berimanlah\". B' tentang titik rawan kerugian kita sendiri, yaitu keluarga, harta, dan kikir, ditutup dengan perintah bertakwa, mendengar, taat, dan berinfak."
+  },
+  {
+   "type": "p",
+   "text": "C adalah pusatnya: Hari Taghabun, hari tampaknya untung dan rugi, dengan dua kolom yang disejajarkan (ayat 9-10), lalu cara menang sejak di dunia lewat hati yang ditunjuki saat musibah, ketaatan, dan tawakal (ayat 11-13)."
   },
   {
    "type": "h2",
@@ -243,7 +166,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "هُوَ الَّذِيْ خَلَقَكُمْ فَمِنْكُمْ كَافِرٌ وَّمِنْكُمْ مُّؤْمِنٌۗ وَاللّٰهُ بِمَا تَعْمَلُوْنَ بَصِيْرٌ ﴿٢﴾\nخَلَقَ السَّمٰوٰتِ وَالْاَرْضَ بِالْحَقِّ وَصَوَّرَكُمْ فَاَحْسَنَ صُوَرَكُمْۚ وَاِلَيْهِ الْمَصِيْرُ ﴿٣﴾\nيَعْلَمُ مَا فِى السَّمٰوٰتِ وَالْاَرْضِ وَيَعْلَمُ مَا تُسِرُّوْنَ وَمَا تُعْلِنُوْنَۗ وَاللّٰهُ عَلِيْمٌ ۢبِذَاتِ الصُّدُوْرِ ﴿٤﴾",
+   "arabic": "هُوَ الَّذِيْ خَلَقَكُمْ فَمِنْكُمْ كَافِرٌ وَّمِنْكُمْ مُّؤْمِنٌۗ وَاللّٰهُ بِمَا تَعْمَلُوْنَ بَصِيْرٌ ﴿٢﴾ خَلَقَ السَّمٰوٰتِ وَالْاَرْضَ بِالْحَقِّ وَصَوَّرَكُمْ فَاَحْسَنَ صُوَرَكُمْۚ وَاِلَيْهِ الْمَصِيْرُ ﴿٣﴾ يَعْلَمُ مَا فِى السَّمٰوٰتِ وَالْاَرْضِ وَيَعْلَمُ مَا تُسِرُّوْنَ وَمَا تُعْلِنُوْنَۗ وَاللّٰهُ عَلِيْمٌ ۢبِذَاتِ الصُّدُوْرِ ﴿٤﴾",
    "surahNumber": 64,
    "surahName": "At-Taghabun",
    "ayahs": [
@@ -319,7 +242,7 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Kalau isi hati kita hari ini dipajang tanpa filter, bagian mana yang paling ingin kita sembunyikan?"
   },
   {
@@ -329,7 +252,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Rupa kita adalah pemberian. Isi hati kita adalah pilihan. Yang diperiksa adalah pilihan."
   },
   {
@@ -343,7 +266,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اَلَمْ يَأْتِكُمْ نَبَؤُا الَّذِيْنَ كَفَرُوْا مِنْ قَبْلُ ۖفَذَاقُوْا وَبَالَ اَمْرِهِمْ وَلَهُمْ عَذَابٌ اَلِيْمٌ ﴿٥﴾\nذٰلِكَ بِاَنَّهٗ كَانَتْ تَّأْتِيْهِمْ رُسُلُهُمْ بِالْبَيِّنٰتِ فَقَالُوْٓا اَبَشَرٌ يَّهْدُوْنَنَاۖ فَكَفَرُوْا وَتَوَلَّوْا وَّاسْتَغْنَى اللّٰهُ ۗوَاللّٰهُ غَنِيٌّ حَمِيْدٌ ﴿٦﴾",
+   "arabic": "اَلَمْ يَأْتِكُمْ نَبَؤُا الَّذِيْنَ كَفَرُوْا مِنْ قَبْلُ ۖفَذَاقُوْا وَبَالَ اَمْرِهِمْ وَلَهُمْ عَذَابٌ اَلِيْمٌ ﴿٥﴾ ذٰلِكَ بِاَنَّهٗ كَانَتْ تَّأْتِيْهِمْ رُسُلُهُمْ بِالْبَيِّنٰتِ فَقَالُوْٓا اَبَشَرٌ يَّهْدُوْنَنَاۖ فَكَفَرُوْا وَتَوَلَّوْا وَّاسْتَغْنَى اللّٰهُ ۗوَاللّٰهُ غَنِيٌّ حَمِيْدٌ ﴿٦﴾",
    "surahNumber": 64,
    "surahName": "At-Taghabun",
    "ayahs": [
@@ -368,7 +291,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "زَعَمَ الَّذِيْنَ كَفَرُوْٓا اَنْ لَّنْ يُّبْعَثُوْاۗ قُلْ بَلٰى وَرَبِّيْ لَتُبْعَثُنَّ ثُمَّ لَتُنَبَّؤُنَّ بِمَا عَمِلْتُمْۗ وَذٰلِكَ عَلَى اللّٰهِ يَسِيْرٌ ﴿٧﴾\nفَاٰمِنُوْا بِاللّٰهِ وَرَسُوْلِهٖ وَالنُّوْرِ الَّذِيْٓ اَنْزَلْنَاۗ وَاللّٰهُ بِمَا تَعْمَلُوْنَ خَبِيْرٌ ﴿٨﴾",
+   "arabic": "زَعَمَ الَّذِيْنَ كَفَرُوْٓا اَنْ لَّنْ يُّبْعَثُوْاۗ قُلْ بَلٰى وَرَبِّيْ لَتُبْعَثُنَّ ثُمَّ لَتُنَبَّؤُنَّ بِمَا عَمِلْتُمْۗ وَذٰلِكَ عَلَى اللّٰهِ يَسِيْرٌ ﴿٧﴾ فَاٰمِنُوْا بِاللّٰهِ وَرَسُوْلِهٖ وَالنُّوْرِ الَّذِيْٓ اَنْزَلْنَاۗ وَاللّٰهُ بِمَا تَعْمَلُوْنَ خَبِيْرٌ ﴿٨﴾",
    "surahNumber": 64,
    "surahName": "At-Taghabun",
    "ayahs": [
@@ -397,7 +320,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "يَوْمَ يَجْمَعُكُمْ لِيَوْمِ الْجَمْعِ ذٰلِكَ يَوْمُ التَّغَابُنِۗ وَمَنْ يُّؤْمِنْۢ بِاللّٰهِ وَيَعْمَلْ صَالِحًا يُّكَفِّرْ عَنْهُ سَيِّاٰتِهٖ وَيُدْخِلْهُ جَنّٰتٍ تَجْرِيْ مِنْ تَحْتِهَا الْاَنْهٰرُ خٰلِدِيْنَ فِيْهَآ اَبَدًاۗ ذٰلِكَ الْفَوْزُ الْعَظِيْمُ ﴿٩﴾\nوَالَّذِيْنَ كَفَرُوْا وَكَذَّبُوْا بِاٰيٰتِنَآ اُولٰۤىِٕكَ اَصْحٰبُ النَّارِ خٰلِدِيْنَ فِيْهَاۗ وَبِئْسَ الْمَصِيْرُ ﴿١٠﴾",
+   "arabic": "يَوْمَ يَجْمَعُكُمْ لِيَوْمِ الْجَمْعِ ذٰلِكَ يَوْمُ التَّغَابُنِۗ وَمَنْ يُّؤْمِنْۢ بِاللّٰهِ وَيَعْمَلْ صَالِحًا يُّكَفِّرْ عَنْهُ سَيِّاٰتِهٖ وَيُدْخِلْهُ جَنّٰتٍ تَجْرِيْ مِنْ تَحْتِهَا الْاَنْهٰرُ خٰلِدِيْنَ فِيْهَآ اَبَدًاۗ ذٰلِكَ الْفَوْزُ الْعَظِيْمُ ﴿٩﴾ وَالَّذِيْنَ كَفَرُوْا وَكَذَّبُوْا بِاٰيٰتِنَآ اُولٰۤىِٕكَ اَصْحٰبُ النَّارِ خٰلِدِيْنَ فِيْهَاۗ وَبِئْسَ الْمَصِيْرُ ﴿١٠﴾",
    "surahNumber": 64,
    "surahName": "At-Taghabun",
    "ayahs": [
@@ -472,7 +395,7 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Kalau label harga yang sebenarnya dipasang hari ini pada cara kita memakai waktu luang, kita sedang untung atau sedang ketipu?"
   },
   {
@@ -482,7 +405,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Rugi terbesar bukan kehilangan sesuatu. Rugi terbesar adalah salah menilai harganya."
   },
   {
@@ -590,7 +513,7 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "“Seandainya” apa yang paling sering berputar di kepala kita tentang satu kehilangan di masa lalu?"
   },
   {
@@ -600,7 +523,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Hati yang ditunjuki berhenti menghitung ulang kerugian. Ia menyerahkan pembukuannya kepada Allah, lalu melangkah."
   },
   {
@@ -614,7 +537,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "وَاَطِيْعُوا اللّٰهَ وَاَطِيْعُوا الرَّسُوْلَۚ فَاِنْ تَوَلَّيْتُمْ فَاِنَّمَا عَلٰى رَسُوْلِنَا الْبَلٰغُ الْمُبِيْنُ ﴿١٢﴾\nاَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَۗ وَعَلَى اللّٰهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُوْنَ ﴿١٣﴾",
+   "arabic": "وَاَطِيْعُوا اللّٰهَ وَاَطِيْعُوا الرَّسُوْلَۚ فَاِنْ تَوَلَّيْتُمْ فَاِنَّمَا عَلٰى رَسُوْلِنَا الْبَلٰغُ الْمُبِيْنُ ﴿١٢﴾ اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَۗ وَعَلَى اللّٰهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُوْنَ ﴿١٣﴾",
    "surahNumber": 64,
    "surahName": "At-Taghabun",
    "ayahs": [
@@ -643,7 +566,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْٓا اِنَّ مِنْ اَزْوَاجِكُمْ وَاَوْلَادِكُمْ عَدُوًّا لَّكُمْ فَاحْذَرُوْهُمْۚ وَاِنْ تَعْفُوْا وَتَصْفَحُوْا وَتَغْفِرُوْا فَاِنَّ اللّٰهَ غَفُوْرٌ رَّحِيْمٌ ﴿١٤﴾\nاِنَّمَآ اَمْوَالُكُمْ وَاَوْلَادُكُمْ فِتْنَةٌ ۗوَاللّٰهُ عِنْدَهٗٓ اَجْرٌ عَظِيْمٌ ﴿١٥﴾",
+   "arabic": "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوْٓا اِنَّ مِنْ اَزْوَاجِكُمْ وَاَوْلَادِكُمْ عَدُوًّا لَّكُمْ فَاحْذَرُوْهُمْۚ وَاِنْ تَعْفُوْا وَتَصْفَحُوْا وَتَغْفِرُوْا فَاِنَّ اللّٰهَ غَفُوْرٌ رَّحِيْمٌ ﴿١٤﴾ اِنَّمَآ اَمْوَالُكُمْ وَاَوْلَادُكُمْ فِتْنَةٌ ۗوَاللّٰهُ عِنْدَهٗٓ اَجْرٌ عَظِيْمٌ ﴿١٥﴾",
    "surahNumber": 64,
    "surahName": "At-Taghabun",
    "ayahs": [
@@ -732,7 +655,7 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Adakah seseorang di keluarga kita yang dulu atau sekarang menahan langkah kita, dan kekecewaannya masih kita simpan?"
   },
   {
@@ -742,7 +665,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Cinta yang berlebihan dan dendam sama-sama membuat keluarga menempati pusat hati. Memaafkan mengembalikan pusat itu kepada Allah."
   },
   {
@@ -836,7 +759,7 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Ibadah apa yang kita tinggalkan total hanya karena tidak bisa mengerjakannya dengan sempurna? Dan di bagian mana dari keuangan kita angka cukup terus bergeser sehingga kita tidak pernah mulai memberi?"
   },
   {
@@ -846,7 +769,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Allah meminta seluruh kemampuan kita yang jujur, tidak lebih dan tidak kurang."
   },
   {
@@ -860,7 +783,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اِنْ تُقْرِضُوا اللّٰهَ قَرْضًا حَسَنًا يُّضٰعِفْهُ لَكُمْ وَيَغْفِرْ لَكُمْۗ وَاللّٰهُ شَكُوْرٌ حَلِيْمٌۙ ﴿١٧﴾\nعٰلِمُ الْغَيْبِ وَالشَّهَادَةِ الْعَزِيْزُ الْحَكِيْمُ ﴿١٨﴾",
+   "arabic": "اِنْ تُقْرِضُوا اللّٰهَ قَرْضًا حَسَنًا يُّضٰعِفْهُ لَكُمْ وَيَغْفِرْ لَكُمْۗ وَاللّٰهُ شَكُوْرٌ حَلِيْمٌۙ ﴿١٧﴾ عٰلِمُ الْغَيْبِ وَالشَّهَادَةِ الْعَزِيْزُ الْحَكِيْمُ ﴿١٨﴾",
    "surahNumber": 64,
    "surahName": "At-Taghabun",
    "ayahs": [
@@ -990,7 +913,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence Penutup",
+   "label": "Kalimat Kunci",
    "text": "Neraca hidup belum ditutup. Selama masih ada napas, kita masih bisa pindah ke kolom yang untung."
   },
   {
@@ -1002,9 +925,9 @@
   }
  ],
  "source": {
-  "fileId": "1m4DgVCkjDhf6vVZiQseO0lrfCz1dV3dj",
+  "fileId": "1bArOFo47cz2R2GEVcy0RemCJ1WtvN5Jh",
   "fileName": "Inspirasi_Quran_At-Taghabun.docx",
-  "modifiedTime": "2026-11-24T04:24:59.001Z",
-  "updatedAt": "2026-11-24T04:24:59.001Z"
+  "modifiedTime": "2026-12-03T07:21:32.966Z",
+  "updatedAt": "2026-12-03T07:21:32.966Z"
  }
 }

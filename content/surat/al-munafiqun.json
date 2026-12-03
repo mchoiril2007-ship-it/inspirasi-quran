@@ -93,78 +93,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "table",
-   "head": [
-    "Ayat",
-    "Isi dalam satu kalimat"
-   ],
-   "rows": [
-    [
-     "1",
-     "Orang munafik berkata “kami bersaksi engkau Rasul Allah”. Kalimatnya benar, tetapi Allah menyatakan mereka pendusta karena hati mereka tidak sejalan dengan ucapannya."
-    ],
-    [
-     "2",
-     "Mereka memakai sumpah sebagai perisai untuk melindungi diri, lalu menghalangi orang dari jalan Allah."
-    ],
-    [
-     "3",
-     "Mereka pernah menerima iman lalu menolaknya, sehingga hati mereka tertutup dan tidak lagi mengerti."
-    ],
-    [
-     "4",
-     "Penampilan dan ucapan mereka mengagumkan, tetapi bagai kayu yang disandarkan: tampak kokoh, kosong di dalam, dan selalu merasa terancam."
-    ],
-    [
-     "5",
-     "Ketika diajak meminta ampun, mereka memalingkan muka dengan sombong."
-    ],
-    [
-     "6",
-     "Dimohonkan ampun atau tidak, sama saja bagi mereka selama hati mereka menolak kembali."
-    ],
-    [
-     "7",
-     "Mereka berkata “jangan beri bantuan kepada pengikut Rasul supaya mereka bubar”. Dijawab: perbendaharaan langit dan bumi milik Allah."
-    ],
-    [
-     "8",
-     "Mereka berkata “yang kuat akan mengusir yang lemah”. Dijawab: kemuliaan milik Allah, Rasul-Nya, dan orang-orang beriman."
-    ],
-    [
-     "9",
-     "Sapaan berbalik kepada orang beriman: jangan sampai harta dan anak membuatmu lalai mengingat Allah."
-    ],
-    [
-     "10",
-     "Bersedekahlah selagi sempat. Setelah ajal datang, orang hanya bisa memohon ditunda sebentar supaya bisa bersedekah."
-    ],
-    [
-     "11",
-     "Allah tidak menunda ajal siapa pun, dan Allah Mahateliti terhadap apa yang kita kerjakan."
-    ]
-   ]
-  },
-  {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Munafiqun",
-   "width": 600,
-   "height": 488,
-   "src": "/img/surat/al-munafiqun/gambar-1-63a49e1c2a.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini bergerak dalam dua babak."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Ayat 1–8 membongkar kemunafikan: ucapan yang benar tapi hati yang berdusta, penampilan yang memukau tapi kosong, dan dua senjata mereka, yaitu tekanan ekonomi dan klaim status."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Ayat 9–11 membalik arah: peringatan bagi orang beriman agar harta dan anak tidak melalaikan, dan agar bersedekah sebelum terlambat."
+   "text": "Inti surat ini: kemunafikan adalah celah antara yang diucapkan dan yang dijalani; tutup celah itu selagi masih ada waktu."
   },
   {
    "type": "h3",
@@ -172,8 +102,52 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Munafiqun",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-munafiqun/gambar-1-779795dcda.png"
+  },
+  {
    "type": "p",
-   "text": "Surat ini berpasangan dengan Al-Jumu'ah, surat sebelumnya, yang juga bicara tentang harta yang menarik orang dari mengingat Allah. Surat sesudahnya, At-Taghabun, melanjutkan tema harta, anak, dan kerugian yang sesungguhnya."
+   "text": "Al-Jumu'ah memperlihatkan celah antara ilmu dan amal, sampai orang bubar dari zikir karena dagangan, lalu Al-Munafiqun membongkar celah antara ucapan dan perbuatan, dan mengingatkan agar harta dan anak tidak melalaikan kita dari mengingat Allah."
+  },
+  {
+   "type": "p",
+   "text": "Al-Munafiqun ditutup dengan perintah berinfak sebelum ajal datang, lalu At-Taghabun menyebut infak sebagai pinjaman kepada Allah yang dilipatgandakan, serta harta dan anak sebagai ujian."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Munafiqun",
+   "width": 420,
+   "height": 759,
+   "src": "/img/surat/al-munafiqun/gambar-2-20e458db58.png"
+  },
+  {
+   "type": "li",
+   "n": 1,
+   "text": "Surat ini bergerak dalam dua babak: ayat 1-8 membongkar orang munafik, ayat 9-11 berpesan kepada kita, orang beriman."
+  },
+  {
+   "type": "p",
+   "text": "A: wajah orang munafik. Kalimatnya benar tapi pengucapnya dusta, sumpah dijadikan perisai, hatinya dikunci, dan penampilannya memukau tapi seperti kayu yang tersandar. Saat diajak agar Rasulullah memohonkan ampun untuk mereka, mereka membuang muka, sehingga dimohonkan ampun atau tidak, Allah tidak akan mengampuni mereka."
+  },
+  {
+   "type": "p",
+   "text": "B adalah pusatnya: dua senjata orang munafik dan dua jawaban Allah. Mereka berkata \"jangan beri nafkah kepada orang-orang di sekitar Rasulullah\" supaya mereka bubar, padahal perbendaharaan langit dan bumi milik Allah. Mereka berkata \"kalau kita kembali ke Madinah, yang mulia akan mengusir yang hina\", padahal kemuliaan milik Allah, Rasul-Nya, dan orang beriman."
+  },
+  {
+   "type": "p",
+   "text": "C: untuk orang beriman. Jangan sampai harta dan anak melalaikan dari mengingat Allah, dan bersedekahlah sebelum ajal datang."
+  },
+  {
+   "type": "p",
+   "text": "Garis di sisi kanan menghubungkan B dan C: orang munafik berkata \"jangan beri nafkah\", orang beriman diajak \"berinfaklah\"."
   },
   {
    "type": "h2",
@@ -280,7 +254,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Kalimat yang benar belum tentu jujur. Jujur adalah ketika lisan dan hati mengatakan hal yang sama."
   },
   {
@@ -430,7 +404,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Kayu tersandar terlihat kokoh sampai sandarannya ditarik. Iman yang hidup tidak butuh sandaran, karena ia berakar."
   },
   {
@@ -603,7 +577,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Kita bukan pemilik rezeki, hanya penyalurnya. Menahan pemberian tidak menghentikan rezeki, hanya menghentikan kebaikan kita."
   },
   {
@@ -717,7 +691,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Kesibukan yang dibiarkan menggeser Allah belum tentu kemunafikan, tapi di jalan itulah kekosongan mulai tumbuh."
   },
   {
@@ -836,7 +810,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Hari ini adalah \"waktu sebentar lagi\" yang dimohonkan orang yang sudah terlambat. Jangan sia-siakan hadiah yang tidak ia dapatkan."
   },
   {
@@ -955,7 +929,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence Penutup",
+   "label": "Kalimat Kunci",
    "text": "Al-Munafiqun dibuka dengan lisan yang bersaksi palsu, dan ditutup dengan lisan yang menyesal terlambat. Di antara keduanya, ada kita, yang masih punya waktu untuk membuat lisan dan hati mengatakan hal yang sama."
   },
   {
@@ -967,9 +941,9 @@
   }
  ],
  "source": {
-  "fileId": "10rkF8gfez-xvLrdd8CBGowQnHb_p2h39",
+  "fileId": "1FwJBt1zSt3mKr3uhNWIlVKtHKL8gFqzP",
   "fileName": "Inspirasi_Quran_Al-Munafiqun.docx",
-  "modifiedTime": "2026-11-23T14:30:22.591Z",
-  "updatedAt": "2026-11-23T14:30:22.591Z"
+  "modifiedTime": "2026-12-03T07:21:30.492Z",
+  "updatedAt": "2026-12-03T07:21:30.492Z"
  }
 }
