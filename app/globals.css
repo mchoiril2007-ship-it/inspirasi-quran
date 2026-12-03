@@ -1648,3 +1648,27 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 /* Tautan "Lihat semua peta" di kepala bagian Peta Surat */
 .blok-semua { display: inline-block; margin-top: 12px; font-size: 16px; font-weight: 600; color: var(--label-biru); text-decoration: none; }
 .blok-semua:hover { text-decoration: underline; }
+
+/* Cari & saring juz di atas deretan Peta Surat / Peta Hubungan */
+.peta-item { display: contents; }
+.peta-item[hidden] { display: none; }
+.peta-saring { width: 100%; max-width: 640px; box-sizing: border-box; padding: 22px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.peta-cari { width: 100%; display: flex; align-items: center; gap: 8px; background: var(--blok-putih-bg, #fff); border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; height: 46px; color: var(--blok-teks-2); box-sizing: border-box; }
+.blok-putih .peta-cari { background: #F5F5F7; }
+.peta-cari input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--blok-teks); }
+.peta-saring-baris { width: 100%; display: flex; gap: 10px; }
+.peta-saring-baris .peta-cari { flex: 1; width: auto; min-width: 0; }
+.peta-juz { position: relative; flex: none; display: flex; align-items: center; }
+.peta-juz select { appearance: none; -webkit-appearance: none; height: 46px; border: 1px solid #13306E; background: #13306E; color: #fff; border-radius: 999px; padding: 0 36px 0 16px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.peta-juz svg { position: absolute; right: 14px; color: #fff; pointer-events: none; }
+.peta-kosong { margin: 4px 0 0; font-size: 15px; color: var(--blok-teks-2); }
+.blok-peta .peta-saring + .peta-rel { padding-top: 22px; }
+
+/* Surat Pilihan bertema */
+.tema-kartu { padding: 26px 24px; gap: 10px; background: #F5F5F7; box-shadow: none; }
+.tema-judul { font-size: 24px; font-weight: 700; letter-spacing: -0.015em; color: var(--blok-teks); }
+.tema-ket { font-size: 16px; line-height: 1.45; color: var(--blok-teks-2); }
+.tema-daftar { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.tema-surat { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; background: #fff; color: var(--blok-teks); font-size: 17px; font-weight: 600; text-decoration: none; }
+.tema-surat:hover { text-decoration: none; background: #EEF2FA; }
+.tema-arab { font-family: var(--arabic); font-size: 21px; font-weight: 400; color: var(--label-biru); }

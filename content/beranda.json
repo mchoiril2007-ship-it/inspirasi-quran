@@ -14,5 +14,43 @@
  "pilihan": {
   "slug": "al-fatihah",
   "tema": ""
- }
+ },
+ "tematik": [
+  {
+   "judul": "Saat hati cemas",
+   "keterangan": "Untuk yang sedang merasa berat dan butuh tenang.",
+   "surat": [
+    "asy-syarh",
+    "an-nas",
+    "al-falaq"
+   ]
+  },
+  {
+   "judul": "Saat sibuk mengejar dunia",
+   "keterangan": "Pengingat bahwa waktu terus berjalan, dan apa yang sebenarnya kita kejar.",
+   "surat": [
+    "at-takasur",
+    "al-asr",
+    "al-jumuah"
+   ]
+  },
+  {
+   "judul": "Saat rumah tangga diuji",
+   "keterangan": "Petunjuk ketika hubungan terdekat sedang retak.",
+   "surat": [
+    "at-talaq",
+    "at-tahrim",
+    "al-mujadilah"
+   ]
+  },
+  {
+   "judul": "Mulai dari sini",
+   "keterangan": "Surat-surat yang kita baca setiap hari.",
+   "surat": [
+    "al-fatihah",
+    "al-ikhlas",
+    "al-kafirun"
+   ]
+  }
+ ]
 }

@@ -3,14 +3,24 @@ import Link from 'next/link';
 import { TombolGulir, TombolLink } from './BerandaTombol';
 import SorotGeser from './SorotGeser';
 import PetaGeser from './PetaGeser';
+import { juzOf } from '@/lib/juz';
 import KartuPetaItem, { KartuHubungan } from './KartuPeta';
 import type { KartuPeta } from '@/lib/petaBeranda';
+import berandaBawaan from '@/content/beranda.json';
+
+// kunci pencarian kartu peta: nama latin tanpa tanda baca, nama tanpa "al-", nomor, nama Arab
+const cariKey = (nama: string, arab: string | undefined, nomor: number) => {
+  const r = nama.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return [r, r.replace(/^(al|an|as|asy|at|az|ad|ar)/, ''), String(nomor), arab || ''].join(' ');
+};
 
 export type SuratBlok = { slug: string; number: number; juz: number; name: string; arabic: string; tagline: string; hasVideo: boolean; addedAt: string };
 
 /** Blok berwarna di halaman depan (pola apple.com): pembuka, Peta Surat, sorotan juz, surat pilihan. */
-export default function BerandaBlok({ items, b, atas, peta = [] }: { items: SuratBlok[]; b: Beranda; atas?: React.ReactNode; peta?: KartuPeta[] }) {
+export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { items: SuratBlok[]; b: Beranda; atas?: React.ReactNode; peta?: KartuPeta[]; daftar?: React.ReactNode }) {
   const s = b.sorotan;
+  const tematik = ((berandaBawaan as any).tematik || []).filter((t: any) => t.surat.some((x: string) => items.some((i) => i.slug === x))) as { judul: string; keterangan: string; surat: string[] }[];
+  const petaJuz = [...new Set(peta.map((k) => juzOf(k.number)))].sort((x, y) => x - y);
   const dalamJuz = s.juz ? items.filter((i) => i.juz === s.juz) : items;
   const manual = s.daftarSurat
     .split(',')
@@ -38,21 +48,16 @@ export default function BerandaBlok({ items, b, atas, peta = [] }: { items: Sura
             Quran Inspiration
           </h1>
           <p className="blok-kalimat">Untuk hati yang rindu memahami.</p>
-          <div className="blok-tombol">
-            <TombolGulir className="kapsul kapsul-isi">Mulai Memahami</TombolGulir>
-            {tonton ? (
-              <TombolLink href={`/surat/${tonton.slug}/tonton`} className="kapsul kapsul-garis">
-                Tonton
-              </TombolLink>
-            ) : null}
-          </div>
         </div>
         <div className="blok-visual blok-arab-besar" lang="ar" aria-hidden="true">
           القرآن
         </div>
       </section>
 
-      {/* 2. PETA SURAT: kartu peta dari naskah format baru */}
+      {/* 1b. DAFTAR SURAT (cari + pilih juz): inti web, tepat di bawah pembuka */}
+      {daftar}
+
+      {/* 2. PETA SURAT: kartu peta dari naskah format baru (bisa dicari & disaring per juz) */}
       {peta.length ? (
         <section className="blok blok-abu blok-peta" aria-labelledby="blok-peta">
           <div className="blok-isi">
@@ -65,10 +70,14 @@ export default function BerandaBlok({ items, b, atas, peta = [] }: { items: Sura
               Lihat semua peta ›
             </Link>
           </div>
-          <PetaGeser>
+          <PetaGeser juzList={petaJuz}>
             {peta.map((k) => {
               const s = items.find((i) => i.slug === k.slug);
-              return <KartuPetaItem key={k.slug} k={k} nama={s?.name || k.slug} arab={s?.arabic} />;
+              return (
+                <div key={k.slug} className="peta-item" data-cari={cariKey(s?.name || k.slug, s?.arabic, k.number)} data-nomor={k.number} data-juz={juzOf(k.number)}>
+                  <KartuPetaItem k={k} nama={s?.name || k.slug} arab={s?.arabic} />
+                </div>
+              );
             })}
           </PetaGeser>
         </section>
@@ -83,81 +92,49 @@ export default function BerandaBlok({ items, b, atas, peta = [] }: { items: Sura
             </h2>
             <p className="blok-kalimat">Al-Qur&apos;an tidak tersusun acak. Setiap surat tersambung dengan surat sebelum dan sesudahnya.</p>
           </div>
-          <PetaGeser>
+          <PetaGeser juzList={petaJuz}>
             {peta.map((k) => {
               const s = items.find((i) => i.slug === k.slug);
-              return <KartuHubungan key={k.slug} k={k} nama={s?.name || k.slug} />;
+              return (
+                <div key={k.slug} className="peta-item" data-cari={cariKey(s?.name || k.slug, s?.arabic, k.number)} data-nomor={k.number} data-juz={juzOf(k.number)}>
+                  <KartuHubungan k={k} nama={s?.name || k.slug} />
+                </div>
+              );
             })}
           </PetaGeser>
         </section>
       ) : null}
-      {/* 3. SOROTAN: pengumuman aktif, atau surat terbaru otomatis */}
-      {s.aktif || !terbaru ? (
-        <SorotGeser>
-        <section className="blok blok-navy" aria-labelledby="blok-sorotan">
-          <div className="blok-isi">
-            {s.label ? <span className="blok-label">{s.label}</span> : null}
-            <h2 id="blok-sorotan" className="blok-judul">
-              {s.judul}
-            </h2>
-            <p className="blok-kalimat">{kalimat}</p>
-            <div className="blok-tombol">
-              <TombolGulir juz={s.juz || null} className="kapsul kapsul-isi2">
-                {s.tombolSelengkapnya}
-              </TombolGulir>
-              {dengarkan ? (
-                <TombolLink href={`/surat/${dengarkan.slug}/dengarkan`} className="kapsul kapsul-garis2">
-                  {s.tombolDengarkan}
-                </TombolLink>
-              ) : null}
-            </div>
-          </div>
-          <ul className="blok-latin" aria-label="Surat yang disorot">
-            {sorot.map((i) => (
-              <li key={i.slug}>
-                <Link href={`/surat/${i.slug}`} className="blok-latin-link">
-                  <span className="blok-latin-nama">{i.name.replace(/-/g, '\u2011')}</span>
-                  <span className="blok-latin-arab" lang="ar" aria-hidden="true">
-                    {i.arabic}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-          {slideBaru.map((t) => (
-            <SlideBaru key={t.slug} t={t} id={`blok-baru-${t.slug}`} />
-          ))}
-        </SorotGeser>
-      ) : (
-        <SorotGeser>
-          {(slideBaru.length ? slideBaru : [terbaru]).map((t, i) => (
-            <SlideBaru key={t.slug} t={t} id={i ? `blok-baru-${t.slug}` : 'blok-sorotan'} />
-          ))}
-        </SorotGeser>
-      )}
+      {/* Blok sorotan juz & surat terbaru dihapus atas permintaan pemilik: sudah tercakup di daftar "Surat tersedia" (pilihan juz + penanda BARU). */}
 
-      {/* 4. SURAT PILIHAN */}
-      {pilih ? (
-        <section className="blok blok-putih" aria-labelledby="blok-pilihan">
+      {/* 4. SURAT PILIHAN: kurasi bertema (isi di content/beranda.json → tematik) */}
+      {tematik.length ? (
+        <section className="blok blok-putih blok-peta" aria-labelledby="blok-pilihan">
           <div className="blok-isi">
             <span className="blok-label blok-label-biru">SURAT PILIHAN</span>
             <h2 id="blok-pilihan" className="blok-judul">
-              {pilih.name.replace(/-/g, '‑')}
+              Mulai dari yang kamu rasakan.
             </h2>
-            {tema ? <p className="blok-kalimat">{tema}</p> : null}
-            <div className="blok-tombol">
-              <TombolLink href={`/surat/${pilih.slug}/baca`} className="kapsul kapsul-isi">
-                Baca
-              </TombolLink>
-              <TombolLink href={`/surat/${pilih.slug}/dengarkan`} className="kapsul kapsul-garis">
-                Dengarkan
-              </TombolLink>
-            </div>
+            <p className="blok-kalimat">Pilih tema yang paling dekat dengan keadaanmu hari ini.</p>
           </div>
-          <div className="blok-visual blok-arab-grad" lang="ar" aria-hidden="true">
-            {pilih.arabic}
-          </div>
+          <PetaGeser>
+            {tematik.map((t) => (
+              <div key={t.judul} className="peta-kartu tema-kartu">
+                <span className="tema-judul">{t.judul}</span>
+                <span className="tema-ket">{t.keterangan}</span>
+                <span className="tema-daftar">
+                  {t.surat.map((sl) => {
+                    const it = items.find((i) => i.slug === sl);
+                    return it ? (
+                      <Link key={sl} href={`/surat/${sl}`} className="tema-surat">
+                        <span>{it.name.replace(/-/g, '\u2011')}</span>
+                        <span className="tema-arab" lang="ar" aria-hidden="true">{it.arabic}</span>
+                      </Link>
+                    ) : null;
+                  })}
+                </span>
+              </div>
+            ))}
+          </PetaGeser>
         </section>
       ) : null}
 
