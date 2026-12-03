@@ -61,30 +61,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat An-Nazi'at",
-   "width": 285,
-   "height": 329,
-   "src": "/img/pratinjau/an-naziat/gambar-1-b98d6b6d77.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini tersusun seperti cermin: kotak terang di atas dan di bawah bicara tentang hari yang akan datang, sedangkan dua kotak gelap di tengah bicara tentang masa lalu dan masa kini."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Baca dari atas ke bawah, dan dua kotak tengah dari kiri ke kanan. Garis lengkung kiri memasangkan kotak paling atas (ayat 1-9) dengan kotak ayat 34-41; garis kanan memasangkan kotak ayat 10-14 dengan kotak paling bawah (ayat 42-46)."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Panah di tengah menyandingkan kerajaan Fir'aun dengan ciptaan Allah, supaya kekuasaan manusia terbesar terlihat kecil."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Pesannya: belajar dari masa lalu, lihat masa kini, lalu bersiap untuk masa depan."
+   "text": "Inti surat ini: hari pembalasan pasti datang, dan Allah membuktikannya dengan dua hal, yaitu kisah Fir'aun di masa lalu serta langit dan bumi di masa kini."
   },
   {
    "type": "h3",
@@ -94,13 +72,45 @@
   {
    "type": "image",
    "alt": "Peta struktur Surat An-Nazi'at",
-   "width": 380,
-   "height": 198,
-   "src": "/img/pratinjau/an-naziat/gambar-2-9209c524c0.png"
+   "width": 400,
+   "height": 209,
+   "src": "/img/pratinjau/an-naziat/gambar-1-53f7d7f5ca.png"
   },
   {
    "type": "p",
-   "text": "Surat sebelumnya, An-Naba', ditutup dengan orang kafir yang berharap dirinya dulu hanya tanah (ayat 40), lalu An-Nazi'at dibuka dengan malaikat yang mencabut nyawa (ayat 1). An-Nazi'at sendiri ditutup dengan Nabi ﷺ sebagai pemberi peringatan bagi orang yang takut (ayat 45), dan Surat 'Abasa sesudahnya langsung menghadirkan seorang lelaki buta yang datang bersegera dengan rasa takut itu (ayat 8-9)."
+   "text": "An-Naba' berakhir dengan hari manusia melihat hasil tangannya, lalu An-Nazi'at menyebut hari manusia teringat semua usahanya."
+  },
+  {
+   "type": "p",
+   "text": "An-Nazi'at berakhir dengan peringatan bagi orang yang takut, lalu 'Abasa menghadirkan orang yang takut itu."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat An-Nazi'at",
+   "width": 420,
+   "height": 484,
+   "src": "/img/pratinjau/an-naziat/gambar-2-a04b017531.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak dari masa depan, mundur ke masa lalu dan masa kini, lalu kembali ke masa depan. Huruf yang sama menandai pasangan."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A menegaskan hari itu pasti datang, dengan guncangan dan hati yang gemetar. A' menjelaskan apa hari itu: malapetaka terbesar, saat manusia teringat semua usahanya dan berakhir di salah satu dari dua jalan."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': dua pertanyaan orang yang meragukan hari itu. B bertanya \"masa kami dikembalikan?\", dijawab cukup satu teriakan. B' bertanya \"kapan kiamat?\", dijawab waktunya hanya Allah yang tahu, dan saat datang, hidup terasa hanya satu sore."
+  },
+  {
+   "type": "p",
+   "text": "C dan C' di tengah: dua bukti yang berdampingan, Fir'aun yang akhirnya tenggelam, serta langit dan bumi yang jauh lebih besar daripada kerajaannya."
   },
   {
    "type": "h2",
@@ -295,7 +305,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kepulangan itu pasti. Yang bisa kita pilih hanyalah pulang dengan bekal atau dengan tangan kosong."
   },
   {
@@ -457,7 +467,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kalau kepada Fir'aun saja Allah mengajarkan kalimat yang lembut, kita punya alasan yang kuat untuk mencobanya kepada orang terdekat."
   },
   {
@@ -641,8 +651,8 @@
   },
   {
    "type": "callout",
-   "variant": "reflection",
-   "label": "",
+   "variant": "golden",
+   "label": "Kalimat Kunci",
    "text": "Yang sanggup membangun langit tidak akan kesulitan mengembalikan kita. Yang perlu kita pikirkan hanyalah: sudah siapkah kita dikembalikan?"
   },
   {
@@ -805,7 +815,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hari itu kita akan mengingat semuanya. Hari ini kita masih bisa memilih apa yang layak untuk diingat."
   },
   {
@@ -966,7 +976,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Orang yang bisa berkata \"tidak\" kepada dirinya sendiri sedang berjalan pulang ke rumah yang sebenarnya."
   },
   {
@@ -1117,7 +1127,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hidup terasa panjang hanya ketika kita sedang menjalaninya. Dari hari itu, ia hanya satu sore."
   },
   {
@@ -1162,14 +1172,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Satu sore di dunia, satu rumah untuk selamanya. Jalan pulangnya kita pilih mulai hari ini."
   }
  ],
  "source": {
-  "fileId": "1bLYscAOVQbpuseKX8z06kMBtgM054iEZ",
+  "fileId": "1am3kNUnzinvOF0WTAUuKLrERWpux5Yoh",
   "fileName": "Inspirasi_Quran_An-Naziat.docx",
-  "modifiedTime": "2026-12-02T11:37:13.783Z",
-  "updatedAt": "2026-12-02T11:37:13.783Z"
+  "modifiedTime": "2026-12-02T23:40:17.659Z",
+  "updatedAt": "2026-12-02T23:40:17.659Z"
  }
 }
