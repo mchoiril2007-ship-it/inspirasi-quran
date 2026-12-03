@@ -69,25 +69,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-'Alaq",
-   "width": 345,
-   "height": 382,
-   "src": "/img/surat/al-alaq/gambar-1-b1167a74c9.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini tersusun dari empat bagian yang mengalir dari atas ke bawah."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Kotak paling atas (ayat 1-5) berisi perintah membaca dan nikmat ilmu, kotak kedua (ayat 6-8) menunjukkan akar masalahnya, dan kotak ketiga (ayat 9-18) memberi contoh nyata dari akar masalah itu."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Kotak paling bawah (ayat 19) adalah jawabannya. Garis lengkung di sebelah kanan menghubungkan kotak pertama dan terakhir: surat yang dibuka dengan perintah membaca, yang dalam shalat kita lakukan sambil berdiri, ditutup dengan perintah bersujud di lantai."
+   "text": "Inti surat ini: manusia jatuh saat merasa tidak butuh; jalan pulangnya adalah membaca dengan nama Allah, lalu bersujud mendekat kepada-Nya."
   },
   {
    "type": "h3",
@@ -98,12 +81,44 @@
    "type": "image",
    "alt": "Peta struktur Surat Al-'Alaq",
    "width": 400,
-   "height": 175,
-   "src": "/img/surat/al-alaq/gambar-2-ef3d59bd1f.png"
+   "height": 209,
+   "src": "/img/surat/al-alaq/gambar-1-dd0d6b78e4.png"
   },
   {
    "type": "p",
-   "text": "Surat sebelumnya, At-Tin, menyebut manusia diciptakan dalam bentuk terbaik tapi bisa jatuh ke tempat paling rendah; Al-'Alaq memperlihatkan sebab jatuhnya, yaitu merasa tidak butuh, lengkap dengan contoh orangnya. Surat sesudahnya, Al-Qadr, bercerita tentang malam mulia saat Al-Qur'an mulai diturunkan, malam ketika ayat-ayat pertama Al-'Alaq ini turun."
+   "text": "At-Tin menyebut manusia diciptakan dalam bentuk terbaik, lalu Al-'Alaq menyebut asalnya dari segumpal darah."
+  },
+  {
+   "type": "p",
+   "text": "Al-'Alaq dibuka dengan perintah membaca, lalu Al-Qadr menceritakan malam ketika bacaan itu mulai diturunkan."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-'Alaq",
+   "width": 420,
+   "height": 440,
+   "src": "/img/surat/al-alaq/gambar-2-f82ada07af.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini mengalir dalam empat bagian, dan bagian pertama berpasangan dengan bagian terakhir."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A memerintahkan membaca dengan nama Tuhan yang mencipta dan mengajar. A' memerintahkan sujud dan mendekat kepada Allah. Surat yang dibuka dengan membaca, yang dalam salat kita lakukan sambil berdiri, ditutup dengan bersujud."
+  },
+  {
+   "type": "p",
+   "text": "B: akar masalahnya. Manusia melampaui batas saat merasa tidak butuh, padahal semua kembali kepada Allah."
+  },
+  {
+   "type": "p",
+   "text": "C: contohnya. Orang yang melarang seorang hamba salat, padahal Allah melihat semuanya."
   },
   {
    "type": "h2",
@@ -118,7 +133,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِيْ خَلَقَۚ ﴿١﴾\nخَلَقَ الْاِنْسَانَ مِنْ عَلَقٍۚ ﴿٢﴾",
+   "arabic": "اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِيْ خَلَقَۚ ﴿١﴾ خَلَقَ الْاِنْسَانَ مِنْ عَلَقٍۚ ﴿٢﴾",
    "surahNumber": 96,
    "surahName": "Al-'Alaq",
    "ayahs": [
@@ -190,13 +205,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Kita",
+   "label": "",
    "text": "Hal baik apa yang selama ini kita tunda hanya karena malu terlihat belum bisa?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Allah tidak menunggu kita bisa. Dia meminta kita mulai, lalu Dia yang mengajari."
   },
   {
@@ -213,7 +228,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اِقْرَأْ وَرَبُّكَ الْاَكْرَمُۙ ﴿٣﴾\nالَّذِيْ عَلَّمَ بِالْقَلَمِۙ ﴿٤﴾\nعَلَّمَ الْاِنْسَانَ مَا لَمْ يَعْلَمْۗ ﴿٥﴾",
+   "arabic": "اِقْرَأْ وَرَبُّكَ الْاَكْرَمُۙ ﴿٣﴾ الَّذِيْ عَلَّمَ بِالْقَلَمِۙ ﴿٤﴾ عَلَّمَ الْاِنْسَانَ مَا لَمْ يَعْلَمْۗ ﴿٥﴾",
    "surahNumber": 96,
    "surahName": "Al-'Alaq",
    "ayahs": [
@@ -282,13 +297,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Kita",
+   "label": "",
    "text": "Peran baru apa yang sedang membuat kita merasa tidak tahu apa-apa, dan sudahkah kita meminta Allah mengajarkannya?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Semua yang kita kuasai hari ini pernah berada di daftar \"belum tahu\"."
   },
   {
@@ -305,7 +320,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "كَلَّآ اِنَّ الْاِنْسَانَ لَيَطْغٰىٓ ۙ ﴿٦﴾\nاَنْ رَّاٰهُ اسْتَغْنٰىۗ ﴿٧﴾",
+   "arabic": "كَلَّآ اِنَّ الْاِنْسَانَ لَيَطْغٰىٓ ۙ ﴿٦﴾ اَنْ رَّاٰهُ اسْتَغْنٰىۗ ﴿٧﴾",
    "surahNumber": 96,
    "surahName": "Al-'Alaq",
    "ayahs": [
@@ -373,13 +388,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Kita",
+   "label": "",
    "text": "Kapan terakhir kali kita berdoa dengan sungguh-sungguh justru saat hidup sedang baik-baik saja?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kita bermula sebagai sesuatu yang menempel dan bergantung. Bahaya dimulai saat kita merasa sudah tidak perlu bergantung."
   },
   {
@@ -423,7 +438,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اَرَاَيْتَ الَّذِيْ يَنْهٰىۙ ﴿٩﴾\nعَبْدًا اِذَا صَلّٰىۗ ﴿١٠﴾",
+   "arabic": "اَرَاَيْتَ الَّذِيْ يَنْهٰىۙ ﴿٩﴾ عَبْدًا اِذَا صَلّٰىۗ ﴿١٠﴾",
    "surahNumber": 96,
    "surahName": "Al-'Alaq",
    "ayahs": [
@@ -489,13 +504,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Kita",
+   "label": "",
    "text": "Ketika ada yang mengejek perubahan baik kita, apa yang biasanya kita lakukan: berhenti, membalas, atau terus berjalan?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ejekan orang tidak pernah mengurangi nilai satu sujud di sisi Allah."
   },
   {
@@ -512,7 +527,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اَرَاَيْتَ اِنْ كَانَ عَلَى الْهُدٰىٓۙ ﴿١١﴾\nاَوْ اَمَرَ بِالتَّقْوٰىۗ ﴿١٢﴾",
+   "arabic": "اَرَاَيْتَ اِنْ كَانَ عَلَى الْهُدٰىٓۙ ﴿١١﴾ اَوْ اَمَرَ بِالتَّقْوٰىۗ ﴿١٢﴾",
    "surahNumber": 96,
    "surahName": "Al-'Alaq",
    "ayahs": [
@@ -628,13 +643,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Kita",
+   "label": "",
    "text": "Seandainya kita benar-benar ingat bahwa Allah melihat, satu kebiasaan apa yang akan langsung kita ubah?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang tidak dilihat siapa pun tetap terlihat oleh-Nya, dan itu cukup."
   },
   {
@@ -651,7 +666,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "كَلَّا لَىِٕنْ لَّمْ يَنْتَهِۙ لَنَسْفَعًاۢ بِالنَّاصِيَةِۙ ﴿١٥﴾\nنَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍۚ ﴿١٦﴾",
+   "arabic": "كَلَّا لَىِٕنْ لَّمْ يَنْتَهِۙ لَنَسْفَعًاۢ بِالنَّاصِيَةِۙ ﴿١٥﴾ نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍۚ ﴿١٦﴾",
    "surahNumber": 96,
    "surahName": "Al-'Alaq",
    "ayahs": [
@@ -679,7 +694,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "فَلْيَدْعُ نَادِيَهٗۙ ﴿١٧﴾\nسَنَدْعُ الزَّبَانِيَةَۙ ﴿١٨﴾",
+   "arabic": "فَلْيَدْعُ نَادِيَهٗۙ ﴿١٧﴾ سَنَدْعُ الزَّبَانِيَةَۙ ﴿١٨﴾",
    "surahNumber": 96,
    "surahName": "Al-'Alaq",
    "ayahs": [
@@ -776,13 +791,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Kita",
+   "label": "",
    "text": "Beban apa yang selama ini kita bawa di kepala sampai larut malam, padahal bisa kita bawa ke dalam sujud?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ilmu yang benar membuat kepala makin rendah di hadapan Allah, dan di situ kita paling dekat dengan-Nya."
   },
   {
@@ -831,14 +846,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Membaca membuka pintunya. Sujud membawa kita masuk."
   }
  ],
  "source": {
-  "fileId": "177qwiyXsHcQOpdj9i3OgQrHUXQdlCHxS",
+  "fileId": "189kn416VNboxvFMl_YJCip1r5R-Oh_Eo",
   "fileName": "Inspirasi_Quran_Al-Alaq.docx",
-  "modifiedTime": "2026-12-02T01:41:23.237Z",
-  "updatedAt": "2026-12-02T01:41:23.237Z"
+  "modifiedTime": "2026-12-03T04:44:29.654Z",
+  "updatedAt": "2026-12-03T04:44:29.654Z"
  }
 }

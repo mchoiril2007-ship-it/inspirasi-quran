@@ -73,43 +73,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat At-Tahrim",
-   "width": 520,
-   "height": 357,
-   "src": "/img/surat/at-tahrim/gambar-1-c15e9481af.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini terbagi menjadi empat bagian yang saling bercermin, seperti cincin."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Bagian pertama (A) dan bagian terakhir (A') sama-sama dibuka dengan panggilan \"Wahai Nabi\", lalu berlanjut ke pelajaran dari para perempuan: di awal dari rumah Rasulullah sendiri, di akhir dari empat perempuan dalam sejarah."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Garis hijau di sisi kanan gambar menghubungkan pasangan luar ini."
-  },
-  {
-   "type": "p",
-   "text": "Dua bagian di tengahnya juga berpasangan, dihubungkan garis oranye."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Bagian B mengajak dua istri Rasulullah bertobat dan menyebut malaikat sebagai penolong beliau."
-  },
-  {
-   "type": "li",
-   "n": 4,
-   "text": "Bagian B' mengajak semua orang beriman menjaga keluarga dari api yang dijaga malaikat, lalu ditutup dengan ajakan tobat. Keduanya bergerak dari peringatan menuju harapan."
-  },
-  {
-   "type": "p",
-   "text": "Tanda bintang di bagian terakhir menunjukkan ke mana seluruh surat ini mengarah: doa istri Firaun di ayat 11, yang meminta rumah di sisi Allah. Surat ini mengajak kita memilih dekat dengan Allah, di rumah mana pun kita tinggal."
+   "text": "Inti surat ini: yang Allah lihat adalah arah hati masing-masing orang, bukan rumah tempat ia tinggal."
   },
   {
    "type": "h3",
@@ -117,12 +82,43 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Surat sebelumnya, At-Talaq, membahas aturan perceraian, masa tunggu seorang istri setelah dicerai, dan nafkah. Keduanya berpasangan dan sama-sama membahas cinta dalam rumah tangga beserta batasnya. At-Talaq berbicara tentang pernikahan yang terlalu lemah untuk diteruskan. At-Tahrim berbicara tentang cinta yang begitu kuat sampai bisa menarik seseorang menggeser batas yang dibuat Allah."
+   "type": "image",
+   "alt": "Peta struktur Surat At-Tahrim",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/at-tahrim/gambar-1-2330899308.png"
   },
   {
    "type": "p",
-   "text": "Surat sesudahnya, Al-Mulk, membuka juz ke-29, dan isinya menyambung. At-Tahrim ditutup dengan dua istri nabi yang binasa tanpa bisa ditolong siapa pun, dan dua perempuan taat yang selamat. Al-Mulk lalu dibuka dengan penegasan bahwa semua itu berada di tangan Allah, yang menguasai segala kerajaan dan Mahakuasa atas segala sesuatu. Kisah rahasia di ayat 3 juga bergema di sana: rahasiakan perkataanmu atau nyatakanlah, Allah Maha Mengetahui segala isi hati."
+   "text": "At-Talaq membahas rumah tangga yang sampai pada perpisahan, lalu At-Tahrim membahas gesekan di dalam rumah tangga Nabi sendiri; keduanya dibuka dengan \"Wahai Nabi\"."
+  },
+  {
+   "type": "p",
+   "text": "At-Tahrim ditutup dengan istri nabi yang tidak selamat dan perempuan taat yang selamat, lalu Al-Mulk dibuka dengan hidup sebagai ujian amal."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat At-Tahrim",
+   "width": 420,
+   "height": 445,
+   "src": "/img/surat/at-tahrim/gambar-2-77a1666142.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terbagi empat bagian yang saling bercermin, seperti cincin."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': keduanya dibuka dengan panggilan \"Wahai Nabi\", lalu berlanjut ke pelajaran dari para perempuan. Di awal dari rumah Rasulullah sendiri, di akhir dari empat perempuan dalam sejarah, dengan puncaknya doa istri Firaun yang meminta rumah di sisi Allah."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': keduanya mengajak bertobat dan menyebut malaikat. B mengajak dua istri Rasulullah bertobat dan menyebut malaikat sebagai penolong beliau. B' mengajak semua orang beriman menjaga diri dan keluarga dari api yang dijaga malaikat, lalu ditutup dengan ajakan tobat."
   },
   {
    "type": "h2",
@@ -241,7 +237,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Mengalah itu akhlak. Menggeser batas yang dibuat Allah demi diterima orang, itu urusan yang berbeda."
   },
   {
@@ -336,7 +332,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Rasulullah tahu semuanya, tapi menyebut separuh saja. Teguran itu obat, dan obat selalu ada takarannya."
   },
   {
@@ -479,7 +475,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Pelindung untuk keluarga dirakit dari pelindung diri sendiri."
   },
   {
@@ -598,7 +594,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Tobat yang sungguh-sungguh tidak berhenti di rasa menyesal. Ia mengambil jarum, lalu menjahit yang sudah robek."
   },
   {
@@ -713,7 +709,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Lingkungan yang baik memudahkan jalan. Yang melangkah tetap kaki kita sendiri."
   },
   {
@@ -823,7 +819,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Istana Firaun tidak sanggup membungkam doa seorang perempuan yang sudah memilih Allah."
   },
   {
@@ -876,7 +872,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Allah tidak menilai alamat kita. Yang Ia lihat adalah ke mana hati kita menghadap, dan pintu untuk memutar arah itu bernama tobat."
   },
   {
@@ -886,9 +882,9 @@
   }
  ],
  "source": {
-  "fileId": "1Shzk3cl4OW2Ugq6nh7eDT_gHAe690paj",
+  "fileId": "1KYITZFC8tDWKIxmvcll7SGcOf2reKnll",
   "fileName": "Inspirasi_Quran_At-Tahrim.docx",
-  "modifiedTime": "2026-11-28T02:21:45.205Z",
-  "updatedAt": "2026-11-28T02:21:45.205Z"
+  "modifiedTime": "2026-12-03T04:44:43.173Z",
+  "updatedAt": "2026-12-03T04:44:43.173Z"
  }
 }

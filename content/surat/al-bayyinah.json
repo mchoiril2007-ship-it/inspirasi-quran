@@ -65,25 +65,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Bayyinah",
-   "width": 470,
-   "height": 507,
-   "src": "/img/surat/al-bayyinah/gambar-1-fb308b1d34.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini berbentuk cincin: bagian awal dan bagian akhir saling berpasangan, dan ayat 5 berdiri di tengah sebagai pusatnya."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Gambar dibaca dari atas ke bawah. Tiga kotak teratas (ayat 1 sampai 4) bercerita tentang datangnya bukti, kotak hijau tua di tengah (ayat 5) berisi inti agama, dan tiga kotak terbawah (ayat 6 sampai 8) menunjukkan ujung pilihan masing-masing orang."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Garis lengkung di dekat kotak menghubungkan ayat yang berpasangan, sedangkan garis oranye di sisi paling kanan menghubungkan bagian atas dengan bagian bawah."
+   "text": "Inti surat ini: bukti yang jelas sudah datang, lalu manusia terbelah menjadi sebaik-baik dan seburuk-buruk makhluk."
   },
   {
    "type": "h3",
@@ -91,8 +74,53 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Bayyinah",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-bayyinah/gambar-1-06c18f0258.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Al-Qadr, bercerita tentang malam ketika Al-Qur'an diturunkan; Al-Bayyinah melanjutkannya dengan menjelaskan isi bacaan itu dan bagaimana manusia menyikapinya. Sesudahnya ada Surat Az-Zalzalah, yang menggambarkan hari ketika setiap amal, sekecil apa pun, diperlihatkan."
+   "text": "Al-Qadr menceritakan malam turunnya Al-Qur'an, lalu Al-Bayyinah menyebut Rasul yang membacakan lembaran-lembaran suci."
+  },
+  {
+   "type": "p",
+   "text": "Al-Bayyinah membagi manusia menjadi sebaik-baik dan seburuk-buruk makhluk, lalu Az-Zalzalah menunjukkan hari ketika amal sekecil zarrah pun diperlihatkan."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Bayyinah",
+   "width": 420,
+   "height": 568,
+   "src": "/img/surat/al-bayyinah/gambar-2-052efb87d3.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini berbentuk cincin: bagian awal dan bagian akhir berpasangan, dan ayat 5 berdiri di tengah sebagai pusatnya."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A bercerita tentang datangnya bukti."
+  },
+  {
+   "type": "li",
+   "n": 1,
+   "text": "Sebelum bukti datang, orang belum mau melepas yang lama; buktinya Rasul yang membacakan lembaran suci; sesudah bukti datang, mereka justru terpecah."
+  },
+  {
+   "type": "li",
+   "n": 2,
+   "text": "A' menunjukkan ujungnya: yang menolak menjadi seburuk-buruk makhluk, yang beriman dan beramal saleh menjadi sebaik-baik makhluk, dan balasannya surga serta saling rida dengan Allah."
+  },
+  {
+   "type": "p",
+   "text": "B di tengah: inti agama dalam satu ayat. Menyembah Allah dengan ikhlas dan lurus, mendirikan salat, dan menunaikan zakat."
   },
   {
    "type": "h2",
@@ -172,13 +200,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri Sendiri",
+   "label": "",
    "text": "Kebiasaan apa yang sebenarnya sudah jelas perlu kita tinggalkan, tapi masih kita tunda sambil menunggu \"tanda\"?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang sering kita tunggu bukan bukti baru, melainkan keberanian untuk melepas yang lama."
   },
   {
@@ -192,7 +220,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "رَسُوْلٌ مِّنَ اللّٰهِ يَتْلُوْا صُحُفًا مُّطَهَّرَةًۙ\nفِيْهَا كُتُبٌ قَيِّمَةٌ ۗ",
+   "arabic": "رَسُوْلٌ مِّنَ اللّٰهِ يَتْلُوْا صُحُفًا مُّطَهَّرَةًۙ فِيْهَا كُتُبٌ قَيِّمَةٌ ۗ",
    "surahNumber": 98,
    "surahName": "Al-Bayyinah",
    "ayahs": [
@@ -288,13 +316,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri Sendiri",
+   "label": "",
    "text": "Dalam perdebatan terakhir yang kita ikuti, yang sebenarnya kita bela itu kebenaran, atau gengsi kita sendiri?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Perpecahan jarang lahir dari kurangnya ilmu. Lebih sering lahir dari ilmu yang tidak ditemani kerendahan hati."
   },
   {
@@ -379,13 +407,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri Sendiri",
+   "label": "",
    "text": "Kalau tidak ada satu orang pun yang melihat, amal mana yang tetap akan kita kerjakan?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Agama yang lurus itu sederhana: hati untuk Allah, tangan untuk sesama."
   },
   {
@@ -488,13 +516,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri Sendiri",
+   "label": "",
    "text": "Hari ini, ukuran apa yang paling sering kita pakai untuk menilai diri sendiri?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Allah tidak menilai kita dari seberapa dikenal, tapi dari apa yang kita yakini dan kita kerjakan."
   },
   {
@@ -583,13 +611,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri Sendiri",
+   "label": "",
    "text": "Rida siapa yang paling sering kita kejar minggu ini, dan apakah kejaran itu membuat kita lebih tenang?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Rida manusia tidak pernah selesai dikejar. Rida Allah, sekali diberikan, tidak akan dicabut."
   },
   {
@@ -642,14 +670,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Bukti sudah terang. Sekarang giliran kita melangkah."
   }
  ],
  "source": {
-  "fileId": "1F9mAYElWZAYRLSholnfKrKT2QD9jsrZh",
+  "fileId": "10aoWDUrCDmRzFfc3swTvKnxvD-8gCNRk",
   "fileName": "Inspirasi_Quran_Al-Bayyinah.docx",
-  "modifiedTime": "2026-12-01T01:35:14.547Z",
-  "updatedAt": "2026-12-01T01:35:14.547Z"
+  "modifiedTime": "2026-12-03T04:44:34.734Z",
+  "updatedAt": "2026-12-03T04:44:34.734Z"
  }
 }

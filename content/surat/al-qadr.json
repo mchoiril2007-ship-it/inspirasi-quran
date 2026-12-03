@@ -65,30 +65,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Qadr",
-   "width": 470,
-   "height": 500,
-   "src": "/img/surat/al-qadr/gambar-1-eddd493006.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini terbagi dua."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Tiga kotak atas (ayat 1 sampai 3) menjawab pertanyaan \"malam apa itu?\": nama malamnya disebut tiga kali, dan warnanya makin pekat sampai puncaknya di ayat 3."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Dua kotak bawah (ayat 4 dan 5) menjawab \"apa yang terjadi di malam itu?\". Garis oranye di kanan menghubungkan dua kata \"turun\": Al-Qur'an turun di ayat 1, malaikat turun di ayat 4."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Kotak kuning paling bawah adalah penutupnya, yaitu damai sampai fajar."
+   "text": "Inti surat ini: nilai sebuah waktu ditentukan oleh isinya; satu malam yang diisi Al-Qur'an lebih berharga dari seribu bulan."
   },
   {
    "type": "h3",
@@ -96,8 +74,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Qadr",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-qadr/gambar-1-33e5172b01.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Al-'Alaq, dibuka dengan perintah \"Bacalah\", wahyu pertama yang turun di Gua Hira. Al-Qadr lalu menceritakan malam ketika bacaan itu mulai diturunkan. Sesudahnya, Al-Bayyinah bercerita tentang rasul yang membacakan lembaran-lembaran suci sebagai bukti yang nyata."
+   "text": "Al-'Alaq dibuka dengan perintah membaca, lalu Al-Qadr menceritakan malam ketika bacaan itu mulai diturunkan."
+  },
+  {
+   "type": "p",
+   "text": "Al-Qadr menceritakan malam turunnya Al-Qur'an, lalu Al-Bayyinah menyebut Rasul yang membacakan lembaran-lembaran suci."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Qadr",
+   "width": 420,
+   "height": 529,
+   "src": "/img/surat/al-qadr/gambar-2-099f042995.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terbagi dua: malam apa itu, lalu apa yang terjadi di dalamnya."
+  },
+  {
+   "type": "p",
+   "text": "A: malam apa itu? Al-Qur'an diturunkan pada malam kemuliaan. Lalu ditanya, tahukah kamu apa malam kemuliaan itu? Jawabannya, lebih baik dari seribu bulan. Nama malamnya disebut tiga kali."
+  },
+  {
+   "type": "p",
+   "text": "B: apa yang terjadi di malam itu? Malaikat dan Jibril turun dengan izin Tuhan membawa semua urusan, dan malam itu penuh damai sampai terbit fajar."
+  },
+  {
+   "type": "p",
+   "text": "Kata \"turun\" muncul di kedua bagian: Al-Qur'an turun di ayat 1, malaikat turun di ayat 4."
   },
   {
    "type": "h2",
@@ -173,13 +190,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "",
-   "text": "COBA HARI INI \nMalam-malam kita minggu ini paling banyak diisi apa?"
+   "label": "Coba Hari Ini",
+   "text": "Malam-malam kita minggu ini paling banyak diisi apa?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Malam itu biasa saja, sampai Al-Qur'an turun di dalamnya. Hidup kita pun begitu."
   },
   {
@@ -265,13 +282,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "",
-   "text": "COBA HARI INI \nBagian umur mana yang paling kita sesali, dan malam mana yang ingin kita isi untuk mulai menebusnya?"
+   "label": "Coba Hari Ini",
+   "text": "Bagian umur mana yang paling kita sesali, dan malam mana yang ingin kita isi untuk mulai menebusnya?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Allah tidak menutup pintu bagi yang datang terlambat. Dia memberi satu malam yang lebih panjang dari umur."
   },
   {
@@ -352,13 +369,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "",
-   "text": "COBA HARI INI \nKebaikan apa yang sedang kita kerjakan diam-diam, dan sudahkah kita meniatkannya hanya untuk Allah?"
+   "label": "Coba Hari Ini",
+   "text": "Kebaikan apa yang sedang kita kerjakan diam-diam, dan sudahkah kita meniatkannya hanya untuk Allah?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kebaikan yang tak dilihat siapa pun tetap disaksikan langit."
   },
   {
@@ -437,13 +454,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "",
-   "text": "COBA HARI INI \nIbadah mana yang selama ini kita kejar jumlahnya, padahal hati kita belum pernah benar-benar tenang di dalamnya?"
+   "label": "Coba Hari Ini",
+   "text": "Ibadah mana yang selama ini kita kejar jumlahnya, padahal hati kita belum pernah benar-benar tenang di dalamnya?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Malam terbaik ditutup dengan damai. Begitu juga ibadah yang sampai kepada Allah."
   },
   {
@@ -500,14 +517,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Lailatul Qadar dimulai dari Al-Qur'an yang turun. Hidup yang berharga juga dimulai dari sana."
   }
  ],
  "source": {
-  "fileId": "1uectk7gDHV7_Wi7uhpGjTutHmzEnMXtV",
+  "fileId": "12PQ8QtqALTz4LMrosAAcv3ZGnItuzz-O",
   "fileName": "Inspirasi_Quran_Al-Qadr.docx",
-  "modifiedTime": "2026-11-30T10:56:44.756Z",
-  "updatedAt": "2026-11-30T10:56:44.756Z"
+  "modifiedTime": "2026-12-03T04:44:32.047Z",
+  "updatedAt": "2026-12-03T04:44:32.047Z"
  }
 }

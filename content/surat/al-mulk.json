@@ -73,43 +73,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Mulk",
-   "width": 470,
-   "height": 470,
-   "src": "/img/surat/al-mulk/gambar-1-3ba4d7d60a.png"
-  },
-  {
    "type": "p",
-   "text": "Al-Mulk tersusun seperti cincin: enam bagian, dan setiap bagian di paruh pertama punya pasangan di paruh kedua. Di gambar, pasangan itu dihubungkan garis lengkung di sisi kanan dan ditandai huruf yang sama (A dengan A', dan seterusnya)."
-  },
-  {
-   "type": "p",
-   "text": "Setiap bagian diberi nama supaya mudah diingat: pembuka (A), akhir dua jalan (B), bumi (C), bekal hidup (C'), \"kapan?\" (B'), dan penutup (A'). Nama inilah yang dipakai di Bedah Surat."
-  },
-  {
-   "type": "p",
-   "text": "Pasangan paling luar adalah pembuka dan penutup."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Pembuka menegaskan bahwa Allah Mahakuasa atas langit, mati, dan hidup. Penutup membalasnya dengan kelemahan manusia: air minum pun tidak bisa kita datangkan sendiri."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Pasangan kedua sama-sama bicara tentang peringatan: di akhir dua jalan, penghuni neraka menyesal karena dulu tidak mau mendengar; di bagian \"kapan?\", orang yang mengejek \"kapan?\" akhirnya melihat sendiri."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Pasangan paling dalam, bumi dan bekal hidup, sama-sama tentang bumi: bumi yang bisa menelan, dan bumi tempat kita disebar lalu dikumpulkan kembali."
-  },
-  {
-   "type": "li",
-   "n": 4,
-   "text": "Kotak merah muda menandai penutup yang terbuka: surat ini diakhiri pertanyaan yang jawabannya diserahkan kepada pembaca."
+   "text": "Inti surat ini: semua yang kita andalkan, dari langit sampai segelas air, ada di tangan Allah; karena itu hidup adalah ujian untuk mau mendengar dan mau berpikir."
   },
   {
    "type": "h3",
@@ -117,12 +82,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Surat sebelumnya, At-Tahrim, turun di Madinah dan ditutup dengan contoh istri Nabi Nuh dan istri Nabi Luth yang tinggal di rumah nabi namun tidak selamat, lalu istri Firaun dan Maryam yang selamat walau hidup di lingkungan sulit. Kalau dibaca berurutan, pesannya bersambung: kedekatan dengan orang saleh tidak menyelamatkan tanpa amal, dan Al-Mulk langsung dibuka dengan hidup sebagai ujian amal."
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Mulk",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-mulk/gambar-1-032546cd9a.png"
   },
   {
    "type": "p",
-   "text": "Surat sesudahnya, Al-Qalam, juga turun di Makkah dan menceritakan pemilik kebun yang berencana memanen tanpa mau berbagi, lalu kebunnya musnah dalam satu malam. Dibaca setelah Al-Mulk, kisah itu terasa seperti contoh nyata dari rezeki yang bisa ditahan."
+   "text": "At-Tahrim ditutup dengan istri nabi yang tidak selamat dan perempuan taat yang selamat, lalu Al-Mulk dibuka dengan hidup sebagai ujian amal."
+  },
+  {
+   "type": "p",
+   "text": "Al-Mulk ditutup dengan air yang bisa ditahan, lalu Al-Qalam menceritakan kebun yang musnah dalam satu malam."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Mulk",
+   "width": 420,
+   "height": 557,
+   "src": "/img/surat/al-mulk/gambar-2-f7440af0d3.png"
+  },
+  {
+   "type": "p",
+   "text": "Al-Mulk tersusun seperti cincin: enam bagian, dan tiap bagian di paruh pertama punya pasangan di paruh kedua."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': pembuka menegaskan Allah Mahakuasa atas langit, mati, dan hidup. Penutup membalasnya dengan kelemahan manusia: air minum pun tidak bisa kita datangkan sendiri."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': sama-sama tentang peringatan. Di akhir dua jalan, penghuni neraka menyesal karena dulu tidak mau mendengar. Di bagian \"kapan?\", orang yang mengejek akhirnya melihat sendiri."
+  },
+  {
+   "type": "p",
+   "text": "C dan C': sama-sama tentang bumi. Bumi yang mudah dipijak tapi bisa menelan, dan bumi tempat kita disebar lalu dikumpulkan kembali, lengkap dengan bekal pendengaran, penglihatan, dan hati."
   },
   {
    "type": "h2",
@@ -241,7 +241,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ujian hidup dinilai dari mutu jawaban, bukan sekadar banyaknya halaman."
   },
   {
@@ -356,7 +356,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Semakin lama kita mencari cacat pada ciptaan Allah, semakin lelah mata kita sendiri."
   },
   {
@@ -555,7 +555,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kalimat \"andai dulu kami mendengar\" masih bisa kita ganti hari ini menjadi \"sekarang kami mendengar\"."
   },
   {
@@ -680,7 +680,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Diri kita yang sebenarnya terlihat saat tidak ada yang melihat."
   },
   {
@@ -783,7 +783,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Bumi sudah dibuat mudah untuk kita pijak. Jangan sampai langkah kita lupa arah pulang."
   },
   {
@@ -1131,7 +1131,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Syukur paling mudah dimulai dari nikmat yang paling sering kita lupakan."
   },
   {
@@ -1180,7 +1180,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Setiap malam, sebelum tidur, kita berlatih pulang kepada Allah dengan hati yang tenang."
   },
   {
@@ -1190,9 +1190,9 @@
   }
  ],
  "source": {
-  "fileId": "1yXGeiEyJAyxSSQ7LQs9tnBZZHSg0XJKZ",
-  "fileName": "Inspirasi_Quran_AlMulk.docx",
-  "modifiedTime": "2026-11-28T00:11:18.684Z",
-  "updatedAt": "2026-11-28T00:11:18.684Z"
+  "fileId": "1sxVn2UKREHUlv97EWnTTLJyTvX3Q1FfQ",
+  "fileName": "Inspirasi_Quran_Al-Mulk.docx",
+  "modifiedTime": "2026-12-03T04:44:40.158Z",
+  "updatedAt": "2026-12-03T04:44:40.158Z"
  }
 }

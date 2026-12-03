@@ -65,25 +65,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Asy-Syarh",
-   "width": 320,
-   "height": 394,
-   "src": "/img/surat/asy-syarh/gambar-1-cb1141fc3b.png"
-  },
-  {
    "type": "p",
-   "text": "Delapan ayat ini tersusun dalam tiga bagian yang dibaca dari atas ke bawah."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Bagian atas berisi tiga pemberian yang sudah terjadi (ayat 1 sampai 4). Bagian tengah, dua kotak berwarna gelap, adalah pusat surat: kalimat yang sama diulang dua kali (ayat 5 dan 6)."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Bagian bawah berisi dua langkah yang berjalan bersama (ayat 7 dan 8). Panah bertuliskan \"maka\" menunjukkan kata yang membuka bagian kedua dan ketiga: janji lahir dari pertolongan yang sudah terjadi, lalu langkah lahir dari janji itu."
+   "text": "Inti surat ini: pertolongan Allah yang sudah terjadi menjadi alasan untuk yakin pada janji-Nya, dan janji itu menjadi alasan untuk terus bangkit sambil berharap hanya kepada-Nya."
   },
   {
    "type": "h3",
@@ -93,23 +76,49 @@
   {
    "type": "image",
    "alt": "Peta struktur Surat Asy-Syarh",
-   "width": 380,
-   "height": 168,
-   "src": "/img/surat/asy-syarh/gambar-2-3e9e6febe0.png"
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/asy-syarh/gambar-1-876af6f677.png"
   },
   {
    "type": "p",
-   "text": "Ad-Duha menenangkan Nabi ﷺ bahwa Allah tidak meninggalkannya, lalu mengajak beliau mengingat masa yatim, bingung, dan kekurangan yang sudah lewat."
+   "text": "Ad-Duha mengajak Nabi ﷺ mengingat pertolongan Allah di masa lalu, lalu Asy-Syarh melanjutkannya dengan dada, beban, dan nama."
   },
   {
-   "type": "li",
-   "n": 1,
-   "text": "Asy-Syarh melanjutkan cara itu dengan pertanyaan \"bukankah\", kali ini tentang dada, beban, dan nama."
+   "type": "p",
+   "text": "Asy-Syarh menghibur Nabi ﷺ bahwa bersama kesulitan ada kemudahan, lalu At-Tin menunjukkan para nabi yang juga berjuang."
   },
   {
-   "type": "li",
-   "n": 2,
-   "text": "Sesudahnya, At-Tin berbicara tentang manusia yang diciptakan dalam bentuk terbaik."
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Asy-Syarh",
+   "width": 420,
+   "height": 501,
+   "src": "/img/surat/asy-syarh/gambar-2-cbf3258da9.png"
+  },
+  {
+   "type": "p",
+   "text": "Delapan ayat ini tersusun dalam tiga bagian: yang sudah Allah berikan, janji di tengah, lalu langkah berikutnya."
+  },
+  {
+   "type": "p",
+   "text": "A: tiga pemberian yang sudah terjadi. Dada yang dilapangkan, beban berat yang diturunkan, dan nama yang diangkat tinggi."
+  },
+  {
+   "type": "p",
+   "text": "B di tengah: kalimat yang sama diulang dua kali, bersama kesulitan ada kemudahan."
+  },
+  {
+   "type": "p",
+   "text": "C: dua langkah yang berjalan bersama. Selesai satu urusan, bangkit lagi untuk urusan berikutnya, dan hanya kepada Tuhanmu berharap."
+  },
+  {
+   "type": "p",
+   "text": "Bagian B dan C sama-sama dibuka dengan kata \"maka\": janji lahir dari pertolongan yang sudah terjadi, lalu langkah lahir dari janji itu."
   },
   {
    "type": "h2",
@@ -201,7 +210,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Allah tidak selalu mengurangi garamnya. Kadang Allah memperluas wadahnya."
   },
   {
@@ -297,7 +306,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Beban yang tidak terdengar oleh siapa pun, bunyinya sampai kepada Allah."
   },
   {
@@ -410,7 +419,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kemudahan tidak menunggu di ujung jalan. Ia ikut berjalan bersama kita."
   },
   {
@@ -499,7 +508,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kesulitan disebut dua kali, tapi tetap satu. Kemudahannyalah yang bertambah."
   },
   {
@@ -595,7 +604,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Tangan terus bekerja, hati hanya berharap kepada-Nya."
   },
   {
@@ -640,14 +649,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Allah mengingatkan pertolongan yang sudah lewat, supaya kita berani menghadapi yang belum datang."
   }
  ],
  "source": {
-  "fileId": "1Kk2UvqGrJ4mqheF2Bcg6ZA5ZalMQ3xVi",
+  "fileId": "1WHoJkVbMHQnDpRC53vzyhqbfmtaXc-2F",
   "fileName": "Inspirasi_Quran_Asy-Syarh.docx",
-  "modifiedTime": "2026-12-02T02:39:08.771Z",
-  "updatedAt": "2026-12-02T02:39:08.771Z"
+  "modifiedTime": "2026-12-03T04:44:37.352Z",
+  "updatedAt": "2026-12-03T04:44:37.352Z"
  }
 }
