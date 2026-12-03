@@ -104,23 +104,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Mumtahanah",
-   "width": 395,
-   "height": 439,
-   "src": "/img/surat/al-mumtahanah/gambar-1-12222b6799.png"
-  },
-  {
    "type": "p",
-   "text": "Cara membaca gambar ini mudah. Surat ini tersusun seperti cincin: bagian awal dan akhirnya berpasangan, dan pesan utamanya ada di tengah. Garis putus-putus di sisi kanan menghubungkan setiap pasangan."
-  },
-  {
-   "type": "p",
-   "text": "A (ayat 1 sampai 3) dan A' (ayat 13) sama-sama melarang menjadikan musuh Allah sebagai teman setia. B (ayat 4 sampai 6) dan B' (ayat 10 sampai 12) berisi dua teladan kesetiaan: Nabi Ibrahim dan para perempuan yang hijrah."
-  },
-  {
-   "type": "p",
-   "text": "C (ayat 7 sampai 9) adalah pusatnya: kita boleh berbuat baik dan adil kepada siapa saja yang tidak memusuhi, tapi kesetiaan terdalam hanya untuk Allah."
+   "text": "Inti surat ini: kita boleh berbuat baik dan adil kepada siapa saja yang tidak memusuhi, tapi kesetiaan terdalam hanya untuk Allah."
   },
   {
    "type": "h3",
@@ -128,8 +113,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Mumtahanah",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-mumtahanah/gambar-1-8f30841ee8.png"
+  },
+  {
    "type": "p",
-   "text": "Sebelum surat ini ada Surat Al-Hasyr, yang bercerita tentang orang-orang munafik (mengaku beriman padahal hatinya menolak) yang diam-diam menjanjikan bantuan kepada pihak yang memusuhi kaum Muslimin. Sesudahnya ada Surat Ash-Shaff, yang mengajak membuktikan kesetiaan lewat perbuatan, tidak cukup lewat ucapan. Al-Mumtahanah ada di antara keduanya dan membahas ke mana kesetiaan kita diarahkan. Urutan ini mengikuti susunan Al-Qur'an yang kita baca, bukan urutan turunnya."
+   "text": "Al-Hasyr memperlihatkan janji rahasia kaum munafik kepada pihak yang memusuhi kaum Muslimin, lalu Al-Mumtahanah menguji kesetiaan orang beriman sendiri: ke mana kesetiaan itu diarahkan."
+  },
+  {
+   "type": "p",
+   "text": "Al-Mumtahanah membahas ke mana kesetiaan diarahkan, lalu Ash-Shaff mengajak membuktikan kesetiaan itu lewat perbuatan, tidak cukup lewat ucapan."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Mumtahanah",
+   "width": 420,
+   "height": 490,
+   "src": "/img/surat/al-mumtahanah/gambar-2-63219fd2dd.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini tersusun seperti cincin: dua pasang bagian saling bercermin, dan pesan utamanya ada di tengah."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': keduanya melarang menjadikan musuh Allah sebagai teman setia. Larangan di awal surat diulang di ayat terakhir."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': keduanya teladan kesetiaan. B tentang Nabi Ibrahim yang tegas soal keyakinan tapi tetap berdoa, B' tentang para perempuan yang hijrah, diuji, lalu berjanji setia."
+  },
+  {
+   "type": "p",
+   "text": "C adalah pusatnya: berbuat baik dan adil kepada siapa saja yang tidak memusuhi, sementara kesetiaan terdalam hanya untuk Allah."
   },
   {
    "type": "h2",
@@ -229,7 +253,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kesalahan dalam kesetiaan jarang lahir dari benci. Biasanya ia lahir dari rasa sayang yang lupa bahwa ketaatan kepada Allah harus didahulukan."
   },
   {
@@ -374,7 +398,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ibrahim melepaskan kaumnya, tapi tidak pernah melepaskan doanya."
   },
   {
@@ -515,7 +539,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kebaikan adalah hak semua orang yang tidak memusuhi. Kesetiaan terdalam disimpan untuk Allah."
   },
   {
@@ -608,7 +632,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ada yang mengorbankan iman demi keluarga, ada yang melepas keluarga demi iman. Ujiannya sama, pilihannya berbeda."
   },
   {
@@ -737,7 +761,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Surat ini tidak meminta kita mencintai lebih sedikit. Ia meminta kita mencintai dengan urutan yang benar."
   },
   {
@@ -747,9 +771,9 @@
   }
  ],
  "source": {
-  "fileId": "1XDSDozLiVTO6VBUduxMZ_hK1tSSlu1jo",
+  "fileId": "14ynxPMFGPhABYn2OjCLcvG5_yPnO4nPY",
   "fileName": "Inspirasi_Quran_Al-Mumtahanah.docx",
-  "modifiedTime": "2026-11-28T11:58:58.238Z",
-  "updatedAt": "2026-11-28T11:58:58.238Z"
+  "modifiedTime": "2026-12-03T05:47:04.756Z",
+  "updatedAt": "2026-12-03T05:47:04.756Z"
  }
 }

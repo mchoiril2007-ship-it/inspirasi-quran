@@ -73,49 +73,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Hasyr",
-   "width": 420,
-   "height": 352,
-   "src": "/img/surat/al-hasyr/gambar-1-8d83322a02.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini tersusun seperti cincin."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Bagian awal dan bagian akhirnya saling berpasangan, dan garis putus-putus di sisi kanan gambar menghubungkan setiap pasangan itu."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Kotak A (ayat 1) dan A' (ayat 22-24) sama-sama berbicara tentang langit dan bumi yang bertasbih, yaitu menyucikan Allah, dan sama-sama ditutup \"Mahaperkasa, Mahabijaksana\"."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Bedanya, di awal tasbihnya sudah terjadi, di akhir tasbihnya terus berlangsung."
-  },
-  {
-   "type": "p",
-   "text": "Kotak B (ayat 2-5) bercerita tentang benteng buatan manusia yang runtuh, lalu menyuruh kita mengambil pelajaran dari masa lalu."
-  },
-  {
-   "type": "li",
-   "n": 4,
-   "text": "Pasangannya, kotak B' (ayat 18-21), menyuruh kita melihat bekal untuk hari esok dan ditutup dengan gunung yang akan retak seandainya menerima Al-Qur'an."
-  },
-  {
-   "type": "li",
-   "n": 5,
-   "text": "Di tengahnya ada dua kotak yang diletakkan berdampingan: C (ayat 6-10) tentang orang-orang yang hatinya menyatu, dan C' (ayat 11-17) tentang persekutuan yang tampak kompak tapi hatinya terpecah."
-  },
-  {
-   "type": "li",
-   "n": 6,
-   "text": "Panah dua arah di antara keduanya mengajak kita membandingkan."
+   "text": "Inti surat ini: rasa aman tidak datang dari benteng yang kita bangun, tapi dari hati yang bersih dan mengenal Allah."
   },
   {
    "type": "h3",
@@ -123,12 +82,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Surat sebelumnya, Al-Mujadilah, menjanjikan bahwa Allah dan rasul-rasul-Nya pasti menang, dan di bagian akhirnya berbicara tentang orang-orang yang menentang Allah dan Rasul-Nya. Al-Hasyr menghadirkan contoh nyatanya: kaum yang menentang Allah dan Rasul-Nya, persekutuan dengan orang munafik, lalu kemenangan yang datang tanpa perang besar."
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Hasyr",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-hasyr/gambar-1-a3599b62bd.png"
   },
   {
    "type": "p",
-   "text": "Surat sesudahnya, Al-Mumtahanah, melanjutkan tema kesetiaan dari sisi orang beriman sendiri, dan memberi garis bahwa orang beriman boleh berbuat baik dan adil kepada siapa pun yang tidak memerangi mereka. Al-Hasyr juga termasuk kelompok surat yang dibuka dengan tasbih, bersama Al-Hadid, Ash-Shaff, Al-Jumu'ah, dan At-Taghabun."
+   "text": "Al-Mujadilah ditutup dengan janji bahwa Allah dan rasul-rasul-Nya pasti menang, lalu Al-Hasyr memperlihatkan contoh nyatanya: janji rahasia kaum munafik yang ternyata kosong."
+  },
+  {
+   "type": "p",
+   "text": "Al-Hasyr memperlihatkan janji rahasia kaum munafik kepada pihak yang memusuhi kaum Muslimin, lalu Al-Mumtahanah menguji kesetiaan orang beriman sendiri: ke mana kesetiaan itu diarahkan."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Hasyr",
+   "width": 420,
+   "height": 547,
+   "src": "/img/surat/al-hasyr/gambar-2-e4b5be0f38.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini tersusun seperti cincin: awal dan akhirnya berpasangan, dan di tengahnya dua bagian disandingkan."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': keduanya tentang langit dan bumi yang bertasbih, dan keduanya ditutup dengan \"Mahaperkasa, Mahabijaksana\". Di awal tasbihnya sudah terjadi, di akhir tasbihnya terus berlangsung."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': B mengajak melihat ke belakang lewat benteng yang runtuh, B' mengajak melihat ke depan lewat bekal untuk hari esok."
+  },
+  {
+   "type": "p",
+   "text": "C dan C': keduanya diletakkan berdampingan. C tentang orang-orang yang hatinya menyatu karena Allah, C' tentang persekutuan yang tampak kompak tapi hatinya terpecah."
   },
   {
    "type": "h2",
@@ -242,13 +236,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Refleksi",
+   "label": "",
    "text": "Apa satu hal yang kalau hilang besok, membuat hidup kita terasa ikut runtuh? Apakah kita merawatnya sebagai titipan, atau menyandarinya sebagai pengganti Allah?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Benteng paling kokoh pun runtuh kalau rasa takut sudah tinggal di dalamnya.”"
   },
   {
@@ -414,13 +408,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Refleksi",
+   "label": "",
    "text": "Rezeki dan peluang yang datang kepada kita selama ini mengalir ke mana saja? Siapa satu orang yang paling butuh, tapi tidak pernah masuk lingkaran kita?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Harta yang cuma berputar di tangan yang sama bukan tanda berkah. Ada yang macet di sana.”"
   },
   {
@@ -544,13 +538,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Refleksi",
+   "label": "",
    "text": "Kabar baik siapa yang sampai sekarang masih membuat hati kita sedikit sempit? Sudahkah namanya kita sebut dalam doa?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Hati yang bersih tetap lapang saat orang lain mendapat dan kita belum.”"
   },
   {
@@ -685,13 +679,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Refleksi",
+   "label": "",
    "text": "Di lingkaran terdekat kita, apa yang sebenarnya mengikat: kepentingan atau hati? Apakah kita ramah di depan tapi menyimpan sindiran di belakang?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Foto bersama bisa diatur. Hati yang bersih tidak bisa dipalsukan.”"
   },
   {
@@ -837,13 +831,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Refleksi",
+   "label": "",
    "text": "Kalau hari esok itu datang besok, apa yang sudah kita kirim lebih dulu? Di bagian mana hidup kita terasa sibuk tapi kehilangan diri sendiri?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Rencana lima tahun sudah rapi. Bekal untuk hari esok, sudah dicek?”"
   },
   {
@@ -989,13 +983,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Refleksi",
+   "label": "",
    "text": "Kapan terakhir kali satu ayat Al-Qur'an benar-benar membuat hati kita bergetar? Dari nama-nama Allah di akhir surat ini, mana yang paling ingin kita kenal lebih dalam?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "“Gunung saja bisa retak karena Al-Qur'an. Semoga hati kita tidak lebih keras dari batu.”"
   },
   {
@@ -1044,7 +1038,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence Penutup",
+   "label": "Kalimat Kunci",
    "text": "“Benteng bisa runtuh dan persekutuan bisa bubar. Hati yang bersih dan bersandar kepada Allah tetap berdiri.”"
   },
   {
@@ -1054,9 +1048,9 @@
   }
  ],
  "source": {
-  "fileId": "1VAbMNy3Pa8vcoHkf9I_0CsB8SwUvCEz0",
+  "fileId": "1vl4RP4FURJF_Eaf7Xd0-ekOVhCaimBFI",
   "fileName": "Inspirasi_Quran_Al-Hasyr.docx",
-  "modifiedTime": "2026-11-29T01:30:28.154Z",
-  "updatedAt": "2026-11-29T01:30:28.154Z"
+  "modifiedTime": "2026-12-03T05:47:02.534Z",
+  "updatedAt": "2026-12-03T05:47:02.534Z"
  }
 }
