@@ -61,30 +61,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Az-Zalzalah",
-   "width": 345,
-   "height": 354,
-   "src": "/img/surat/az-zalzalah/gambar-1-b6cdc026e0.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini bergerak dari yang paling besar ke yang paling kecil."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Baca gambarnya dari atas ke bawah: kotak paling lebar (ayat 1-3) berisi gempa yang mengguncang seluruh bumi, lalu kotak tengah yang lebih sempit (ayat 4-6) berisi bumi yang bercerita dan manusia yang diperlihatkan amalnya."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Di bawah kata \"maka...\", dua kotak kecil berdampingan (ayat 7 dan ayat 8) adalah kesimpulannya, dan panah dua arah di antaranya menandakan kebaikan dan keburukan ditimbang dengan ukuran yang sama."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Panah oranye di kanan merangkum arah gerak itu, dari gempa seluruh bumi sampai seberat zarrah."
+   "text": "Inti surat ini: pada hari pembalasan, bumi menjadi saksi, dan setiap amal, sekecil apa pun, akan diperlihatkan."
   },
   {
    "type": "h3",
@@ -95,12 +73,44 @@
    "type": "image",
    "alt": "Peta struktur Surat Az-Zalzalah",
    "width": 400,
-   "height": 176,
-   "src": "/img/surat/az-zalzalah/gambar-2-5488325028.png"
+   "height": 209,
+   "src": "/img/surat/az-zalzalah/gambar-1-03a4765332.png"
   },
   {
    "type": "p",
-   "text": "Surat sebelumnya, Al-Bayyinah, ditutup dengan balasan bagi orang yang ingkar dan orang yang beriman. Az-Zalzalah lalu menceritakan bagaimana hari pembalasan itu dimulai. Surat sesudahnya, Al-'Adiyat, kembali menyebut saat isi kubur dikeluarkan, sambil menyorot manusia yang terlalu cinta harta."
+   "text": "Al-Bayyinah membagi manusia menjadi sebaik-baik dan seburuk-buruk makhluk, lalu Az-Zalzalah menunjukkan hari ketika amal sekecil zarrah pun diperlihatkan."
+  },
+  {
+   "type": "p",
+   "text": "Az-Zalzalah menyebut bumi mengeluarkan beban beratnya, lalu Al-'Adiyat menyebut isi kubur dikeluarkan."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Az-Zalzalah",
+   "width": 420,
+   "height": 417,
+   "src": "/img/surat/az-zalzalah/gambar-2-435ba34641.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak dari yang paling besar ke yang paling kecil."
+  },
+  {
+   "type": "p",
+   "text": "A (ayat 1-3, seluruh bumi): bumi berguncang sehebat-hebatnya dan mengeluarkan isinya, sampai manusia bertanya, \"Apa yang terjadi pada bumi ini?\""
+  },
+  {
+   "type": "p",
+   "text": "B (ayat 4-6, setiap manusia): bumi menceritakan semua yang terjadi di atasnya atas perintah Allah, lalu manusia keluar terpencar untuk diperlihatkan amalnya."
+  },
+  {
+   "type": "p",
+   "text": "C dan C' (ayat 7-8, seberat zarrah, butiran paling kecil): kebaikan seberat zarrah akan dilihat, dan keburukan seberat zarrah juga akan dilihat. Keduanya ditimbang dengan ukuran yang sama."
   },
   {
    "type": "h2",
@@ -196,12 +206,12 @@
    "type": "callout",
    "variant": "reflection",
    "label": "",
-   "text": "RENUNGKAN Kalau semua yang sedang kukejar hari ini kelak dikeluarkan bumi begitu saja, apa yang ingin kubawa sebagai gantinya?"
+   "text": "Renungkan\nKalau semua yang sedang kukejar hari ini kelak dikeluarkan bumi begitu saja, apa yang ingin kubawa sebagai gantinya?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang kita perebutkan akan ditinggalkan. Yang kita lakukan untuk merebutnya akan ikut bersama kita."
   },
   {
@@ -326,12 +336,12 @@
    "type": "callout",
    "variant": "reflection",
    "label": "",
-   "text": "RENUNGKAN Kalau tempat yang kupijak hari ini diminta bercerita tentang aku, cerita apa yang akan ia sampaikan?"
+   "text": "Renungkan\nKalau tempat yang kupijak hari ini diminta bercerita tentang aku, cerita apa yang akan ia sampaikan?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Tidak ada tempat yang benar-benar sepi. Yang ada hanya saksi yang belum diminta bicara."
   },
   {
@@ -417,12 +427,12 @@
    "type": "callout",
    "variant": "reflection",
    "label": "",
-   "text": "RENUNGKAN Hal apa yang selama ini kutunda karena merasa masih punya banyak waktu?"
+   "text": "Renungkan\nHal apa yang selama ini kutunda karena merasa masih punya banyak waktu?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hidup ini persinggahan untuk minum. Isi bekal sebelum rombongan berangkat."
   },
   {
@@ -523,12 +533,12 @@
    "type": "callout",
    "variant": "reflection",
    "label": "",
-   "text": "RENUNGKAN Kebaikan kecil apa yang selama ini kuanggap tidak penting, dan keburukan kecil apa yang kuanggap tidak apa-apa?"
+   "text": "Renungkan\nKebaikan kecil apa yang selama ini kuanggap tidak penting, dan keburukan kecil apa yang kuanggap tidak apa-apa?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Di timbangan Allah, tidak ada yang \"cuma\"."
   },
   {
@@ -572,14 +582,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Bumi mencatat dalam diam. Mari isi catatan itu dengan hal-hal kecil yang kelak kita senang melihatnya."
   }
  ],
  "source": {
-  "fileId": "14A5Tgm5ok93y7EkeQ88OhTjm7JltXmy4",
+  "fileId": "1mpm-INKddPcEK88ajvLaSMaCAUgI7smB",
   "fileName": "Inspirasi_Quran_Az-Zalzalah.docx",
-  "modifiedTime": "2026-12-01T03:19:29.689Z",
-  "updatedAt": "2026-12-01T03:19:29.689Z"
+  "modifiedTime": "2026-12-02T23:43:16.357Z",
+  "updatedAt": "2026-12-02T23:43:16.357Z"
  }
 }

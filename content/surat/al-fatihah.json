@@ -118,48 +118,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Fatihah",
-   "width": 600,
-   "height": 470,
-   "src": "/img/surat/al-fatihah/gambar-1-e9de1b042d.png"
-  },
-  {
    "type": "p",
-   "text": "Gambar ini dibaca dari atas ke bawah."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Al-Fatihah terbagi menjadi tiga bagian, seperti yang ditandai kurung di sisi kiri: mengenal, pusat, dan meminta."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Ayat 1 sampai 4 seluruhnya tentang Allah: siapa Dia dan bagaimana sifat-Nya. Ayat 5 berdiri di tengah, satu-satunya ayat yang berbicara tentang Allah dan tentang kita sekaligus."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Ayat 6 dan 7 berisi permintaan kita. Pembagian ini sama dengan pembagian dalam hadits qudsi tadi: bagian untuk Allah, bagian antara Allah dan hamba, lalu bagian untuk hamba."
-  },
-  {
-   "type": "p",
-   "text": "Garis lengkung di sisi kanan menunjukkan ayat-ayat yang bisa kita baca berpasangan."
-  },
-  {
-   "type": "li",
-   "n": 4,
-   "text": "Garis luar menghubungkan ayat 1 sampai 3 dengan ayat 7: di awal kasih sayang Allah disebut sebagai sifat-Nya, di akhir kasih sayang itu muncul sebagai nikmat yang sudah sampai kepada manusia."
-  },
-  {
-   "type": "li",
-   "n": 5,
-   "text": "Garis dalam menghubungkan ayat 4 dengan ayat 6: yang satu menyebut tujuan akhir, yaitu hari pembalasan, dan yang lain meminta jalan menuju ke sana."
-  },
-  {
-   "type": "p",
-   "text": "Kotak kuning di tengah adalah pusatnya, ayat 5, dengan dua kalimat yang dibuat sejajar: hanya Engkau yang kami sembah, dan hanya Engkau tempat kami minta tolong. Semua ayat di atasnya menjadi alasan untuk mengucapkan kalimat ini, dan semua ayat di bawahnya adalah permintaan yang lahir setelah kita mengucapkannya."
+   "text": "Inti surat ini: semua isi surat bertumpu pada satu kalimat di tengahnya, \"hanya kepada Engkau\": ayat sebelumnya menjadi alasan untuk mengucapkannya, dan ayat sesudahnya adalah permintaan yang lahir darinya."
   },
   {
    "type": "h3",
@@ -167,27 +127,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Al-Fatihah adalah surat pertama dalam susunan mushaf, jadi tidak ada surat sebelumnya. Perlu diingat juga bahwa Al-Fatihah bukan wahyu yang pertama turun. Wahyu pertama adalah awal surat Al-'Alaq. Posisi Al-Fatihah di halaman pertama adalah susunan mushaf yang ditetapkan, bukan urutan turunnya."
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Fatihah",
+   "width": 400,
+   "height": 223,
+   "src": "/img/surat/al-fatihah/gambar-1-3974f6525c.png"
   },
   {
    "type": "p",
-   "text": "Hubungannya dengan surat sesudahnya justru sangat erat. Al-Fatihah ditutup dengan permintaan, \"Tunjukilah kami jalan yang lurus.\" Begitu halaman dibalik, surat Al-Baqarah dibuka dengan kalimat ini:"
-  },
-  {
-   "type": "ayah",
-   "arabic": "ذٰلِكَ الْكِتٰبُ لَا رَيْبَ فِيْهِ هُدًى لِّلْمُتَّقِيْنَ",
-   "surahNumber": 2,
-   "surahName": "Al-Baqarah",
-   "ayahs": [
-    2
-   ],
-   "ref": "QS. Al-Baqarah: 2",
-   "translation": "Kitab (Al-Qur'an) ini tidak ada keraguan padanya; petunjuk bagi mereka yang bertakwa,"
+   "text": "Al-Fatihah adalah surat pertama dalam mushaf, jadi tidak ada surat sebelumnya."
   },
   {
    "type": "p",
-   "text": "Kita meminta petunjuk, dan halaman berikutnya langsung menjawab: ini petunjuknya. Seluruh Al-Qur'an setelah Al-Fatihah bisa dibaca sebagai jawaban panjang atas satu doa pendek. Karena itu surat ini layak disebut Pembuka: ia adalah permintaan, dan sisa mushaf adalah jawabannya."
+   "text": "Al-Fatihah berakhir dengan permintaan ditunjukkan jalan yang lurus, lalu Al-Baqarah dibuka dengan Kitab yang menjadi petunjuk."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Fatihah",
+   "width": 420,
+   "height": 490,
+   "src": "/img/surat/al-fatihah/gambar-2-c911bdb138.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak dari mengenal Allah, ke janji di tengah, lalu ke permintaan kita. Huruf yang sama menandai pasangan."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A menyebut kasih sayang Allah sebagai sifat-Nya, Maha Pengasih dan Maha Penyayang. A' memperlihatkan kasih sayang itu sudah sampai kepada manusia, yaitu jalan orang-orang yang diberi nikmat, bukan yang dimurkai dan bukan yang sesat."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': B menyebut Allah pemilik Hari Pembalasan, ujung perjalanan setiap manusia. B' meminta jalan yang lurus menuju ujung perjalanan itu."
+  },
+  {
+   "type": "p",
+   "text": "C di tengah: hanya Engkau yang kami sembah, dan hanya Engkau tempat kami minta tolong. Inilah satu-satunya ayat yang berbicara tentang Allah dan tentang kita sekaligus, bagian antara Allah dan hamba-Nya dalam hadits qudsi tadi."
   },
   {
    "type": "h2",
@@ -287,7 +267,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Gagal di hasil, bukan gagal sebagai manusia."
   },
   {
@@ -388,7 +368,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Kita hanya pengantar pujian. Alamat aslinya selalu Allah."
   },
   {
@@ -515,7 +495,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Dunia bukan episode terakhir. Jangan menilai seluruh cerita dari satu episode."
   },
   {
@@ -624,7 +604,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Hanya Engkau yang kami sembah, dan untuk menyembah-Mu pun, kami butuh Engkau."
   },
   {
@@ -729,7 +709,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Sering kali kita sudah tahu yang benar. Yang belum ada adalah keberanian untuk berubah."
   },
   {
@@ -832,7 +812,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Jalan yang lurus sudah dilalui orang-orang terbaik, dan kita diundang berjalan bersama mereka."
   },
   {
@@ -881,7 +861,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Golden Sentence",
+   "label": "Kalimat Kunci",
    "text": "Al-Fatihah tidak menunggu untuk diselesaikan. Ia menunggu kita hadir."
   },
   {
@@ -890,9 +870,9 @@
   }
  ],
  "source": {
-  "fileId": "1pifoAUtVBqO1kQeId8dZuXmfEiOrm0S0",
+  "fileId": "1zj1_K2yE2PQzvRtg37eRJObzb6jjyyfl",
   "fileName": "Inspirasi_Quran_Al-Fatihah.docx",
-  "modifiedTime": "2026-11-27T23:29:08.338Z",
-  "updatedAt": "2026-11-27T23:29:08.338Z"
+  "modifiedTime": "2026-12-03T00:13:40.903Z",
+  "updatedAt": "2026-12-03T00:13:40.903Z"
  }
 }

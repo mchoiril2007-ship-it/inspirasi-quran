@@ -80,7 +80,10 @@ export function buatRingkas(doc: Doc): Ringkas | null {
   let peta: Ringkas['peta'] = null;
   if (data) peta = { tipe: 'data', data };
   else {
-    const blokPeta = bagianH2(B, 'Peta Surat');
+    let blokPeta = bagianH2(B, 'Peta Surat');
+    // format baru: gambar hubungan antarsurat dulu, peta bagian surat setelah sub-judul "Bagian-Bagian Surat"
+    const bb = blokPeta.findIndex((b) => b.type === 'h3' && /bagian-bagian surat/i.test((b as any).text || ''));
+    if (bb >= 0) blokPeta = blokPeta.slice(bb + 1);
     const gi = blokPeta.findIndex((b) => b.type === 'image');
     if (gi >= 0) {
       const g = blokPeta[gi] as any;

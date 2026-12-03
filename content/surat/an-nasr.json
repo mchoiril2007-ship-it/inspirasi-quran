@@ -96,33 +96,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat An-Nasr",
-   "width": 300,
-   "height": 356,
-   "src": "/img/surat/an-nasr/gambar-1-42d3c34a31.png"
-  },
-  {
    "type": "p",
-   "text": "Seluruh surat ini satu kalimat panjang: \"apabila ... maka ...\". Bingkai atas adalah bagian luar, yaitu hal-hal yang terjadi di dunia dan bisa dilihat semua orang. Bingkai bawah adalah bagian dalam, yaitu jawaban yang diminta dari hati."
-  },
-  {
-   "type": "p",
-   "text": "Di bagian luar ada dua kotak yang berdampingan."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Kotak kiri (ayat 1) adalah yang Allah datangkan: pertolongan dan kemenangan. Kotak kanan (ayat 2) adalah yang Rasulullah ﷺ saksikan: manusia masuk agama Allah berbondong-bondong."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Panah dua arah di antaranya menandakan keduanya sejajar, sama-sama tanda bahwa pertolongan Allah sudah nyata."
-  },
-  {
-   "type": "p",
-   "text": "Panah ke bawah adalah kata \"maka\". Di bagian dalam ada tiga langkah dari kiri ke kanan: sucikan Allah, puji Allah, dan minta ampun. Warnanya makin pekat karena langkahnya makin dalam. Kotak paling bawah adalah penutup surat."
+   "text": "Inti surat ini: keberhasilan yang terlihat di luar dijawab dengan kerendahan hati di dalam: makin besar kemenangan, makin dalam kita kembali kepada Allah."
   },
   {
    "type": "h3",
@@ -130,8 +105,43 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat An-Nasr",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/an-nasr/gambar-1-58601798ad.png"
+  },
+  {
    "type": "p",
-   "text": "Al-Kafirun dan Al-Lahab turun di Makkah, jauh sebelum An-Nasr, jadi hubungan ini soal letak di mushaf (Al-Qur'an yang kita baca), bukan urutan kejadian. Surat sebelumnya, Al-Kafirun, berisi sikap tegas Rasulullah ﷺ untuk tidak menukar keyakinan, di masa umat Islam masih sedikit dan ditekan. An-Nasr seperti menjawab pertanyaan yang tersisa dari sikap itu: siapa yang akhirnya menang? Surat sesudahnya, Al-Lahab, berbicara tentang Abu Lahab, paman Rasulullah ﷺ sendiri, yang binasa dalam permusuhannya. Letaknya tepat setelah gambaran orang-orang dari berbagai kabilah yang datang masuk Islam. Kontrasnya terasa: orang-orang dari jauh datang, sementara kerabat terdekat justru tertinggal."
+   "text": "Al-Kafirun memegang teguh batas agama saat umat Islam masih sedikit, lalu An-Nasr menyebut manusia masuk agama Allah berbondong-bondong."
+  },
+  {
+   "type": "p",
+   "text": "An-Nasr menyebut orang-orang dari jauh datang masuk agama Allah, lalu Al-Lahab menyebut paman Nabi ﷺ sendiri yang binasa dalam permusuhannya."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat An-Nasr",
+   "width": 420,
+   "height": 361,
+   "src": "/img/surat/an-nasr/gambar-2-2645df8c71.png"
+  },
+  {
+   "type": "p",
+   "text": "Seluruh surat ini satu kalimat panjang: \"apabila ... maka ...\"."
+  },
+  {
+   "type": "p",
+   "text": "A: yang terjadi di luar dan bisa dilihat semua orang. Ayat 1 adalah yang Allah datangkan: pertolongan dan kemenangan. Ayat 2 adalah yang Rasulullah ﷺ saksikan: manusia masuk agama Allah berbondong-bondong. Keduanya sama-sama tanda bahwa pertolongan Allah sudah nyata."
+  },
+  {
+   "type": "p",
+   "text": "B: jawaban yang diminta dari hati, dalam tiga langkah yang makin dalam. Sucikan Allah dari anggapan bahwa ini hasil kehebatan kita, puji Dia atas nikmat itu, lalu minta ampun atas yang kurang selama perjalanan. Surat ditutup dengan kabar bahwa Dia Maha Penerima tobat."
   },
   {
    "type": "h2",
@@ -217,13 +227,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri Sendiri",
+   "label": "",
    "text": "Dari keberhasilan terakhir kita, bagian mana yang sebenarnya di luar kendali kita, tapi tetap terjadi?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kita yang berusaha, tapi pintu pertolongan selalu Allah yang membuka."
   },
   {
@@ -308,13 +318,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri Sendiri",
+   "label": "",
    "text": "Usaha baik apa yang sedang kita jalani dengan hasil yang belum terlihat, dan apakah kita masih setia merawatnya?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang datang satu per satu bukan kegagalan. Kadang itu cara Allah menyiapkan hari yang ramai."
   },
   {
@@ -415,13 +425,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Pertanyaan Untuk Diri Sendiri",
+   "label": "",
    "text": "Dari keberhasilan yang baru kita raih, kekurangan apa dalam prosesnya yang selama ini kita biarkan tertutup oleh rasa senang?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Semakin tinggi Allah mengangkat kita, semakin dalam kita perlu merunduk."
   },
   {
@@ -474,14 +484,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kemenangan yang sesungguhnya adalah tetap ingat kepada siapa kita menunduk."
   }
  ],
  "source": {
-  "fileId": "11BuUg3I-TYc0lxxQ_n2EyhK1rpzti8U3",
+  "fileId": "1NZqpK0FRdW8cmzQduRaqSGN1nprUX5p6",
   "fileName": "Inspirasi_Quran_An-Nasr.docx",
-  "modifiedTime": "2026-11-29T00:44:52.365Z",
-  "updatedAt": "2026-11-29T00:44:52.365Z"
+  "modifiedTime": "2026-12-03T00:16:14.877Z",
+  "updatedAt": "2026-12-03T00:16:14.877Z"
  }
 }

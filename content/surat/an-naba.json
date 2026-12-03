@@ -73,30 +73,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat An-Naba'",
-   "width": 300,
-   "height": 352,
-   "src": "/img/surat/an-naba/gambar-1-ae3de32c1f.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini tersusun berpasang-pasangan, dengan Hari Keputusan sebagai pusatnya."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Baca gambarnya dari atas ke bawah: dari orang-orang yang ramai berdebat (ayat 1-5), ke kehidupan dunia yang serba berpasangan (ayat 6-16), sampai ke kotak gelap di tengah (ayat 17-20)."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Dari kotak itu jalan terbelah dua, kotak kiri untuk yang melampaui batas dan kotak kanan untuk orang bertakwa, lalu semuanya bertemu lagi di hadapan Allah (ayat 37-40)."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Garis lengkung di kanan menghubungkan bagian yang berpasangan: kotak paling atas dengan kotak paling bawah, dan kotak kedua dengan dua kotak yang terbelah."
+   "text": "Inti surat ini: berita besar yang diperdebatkan manusia, yaitu Hari Keputusan, pasti datang pada waktu yang sudah ditetapkan, dan hidup yang tertata berpasangan menjadi tandanya."
   },
   {
    "type": "h3",
@@ -106,13 +84,45 @@
   {
    "type": "image",
    "alt": "Peta struktur Surat An-Naba'",
-   "width": 375,
-   "height": 196,
-   "src": "/img/surat/an-naba/gambar-2-5feecbb3b1.png"
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/an-naba/gambar-1-1ef4c49419.png"
   },
   {
    "type": "p",
-   "text": "Surat sebelumnya, Al-Mursalat, bertanya, “Tahukah kamu apa Hari Keputusan itu?”, dan An-Naba menjawabnya di ayat 17: hari itu sudah ditetapkan waktunya. Surat sesudahnya, An-Nazi'at, melanjutkan gambaran ayat terakhir An-Naba: hari ketika manusia teringat semua yang pernah ia kerjakan."
+   "text": "Al-Mursalat bertanya apa itu Hari Keputusan, lalu An-Naba' menjawab bahwa waktunya sudah ditetapkan."
+  },
+  {
+   "type": "p",
+   "text": "An-Naba' berakhir dengan hari manusia melihat hasil tangannya, lalu An-Nazi'at menyebut hari manusia teringat semua usahanya."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat An-Naba'",
+   "width": 420,
+   "height": 501,
+   "src": "/img/surat/an-naba/gambar-2-175d8c1f81.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini tersusun berpasang-pasangan, dengan Hari Keputusan di pusatnya. Huruf yang sama menandai pasangan."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A, di dunia orang-orang ramai bertanya dan berdebat tentang berita besar itu. A', pada hari itu semuanya terdiam di hadapan Allah, dan yang dulu berdebat kini menyesal."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': B, hidup di dunia serba berpasangan, bumi dan gunung, laki-laki dan perempuan, malam dan siang. B', pada hari itu manusia dipisah menjadi dua jalan, jalan orang yang melampaui batas dan jalan orang bertakwa."
+  },
+  {
+   "type": "p",
+   "text": "C di tengah: Hari Keputusan, hari yang sudah ditetapkan waktunya, saat semua yang berpasangan dipisahkan."
   },
   {
    "type": "h2",
@@ -127,7 +137,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "عَمَّ يَتَسَاۤءَلُوْنَۚ ﴿١﴾\nعَنِ النَّبَاِ الْعَظِيْمِۙ ﴿٢﴾\nالَّذِيْ هُمْ فِيْهِ مُخْتَلِفُوْنَۗ ﴿٣﴾",
+   "arabic": "عَمَّ يَتَسَاۤءَلُوْنَۚ ﴿١﴾ عَنِ النَّبَاِ الْعَظِيْمِۙ ﴿٢﴾ الَّذِيْ هُمْ فِيْهِ مُخْتَلِفُوْنَۗ ﴿٣﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -182,7 +192,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang"
   },
   {
@@ -206,7 +216,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ramai membicarakan hari itu belum tentu sedang bersiap menyambutnya."
   },
   {
@@ -220,7 +230,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "كَلَّا سَيَعْلَمُوْنَۙ ﴿٤﴾\nثُمَّ كَلَّا سَيَعْلَمُوْنَ ﴿٥﴾",
+   "arabic": "كَلَّا سَيَعْلَمُوْنَۙ ﴿٤﴾ ثُمَّ كَلَّا سَيَعْلَمُوْنَ ﴿٥﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -245,7 +255,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اَلَمْ نَجْعَلِ الْاَرْضَ مِهٰدًاۙ ﴿٦﴾\nوَّالْجِبَالَ اَوْتَادًاۖ ﴿٧﴾",
+   "arabic": "اَلَمْ نَجْعَلِ الْاَرْضَ مِهٰدًاۙ ﴿٦﴾ وَّالْجِبَالَ اَوْتَادًاۖ ﴿٧﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -294,7 +304,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "وَّجَعَلْنَا نَوْمَكُمْ سُبَاتًاۙ ﴿٩﴾\nوَّجَعَلْنَا الَّيْلَ لِبَاسًاۙ ﴿١٠﴾\nوَّجَعَلْنَا النَّهَارَ مَعَاشًاۚ ﴿١١﴾",
+   "arabic": "وَّجَعَلْنَا نَوْمَكُمْ سُبَاتًاۙ ﴿٩﴾ وَّجَعَلْنَا الَّيْلَ لِبَاسًاۙ ﴿١٠﴾ وَّجَعَلْنَا النَّهَارَ مَعَاشًاۚ ﴿١١﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -349,7 +359,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-2"
   },
   {
@@ -373,7 +383,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Setiap pagi Allah membangunkan kita. Begitu pula kelak Dia membangkitkan kita."
   },
   {
@@ -387,7 +397,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًاۙ ﴿١٢﴾\nوَّجَعَلْنَا سِرَاجًا وَّهَّاجًاۖ ﴿١٣﴾\nوَّاَنْزَلْنَا مِنَ الْمُعْصِرٰتِ مَاۤءً ثَجَّاجًاۙ ﴿١٤﴾\nلِّنُخْرِجَ بِهٖ حَبًّا وَّنَبَاتًاۙ ﴿١٥﴾\nوَّجَنّٰتٍ اَلْفَافًاۗ ﴿١٦﴾",
+   "arabic": "وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًاۙ ﴿١٢﴾ وَّجَعَلْنَا سِرَاجًا وَّهَّاجًاۖ ﴿١٣﴾ وَّاَنْزَلْنَا مِنَ الْمُعْصِرٰتِ مَاۤءً ثَجَّاجًاۙ ﴿١٤﴾ لِّنُخْرِجَ بِهٖ حَبًّا وَّنَبَاتًاۙ ﴿١٥﴾ وَّجَنّٰتٍ اَلْفَافًاۗ ﴿١٦﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -415,7 +425,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اِنَّ يَوْمَ الْفَصْلِ كَانَ مِيْقَاتًاۙ ﴿١٧﴾\nيَّوْمَ يُنْفَخُ فِى الصُّوْرِ فَتَأْتُوْنَ اَفْوَاجًاۙ ﴿١٨﴾\nوَّفُتِحَتِ السَّمَاۤءُ فَكَانَتْ اَبْوَابًاۙ ﴿١٩﴾\nوَّسُيِّرَتِ الْجِبَالُ فَكَانَتْ سَرَابًاۗ ﴿٢٠﴾",
+   "arabic": "اِنَّ يَوْمَ الْفَصْلِ كَانَ مِيْقَاتًاۙ ﴿١٧﴾ يَّوْمَ يُنْفَخُ فِى الصُّوْرِ فَتَأْتُوْنَ اَفْوَاجًاۙ ﴿١٨﴾ وَّفُتِحَتِ السَّمَاۤءُ فَكَانَتْ اَبْوَابًاۙ ﴿١٩﴾ وَّسُيِّرَتِ الْجِبَالُ فَكَانَتْ سَرَابًاۗ ﴿٢٠﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -475,7 +485,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-3"
   },
   {
@@ -499,7 +509,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Keadilan yang tertunda bukan keadilan yang batal. Tanggalnya sudah ditetapkan."
   },
   {
@@ -513,7 +523,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًاۙ ﴿٢١﴾\nلِّلطّٰغِيْنَ مَاٰبًاۙ ﴿٢٢﴾\nلّٰبِثِيْنَ فِيْهَآ اَحْقَابًاۚ ﴿٢٣﴾\nلَا يَذُوْقُوْنَ فِيْهَا بَرْدًا وَّلَا شَرَابًاۙ ﴿٢٤﴾\nاِلَّا حَمِيْمًا وَّغَسَّاقًاۙ ﴿٢٥﴾\nجَزَاۤءً وِّفَاقًاۗ ﴿٢٦﴾",
+   "arabic": "اِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًاۙ ﴿٢١﴾ لِّلطّٰغِيْنَ مَاٰبًاۙ ﴿٢٢﴾ لّٰبِثِيْنَ فِيْهَآ اَحْقَابًاۚ ﴿٢٣﴾ لَا يَذُوْقُوْنَ فِيْهَا بَرْدًا وَّلَا شَرَابًاۙ ﴿٢٤﴾ اِلَّا حَمِيْمًا وَّغَسَّاقًاۙ ﴿٢٥﴾ جَزَاۤءً وِّفَاقًاۗ ﴿٢٦﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -542,7 +552,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اِنَّهُمْ كَانُوْا لَا يَرْجُوْنَ حِسَابًاۙ ﴿٢٧﴾\nوَّكَذَّبُوْا بِاٰيٰتِنَا كِذَّابًاۗ ﴿٢٨﴾\nوَكُلَّ شَيْءٍ اَحْصَيْنٰهُ كِتٰبًاۙ ﴿٢٩﴾\nفَذُوْقُوْا فَلَنْ نَّزِيْدَكُمْ اِلَّا عَذَابًا ࣖ ﴿٣٠﴾",
+   "arabic": "اِنَّهُمْ كَانُوْا لَا يَرْجُوْنَ حِسَابًاۙ ﴿٢٧﴾ وَّكَذَّبُوْا بِاٰيٰتِنَا كِذَّابًاۗ ﴿٢٨﴾ وَكُلَّ شَيْءٍ اَحْصَيْنٰهُ كِتٰبًاۙ ﴿٢٩﴾ فَذُوْقُوْا فَلَنْ نَّزِيْدَكُمْ اِلَّا عَذَابًا ࣖ ﴿٣٠﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -598,7 +608,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-4"
   },
   {
@@ -622,7 +632,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang tidak pernah kita hitung tetap dihitung. Lebih baik kita menghitungnya lebih dulu."
   },
   {
@@ -636,7 +646,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اِنَّ لِلْمُتَّقِيْنَ مَفَازًاۙ ﴿٣١﴾\nحَدَاۤىِٕقَ وَاَعْنَابًاۙ ﴿٣٢﴾\nوَّكَوَاعِبَ اَتْرَابًاۙ ﴿٣٣﴾\nوَّكَأْسًا دِهَاقًاۗ ﴿٣٤﴾",
+   "arabic": "اِنَّ لِلْمُتَّقِيْنَ مَفَازًاۙ ﴿٣١﴾ حَدَاۤىِٕقَ وَاَعْنَابًاۙ ﴿٣٢﴾ وَّكَوَاعِبَ اَتْرَابًاۙ ﴿٣٣﴾ وَّكَأْسًا دِهَاقًاۗ ﴿٣٤﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -663,7 +673,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "لَا يَسْمَعُوْنَ فِيْهَا لَغْوًا وَّلَا كِذَّابًا ﴿٣٥﴾\nجَزَاۤءً مِّنْ رَّبِّكَ عَطَاۤءً حِسَابًاۙ ﴿٣٦﴾",
+   "arabic": "لَا يَسْمَعُوْنَ فِيْهَا لَغْوًا وَّلَا كِذَّابًا ﴿٣٥﴾ جَزَاۤءً مِّنْ رَّبِّكَ عَطَاۤءً حِسَابًاۙ ﴿٣٦﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -688,7 +698,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "رَّبِّ السَّمٰوٰتِ وَالْاَرْضِ وَمَا بَيْنَهُمَا الرَّحْمٰنِ لَا يَمْلِكُوْنَ مِنْهُ خِطَابًاۚ ﴿٣٧﴾\nيَوْمَ يَقُوْمُ الرُّوْحُ وَالْمَلٰۤىِٕكَةُ صَفًّاۙ لَّا يَتَكَلَّمُوْنَ اِلَّا مَنْ اَذِنَ لَهُ الرَّحْمٰنُ وَقَالَ صَوَابًا ﴿٣٨﴾",
+   "arabic": "رَّبِّ السَّمٰوٰتِ وَالْاَرْضِ وَمَا بَيْنَهُمَا الرَّحْمٰنِ لَا يَمْلِكُوْنَ مِنْهُ خِطَابًاۚ ﴿٣٧﴾ يَوْمَ يَقُوْمُ الرُّوْحُ وَالْمَلٰۤىِٕكَةُ صَفًّاۙ لَّا يَتَكَلَّمُوْنَ اِلَّا مَنْ اَذِنَ لَهُ الرَّحْمٰنُ وَقَالَ صَوَابًا ﴿٣٨﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -713,7 +723,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "ذٰلِكَ الْيَوْمُ الْحَقُّۚ فَمَنْ شَاۤءَ اتَّخَذَ اِلٰى رَبِّهٖ مَاٰبًا ﴿٣٩﴾\nاِنَّآ اَنْذَرْنٰكُمْ عَذَابًا قَرِيْبًا ەۙ يَّوْمَ يَنْظُرُ الْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُوْلُ الْكٰفِرُ يٰلَيْتَنِيْ كُنْتُ تُرَابًا ࣖ ﴿٤٠﴾",
+   "arabic": "ذٰلِكَ الْيَوْمُ الْحَقُّۚ فَمَنْ شَاۤءَ اتَّخَذَ اِلٰى رَبِّهٖ مَاٰبًا ﴿٣٩﴾ اِنَّآ اَنْذَرْنٰكُمْ عَذَابًا قَرِيْبًا ەۙ يَّوْمَ يَنْظُرُ الْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُوْلُ الْكٰفِرُ يٰلَيْتَنِيْ كُنْتُ تُرَابًا ࣖ ﴿٤٠﴾",
    "surahNumber": 78,
    "surahName": "An-Naba'",
    "ayahs": [
@@ -767,7 +777,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-5"
   },
   {
@@ -791,7 +801,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Penyesalan hari ini masih bisa mengubah arah. Penyesalan di hari itu hanya bisa berandai-andai."
   },
   {
@@ -839,14 +849,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hari itu pasti datang. Yang masih bisa kita pilih adalah dalam keadaan apa kita menyambutnya."
   }
  ],
  "source": {
-  "fileId": "1skC-BJUWs1Tl0IkRx_FiDxHSB5jzsY3k",
+  "fileId": "1e5SQb0OODVkt7MZH458O3fphLfqnxbIE",
   "fileName": "Inspirasi_Quran_An_Naba.docx",
-  "modifiedTime": "2026-12-02T06:33:16.192Z",
-  "updatedAt": "2026-12-02T06:33:16.192Z"
+  "modifiedTime": "2026-12-02T23:40:16.226Z",
+  "updatedAt": "2026-12-02T23:40:16.226Z"
  }
 }

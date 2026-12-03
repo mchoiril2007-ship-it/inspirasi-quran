@@ -65,30 +65,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat At-Tin",
-   "width": 325,
-   "height": 310,
-   "src": "/img/surat/at-tin/gambar-1-9171728c6d.png"
-  },
-  {
    "type": "p",
-   "text": "Bacalah gambar ini dari atas ke bawah."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Baris paling atas berisi tiga sumpah (ayat 1 sampai 3); warnanya makin gelap dari kiri ke kanan karena tempatnya makin mulia, dan ketiganya disatukan oleh satu garis yang turun ke kotak tengah (ayat 4): manusia dibuat tegak dalam bentuk terbaik."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Dari kotak itu jalannya bercabang dua ke bawah. Cabang kiri menuju kotak abu-abu (ayat 5), jatuh ke tempat paling rendah, yang diberi tanda jantung surat karena di sanalah peringatan utamanya; cabang kanan menuju kotak ayat 6, orang yang tetap tegak karena iman dan amal saleh."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Kedua cabang berakhir di kotak bergaris putus-putus (ayat 7 dan 8), berisi dua pertanyaan yang jawabannya diserahkan kepada kita."
+   "text": "Inti surat ini: manusia dibuat tegak dalam bentuk terbaik, dan ia bisa jatuh ke tempat paling rendah kecuali dijaga oleh iman dan amal saleh."
   },
   {
    "type": "h3",
@@ -98,13 +76,49 @@
   {
    "type": "image",
    "alt": "Peta struktur Surat At-Tin",
-   "width": 380,
-   "height": 200,
-   "src": "/img/surat/at-tin/gambar-2-fdd5896e5d.png"
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/at-tin/gambar-1-31c7813099.png"
   },
   {
    "type": "p",
-   "text": "Surat sebelumnya, Asy-Syarh, menghibur Nabi ﷺ bahwa bersama kesulitan ada kemudahan; At-Tin lalu bersumpah dengan tempat Nabi Isa, Nabi Musa, dan Nabi Muhammad ﷺ, para nabi yang juga berjuang. Surat sesudahnya, Al-Alaq, menyambung ayat 4: At-Tin menyebut manusia diciptakan dalam bentuk terbaik, Al-Alaq menyebut asalnya, yaitu segumpal darah, lalu memberinya perintah pertama: membaca."
+   "text": "Asy-Syarh menghibur Nabi ﷺ bahwa bersama kesulitan ada kemudahan, lalu At-Tin menunjukkan para nabi yang juga berjuang."
+  },
+  {
+   "type": "p",
+   "text": "At-Tin menyebut manusia diciptakan dalam bentuk terbaik, lalu Al-Alaq menyebut asalnya dari segumpal darah."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat At-Tin",
+   "width": 420,
+   "height": 451,
+   "src": "/img/surat/at-tin/gambar-2-fe26020f6b.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak dari kemuliaan manusia, ke dua jalan yang bisa ia tempuh, lalu ditutup dengan dua pertanyaan untuk kita."
+  },
+  {
+   "type": "p",
+   "text": "A (ayat 1-3): tiga sumpah dengan tempat para nabi, yaitu tanah tin dan zaitun tempat Nabi Isa, Gunung Sinai tempat Nabi Musa, dan Makkah, kota Nabi Muhammad ﷺ."
+  },
+  {
+   "type": "p",
+   "text": "B (ayat 4): isi sumpah itu, manusia dibuat tegak dalam bentuk terbaik."
+  },
+  {
+   "type": "p",
+   "text": "C dan C' (ayat 5-6): dua jalan dari kemuliaan itu. C: manusia bisa jatuh ke tempat paling rendah. C': yang tetap tegak adalah orang yang beriman dan beramal saleh, dan pahalanya tidak putus."
+  },
+  {
+   "type": "p",
+   "text": "D (ayat 7-8): dua pertanyaan penutup, apa lagi alasan untuk mendustakan hari pembalasan, dan bukankah Allah hakim yang paling adil?"
   },
   {
    "type": "h2",
@@ -123,7 +137,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "وَالتِّيْنِ وَالزَّيْتُوْنِ ﴿١﴾\nوَطُوْرِ سِيْنِيْنَ ﴿٢﴾\nوَهٰذَا الْبَلَدِ الْاَمِيْنِ ﴿٣﴾",
+   "arabic": "وَالتِّيْنِ وَالزَّيْتُوْنِ ﴿١﴾ وَطُوْرِ سِيْنِيْنَ ﴿٢﴾ وَهٰذَا الْبَلَدِ الْاَمِيْنِ ﴿٣﴾",
    "surahNumber": 95,
    "surahName": "At-Tin",
    "ayahs": [
@@ -132,15 +146,7 @@
     3
    ],
    "ref": "QS. At-Tin: 1–3",
-   "translation": "(1) Demi (buah) Tin dan (buah) Zaitun,"
-  },
-  {
-   "type": "p",
-   "text": "(2) demi gunung Sinai,"
-  },
-  {
-   "type": "p",
-   "text": "(3) dan demi negeri (Mekah) yang aman ini."
+   "translation": "(1) Demi (buah) Tin dan (buah) Zaitun, (2) demi gunung Sinai, (3) dan demi negeri (Mekah) yang aman ini."
   },
   {
    "type": "label",
@@ -210,7 +216,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "\"Sebelum berbicara tentang manusia, Allah mengingatkan bahwa petunjuk sudah lama dikirim.\""
   },
   {
@@ -295,7 +301,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "\"Kemuliaan manusia tidak menunggu prestasi. Ia diberikan sejak hari pertama kita diciptakan.\""
   },
   {
@@ -386,7 +392,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "\"Orang jarang jatuh karena satu dosa besar. Lebih sering karena seratus langkah kecil yang dibiarkan.\""
   },
   {
@@ -477,7 +483,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "\"Manusia bisa lupa berterima kasih. Catatan Allah tidak pernah putus.\""
   },
   {
@@ -590,7 +596,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "\"Yang lolos hari ini hanya belum sampai di sidangnya.\""
   },
   {
@@ -639,14 +645,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "\"Allah membuat kita tegak. Iman dan amal yang menjaga kita tetap berdiri.\""
   }
  ],
  "source": {
-  "fileId": "1f5oPFsNf68OPsFYrCrQdKddWpKJ4PbaR",
+  "fileId": "1rXS6RfrXeAIJbQGR87nYyaemRgiN08So",
   "fileName": "Inspirasi_Quran_At-Tin.docx",
-  "modifiedTime": "2026-12-01T22:57:15.880Z",
-  "updatedAt": "2026-12-01T22:57:15.880Z"
+  "modifiedTime": "2026-12-02T23:40:13.155Z",
+  "updatedAt": "2026-12-02T23:40:13.155Z"
  }
 }

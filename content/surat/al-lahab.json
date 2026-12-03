@@ -109,19 +109,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Lahab",
-   "width": 420,
-   "height": 336,
-   "src": "/img/surat/al-lahab/gambar-1-910bc70c1d.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini terbagi dua. Bagian A (ayat 1 sampai 3) bercerita tentang Abu Lahab, bagian B (ayat 4 dan 5) tentang istrinya. Keduanya ditempatkan sejajar karena sama-sama memusuhi Nabi dan sama-sama menanggung akibatnya."
-  },
-  {
-   "type": "p",
-   "text": "Baca tiap kolom dari atas ke bawah. Di bagian A, andalan Abu Lahab dicabut satu per satu: usahanya, lalu hartanya, sampai ujungnya api. Di bagian B, kayu bakar yang dibawa istrinya berujung pada tali di lehernya. Surat ini dibuka dengan tangan dan ditutup dengan leher."
+   "text": "Inti surat ini: semua yang diandalkan Abu Lahab dan istrinya, dari usaha sampai harta, berbalik menjadi beban yang menjerat mereka sendiri."
   },
   {
    "type": "h3",
@@ -129,12 +118,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Sebelum Al-Masad ada An-Nashr, yang mengabarkan datangnya pertolongan Allah dan orang-orang yang masuk Islam berbondong-bondong. Al-Masad lalu memperlihatkan sisi sebaliknya: kesudahan orang yang memusuhi kebenaran, padahal ia keluarga terdekat Nabi. Keduanya berdampingan di mushaf, meski An-Nashr turun di akhir masa kenabian dan Al-Masad jauh lebih awal."
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Lahab",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-lahab/gambar-1-11d05ef9d4.png"
   },
   {
    "type": "p",
-   "text": "Sesudahnya ada Al-Ikhlas. Seruan yang ditolak Abu Lahab di pasar-pasar Makkah adalah \"tidak ada tuhan selain Allah\", dan Al-Ikhlas berisi inti seruan itu. Al-Masad memperlihatkan sandaran Abu Lahab yang runtuh satu per satu: harta, anak, nama besar. Al-Ikhlas lalu menyebut satu-satunya tempat bergantung yang tidak pernah runtuh: Allah, yang tidak beranak dan tidak diperanakkan."
+   "text": "An-Nasr menyebut orang-orang dari jauh datang masuk agama Allah, lalu Al-Lahab menyebut paman Nabi ﷺ sendiri yang binasa dalam permusuhannya."
+  },
+  {
+   "type": "p",
+   "text": "Al-Lahab memperlihatkan sandaran Abu Lahab runtuh satu per satu, lalu Al-Ikhlas menyebut satu-satunya tempat bergantung yang tidak pernah runtuh."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Lahab",
+   "width": 420,
+   "height": 395,
+   "src": "/img/surat/al-lahab/gambar-2-a5948997b9.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terbagi dua kolom yang sejajar: Abu Lahab dan istrinya. Keduanya sama-sama memusuhi Nabi ﷺ dan sama-sama menanggung akibatnya."
+  },
+  {
+   "type": "p",
+   "text": "A: andalan Abu Lahab dicabut satu per satu: usahanya, lalu hartanya, sampai ujungnya api."
+  },
+  {
+   "type": "p",
+   "text": "A': kayu bakar yang dibawa istrinya, yaitu fitnah yang ia sebarkan, berujung pada tali di lehernya."
+  },
+  {
+   "type": "p",
+   "text": "Surat ini dibuka dengan tangan dan ditutup dengan leher. Yang dibanggakan di dunia berbalik menjadi beban."
   },
   {
    "type": "h2",
@@ -230,7 +254,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kata yang kita lemparkan kepada kebenaran tidak hilang di udara. Ia pulang ke alamat pengirimnya."
   },
   {
@@ -325,7 +349,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Harta bisa membeli banyak hal, kecuali alasan untuk menolak kebenaran."
   },
   {
@@ -414,7 +438,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Akhir sebuah jalan selalu sejenis dengan langkah-langkah yang mengisinya."
   },
   {
@@ -503,7 +527,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kita tidak selalu bisa memadamkan api orang lain, tapi kita selalu bisa berhenti membawakan kayunya."
   },
   {
@@ -580,7 +604,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang dekat belum tentu selamat. Yang selamat adalah yang mau mendekat."
   },
   {
@@ -590,9 +614,9 @@
   }
  ],
  "source": {
-  "fileId": "1jv0JXOEmRwW5COQ3ryfucLFujKbT-Zap",
+  "fileId": "1mhpnFSt7POPF298iNhZtw6yz-u7gEbjP",
   "fileName": "Inspirasi_Quran_Al-Masad.docx",
-  "modifiedTime": "2026-11-28T08:57:46.542Z",
-  "updatedAt": "2026-11-28T08:57:46.542Z"
+  "modifiedTime": "2026-12-03T00:16:17.308Z",
+  "updatedAt": "2026-12-03T00:16:17.308Z"
  }
 }

@@ -77,38 +77,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Falaq",
-   "width": 320,
-   "height": 375,
-   "src": "/img/surat/al-falaq/gambar-1-b40989ad03.png"
-  },
-  {
    "type": "p",
-   "text": "Gambar ini dibaca dari atas ke bawah. Kotak paling atas adalah ayat 1, satu-satunya ayat yang menyebut Allah. Ia menjadi payung: sebelum mendengar daftar ancaman, kita sudah tahu kepada siapa berlindung."
-  },
-  {
-   "type": "p",
-   "text": "Ayat 2 adalah keburukan yang paling umum, yaitu keburukan dari apa saja yang Allah ciptakan."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Tiga kotak di bawahnya, yang ditandai kurung oranye, adalah contoh khusus dari keburukan umum itu: malam yang gelap gulita, para peniup pada buhul, dan pendengki."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Ketiganya sama-sama sulit dilihat. Yang pertama tertutup gelap, yang kedua dikerjakan diam-diam, yang ketiga tersimpan di dada."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Urutannya bergerak dari keadaan alam, ke perbuatan orang lain, lalu ke isi hati."
-  },
-  {
-   "type": "p",
-   "text": "Ungkapan \"dari kejahatan\" (مِنْ شَرِّ) diulang empat kali, sementara nama Tuhan cukup disebut sekali di awal. Satu tempat berlindung cukup untuk semua ancaman itu."
+   "text": "Inti surat ini: tempat berlindung cukup satu, dan Dia cukup untuk semua keburukan, dari yang paling luas sampai yang tersembunyi di hati orang lain."
   },
   {
    "type": "h3",
@@ -116,12 +86,51 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Surat sebelumnya, Al-Ikhlas, memperkenalkan siapa Allah: Dia satu, dan hanya kepada-Nya segala sesuatu bergantung. Perlindungan adalah salah satu kebutuhan itu, dan Al-Falaq mengajarkan cara memintanya."
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Falaq",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-falaq/gambar-1-19f978972c.png"
   },
   {
    "type": "p",
-   "text": "Surat sesudahnya, An-Nas, turun berpasangan dengan Al-Falaq dan sama-sama dibuka dengan \"katakanlah, aku berlindung\". Al-Falaq meminta perlindungan dari keburukan yang datang dari luar diri: makhluk, malam, perbuatan orang, dan dengki orang lain. An-Nas menyusul dengan perlindungan dari bisikan yang masuk ke dalam dada."
+   "text": "Al-Ikhlas memperkenalkan siapa Allah, lalu Al-Falaq mengajarkan cara berlindung kepada-Nya."
+  },
+  {
+   "type": "p",
+   "text": "Al-Falaq meminta perlindungan dari keburukan di luar diri, lalu An-Nas dari bisikan di dalam dada."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Falaq",
+   "width": 420,
+   "height": 462,
+   "src": "/img/surat/al-falaq/gambar-2-0e4844e8ec.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak dari satu tempat berlindung, ke keburukan yang paling umum, lalu ke tiga contoh yang makin tersembunyi."
+  },
+  {
+   "type": "p",
+   "text": "A: satu-satunya ayat yang menyebut Allah, Tuhan yang menguasai subuh. Sebelum mendengar daftar ancaman, kita sudah tahu kepada siapa berlindung."
+  },
+  {
+   "type": "p",
+   "text": "B: keburukan yang paling umum, yaitu keburukan dari apa saja yang Allah ciptakan."
+  },
+  {
+   "type": "p",
+   "text": "C: tiga contoh khusus dari keburukan umum itu: malam yang gelap gulita, para peniup pada buhul, dan pendengki. Ketiganya sulit dilihat. Yang pertama tertutup gelap, yang kedua dikerjakan diam-diam, yang ketiga tersimpan di dada."
+  },
+  {
+   "type": "p",
+   "text": "Ungkapan \"dari kejahatan\" (مِنْ شَرِّ) diulang empat kali, sementara nama Tuhan cukup disebut sekali di awal. Satu tempat berlindung cukup untuk semua ancaman itu."
   },
   {
    "type": "h2",
@@ -231,7 +240,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Malam tidak pernah menang. Ia hanya menunggu giliran sebelum subuh datang."
   },
   {
@@ -352,7 +361,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Gelap membuat segalanya tampak lebih besar. Subuh mengembalikan ukurannya."
   },
   {
@@ -445,7 +454,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang memutus ikatan sering hanya sebuah bisikan. Yang menyambungnya kadang cukup sebuah salam."
   },
   {
@@ -538,7 +547,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Dengki memadamkan dua lampu sekaligus: nikmat orang lain, dan ketenangan hati sendiri."
   },
   {
@@ -586,14 +595,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kita tidak bisa memadamkan semua gelap. Tapi kita kenal Tuhan yang menguasai subuh."
   }
  ],
  "source": {
-  "fileId": "1w49sz88tdyhoyVD_M4P4HUl_zUmN0PrY",
+  "fileId": "1iFVAPGPOMVc3J3xNbuC-R4gJxBdLnGUi",
   "fileName": "Inspirasi_Quran_Al-Falaq.docx",
-  "modifiedTime": "2026-11-27T15:05:45.513Z",
-  "updatedAt": "2026-11-27T15:05:45.513Z"
+  "modifiedTime": "2026-12-03T00:13:46.807Z",
+  "updatedAt": "2026-12-03T00:13:46.807Z"
  }
 }

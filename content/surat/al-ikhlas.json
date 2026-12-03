@@ -85,29 +85,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Ikhlas",
-   "width": 440,
-   "height": 368,
-   "src": "/img/surat/al-ikhlas/gambar-1-360c076c3f.png"
-  },
-  {
    "type": "p",
-   "text": "Cara membaca gambar ini sederhana."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Ayat pertama adalah benihnya: Allah itu Esa. Tiga ayat berikutnya adalah cabang yang tumbuh dari benih itu."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Karena Dia Esa, semua makhluk menuju kepada-Nya. Karena Dia Esa, Dia tidak beranak dan tidak diperanakkan. Karena Dia Esa, tidak ada satu pun yang setara dengan-Nya."
-  },
-  {
-   "type": "p",
-   "text": "Garis oranye di sebelah kanan adalah bingkainya. Kata \"Esa\" (اَحَدٌ) menutup ayat pertama dan muncul lagi di akhir ayat terakhir, jadi surat ini dibuka dan dikunci oleh keesaan."
+   "text": "Inti surat ini: seluruh surat ini tumbuh dari satu kata, Esa; tiga ayat sesudahnya adalah akibat dari keesaan itu."
   },
   {
    "type": "h3",
@@ -115,12 +94,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Surat sebelumnya, Al-Lahab, menceritakan Abu Lahab, paman Nabi yang memusuhi dakwahnya dan merasa cukup dengan harta dan kedudukannya. Surat itu tidak dibuka dengan \"Katakanlah\". Di sana Allah sendiri yang menjawab permusuhan Abu Lahab, tanpa memerintah Nabi membalasnya. Al-Ikhlas justru dibuka dengan \"Katakanlah\": urusan Abu Lahab sudah Allah tangani, dan Nabi diajak kembali ke tugas utamanya, memperkenalkan Allah Yang Esa. Ada juga kontras yang halus: Abu Lahab merasa tidak butuh siapa pun, padahal yang benar-benar tidak butuh siapa pun hanya Allah."
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Ikhlas",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-ikhlas/gambar-1-503c20eca5.png"
   },
   {
    "type": "p",
-   "text": "Dua surat sesudahnya, Al-Falaq dan An-Nas, berisi permohonan perlindungan. Setelah kita mengenal siapa Allah, kita diajari berlindung kepada-Nya dari keburukan yang datang dari luar dan bisikan yang datang dari dalam diri. Ketiga surat ini juga dibaca Nabi bersama-sama setiap malam sebelum tidur, sebagaimana diriwayatkan Al-Bukhari dari Aisyah."
+   "text": "Al-Lahab memperlihatkan sandaran Abu Lahab runtuh satu per satu, lalu Al-Ikhlas menyebut satu-satunya tempat bergantung yang tidak pernah runtuh."
+  },
+  {
+   "type": "p",
+   "text": "Al-Ikhlas memperkenalkan siapa Allah, lalu Al-Falaq mengajarkan cara berlindung kepada-Nya."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Ikhlas",
+   "width": 420,
+   "height": 384,
+   "src": "/img/surat/al-ikhlas/gambar-2-6224569ba3.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini tumbuh dari satu benih. Huruf yang sama menandai bagian yang tumbuh dari benih itu."
+  },
+  {
+   "type": "p",
+   "text": "A: benihnya, Allah itu Esa, satu dan tidak terbagi."
+  },
+  {
+   "type": "p",
+   "text": "B: tiga hal yang tumbuh dari keesaan itu. Karena Dia Esa, semua makhluk bergantung kepada-Nya. Karena Dia Esa, Dia tidak beranak dan tidak diperanakkan. Karena Dia Esa, tidak ada satu pun yang setara dengan-Nya."
+  },
+  {
+   "type": "p",
+   "text": "Kata \"Esa\" (اَحَدٌ) menutup ayat pertama dan muncul lagi di akhir ayat terakhir, jadi surat ini dibuka dan dikunci oleh keesaan."
   },
   {
    "type": "h2",
@@ -232,7 +246,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Tuhan yang satu membuat hidup tidak perlu ditarik ke banyak arah."
   },
   {
@@ -325,7 +339,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Manusia bisa jadi sandaran sebentar. Hanya Allah yang tidak pernah habis untuk disandari."
   },
   {
@@ -422,7 +436,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang lahir punya awal, yang beranak butuh penerus. Allah tidak butuh keduanya."
   },
   {
@@ -519,7 +533,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Pintu Allah tidak punya batas kunjungan. Datanglah lagi, dan lagi."
   },
   {
@@ -564,7 +578,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kenali Dia lewat empat ayat ini, maka hidup punya satu arah, satu sandaran, dan satu tujuan."
   },
   {
@@ -574,9 +588,9 @@
   }
  ],
  "source": {
-  "fileId": "1kvDTsaEriEtuMLiUZC6mmzJpzRiKuGY7",
+  "fileId": "1punQDYmV0qfFwqW2p1lQAJSk6MotryVc",
   "fileName": "Inspirasi_Quran_Al-Ikhlas.docx",
-  "modifiedTime": "2026-11-27T11:54:51.627Z",
-  "updatedAt": "2026-11-27T11:54:51.627Z"
+  "modifiedTime": "2026-12-03T00:13:43.170Z",
+  "updatedAt": "2026-12-03T00:13:43.170Z"
  }
 }

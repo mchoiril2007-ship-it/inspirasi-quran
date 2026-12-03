@@ -61,29 +61,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat An-Nas",
-   "width": 430,
-   "height": 353,
-   "src": "/img/surat/an-nas/gambar-1-7baef5e4cb.png"
-  },
-  {
    "type": "p",
-   "text": "An-Nas dibuka dengan satu permohonan di ayat pertama, lalu terbagi menjadi dua bagian yang saling berhadapan, seperti dua kolom di gambar."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Kolom kiri (ayat 1 sampai 3) menjawab kepada siapa kita berlindung: kepada Tuhan, Raja, dan Sembahan manusia."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Kolom kanan (ayat 4 sampai 6) menjawab dari apa kita berlindung: siapa musuhnya, bagaimana ia bekerja, dan dari mana ia datang."
-  },
-  {
-   "type": "p",
-   "text": "Panah di antara dua kolom menunjukkan bahwa keduanya dibaca berpasangan. Pelindung disebut lebih dulu, supaya rasa takut kita tidak sempat lebih besar dari rasa aman. Urutan tiga sebutan di kolom kiri juga punya arti, yang kita bahas di ayat 3."
+   "text": "Inti surat ini: musuh yang paling dekat adalah bisikan di dalam dada sendiri, dan untuk menghadapinya kita berlindung kepada Allah dengan tiga sebutan sekaligus: Tuhan, Raja, dan Sembahan manusia."
   },
   {
    "type": "h3",
@@ -91,12 +70,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "p",
-   "text": "Surat sebelumnya, Al-Falaq, meminta perlindungan kepada Tuhan waktu subuh dari empat keburukan yang datang dari luar diri: keburukan makhluk, gelap malam, penyihir yang meniup simpul tali, dan orang yang dengki. Di sana satu sebutan Allah dipakai untuk empat ancaman. An-Nas membaliknya: tiga sebutan Allah untuk satu ancaman, yaitu bisikan di dalam dada. Para ulama memahami susunan ini sebagai tanda bahwa gangguan dari dalam diri butuh perhatian yang lebih besar."
+   "type": "image",
+   "alt": "Peta struktur Surat An-Nas",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/an-nas/gambar-1-10552d487c.png"
   },
   {
    "type": "p",
-   "text": "Sesudah An-Nas tidak ada surat lagi. Tapi ada kaitan dengan surat pembukanya, Al-Fatihah, yang menyebut Allah sebagai Tuhan seluruh alam, Pemilik (yang juga bisa berarti Raja) hari pembalasan, dan satu-satunya yang kita sembah. Tiga sisi yang sama muncul lagi di An-Nas. Al-Qur'an dibuka dengan doa meminta petunjuk, dan ditutup dengan doa meminta perlindungan."
+   "text": "Al-Falaq meminta perlindungan dari keburukan di luar diri, lalu An-Nas dari bisikan di dalam dada."
+  },
+  {
+   "type": "p",
+   "text": "An-Nas adalah surat terakhir, dan tiga sebutan Allah di dalamnya mengulang Al-Fatihah: Al-Qur'an dibuka dengan meminta petunjuk dan ditutup dengan meminta perlindungan."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat An-Nas",
+   "width": 420,
+   "height": 406,
+   "src": "/img/surat/an-nas/gambar-2-f774d905a8.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini dibuka dengan satu permohonan, lalu terbagi menjadi dua kolom yang saling berhadapan."
+  },
+  {
+   "type": "p",
+   "text": "A: kepada siapa kita berlindung. Tuhan manusia, yang memelihara dan mengurus; Raja manusia, yang memegang kuasa; Sembahan manusia, yang dituju hati."
+  },
+  {
+   "type": "p",
+   "text": "A': dari apa kita berlindung. Bisikan yang datang lalu mundur, yang berputar di dalam dada, dan yang datang dari jin maupun manusia."
+  },
+  {
+   "type": "p",
+   "text": "Pelindung disebut lebih dulu, tiga kali untuk satu ancaman, supaya rasa takut kita tidak sempat lebih besar dari rasa aman."
   },
   {
    "type": "h2",
@@ -190,7 +204,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Berlindung dimulai dari berani mengaku bahwa kita butuh tempat berlindung."
   },
   {
@@ -269,7 +283,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Banyak yang punya wewenang atas hidup kita. Keputusan terakhirnya hanya di tangan satu Raja."
   },
   {
@@ -348,7 +362,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hati yang punya satu tujuan lebih sulit digoyang oleh seribu bisikan."
   },
   {
@@ -437,7 +451,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ia memang akan datang lagi. Tugas kita hanya ingat lagi."
   },
   {
@@ -522,7 +536,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang lewat di dada belum tentu milik kita. Yang kita sambut, itulah yang menjadi milik kita."
   },
   {
@@ -607,7 +621,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kita berlindung dari para pembisik, sambil menjaga diri supaya tidak menjadi salah satunya."
   },
   {
@@ -656,7 +670,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Bisikan boleh datang berkali-kali. Selama kita tahu ke mana harus berlari, ia tidak akan menjadi tuan di dalam dada kita."
   },
   {
@@ -666,9 +680,9 @@
   }
  ],
  "source": {
-  "fileId": "1iLTq-EyvpeWkUImb3RkeXmTIfy42P4xe",
+  "fileId": "1UBxW3Fx8YVfmrHa08zq7Q6T2vSnib_Vb",
   "fileName": "Inspirasi_Quran_An-Nas.docx",
-  "modifiedTime": "2026-11-27T15:44:58.624Z",
-  "updatedAt": "2026-11-27T15:44:58.624Z"
+  "modifiedTime": "2026-12-03T00:13:48.311Z",
+  "updatedAt": "2026-12-03T00:13:48.311Z"
  }
 }
