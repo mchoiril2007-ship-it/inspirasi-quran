@@ -69,30 +69,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-'Adiyat",
-   "width": 420,
-   "height": 539,
-   "src": "/img/surat/al-adiyat/gambar-1-a81be96102.png"
-  },
-  {
    "type": "p",
-   "text": "Gambar dibaca dari atas ke bawah dalam tiga bagian: adegan penyerbuan (ayat 1-5), puncak yang sebenarnya ingin disampaikan (ayat 6-8), lalu akibatnya (ayat 9-11)."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Kotak hijau di atas makin gelap karena gerakan kuda makin cepat dan makin dalam menembus musuh."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Tiga garis putus-putus menunjukkan bagian yang saling menjawab: garis ungu di kiri membandingkan kuda yang setia dengan manusia yang tidak setia (ayat 1-5 dan ayat 6), dan garis oranye menghubungkan cinta harta (ayat 8) dengan isi dada yang dikeluarkan (ayat 10), karena di dada itulah cinta harta disimpan."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Garis hijau yang panjang menghubungkan para penyerbu yang merasa bebas di awal surat dengan ayat terakhir: Tuhan mengetahui semuanya."
+   "text": "Inti surat ini: kesetiaan kuda kepada tuannya menjadi cermin: manusia yang diberi jauh lebih banyak justru ingkar karena hatinya terikat pada harta, padahal isi hati itu kelak dikeluarkan."
   },
   {
    "type": "h3",
@@ -100,8 +78,51 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-'Adiyat",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-adiyat/gambar-1-a52c2af358.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Az-Zalzalah, menggambarkan bumi yang mengeluarkan isinya dan balasan untuk setiap perbuatan; Al-'Adiyat lalu menjelaskan apa yang membuat manusia berbuat buruk sampai harus mempertanggungjawabkannya. Surat sesudahnya, Al-Qari'ah, langsung membuka hari itu dengan suara yang mengetuk keras dan timbangan amal."
+   "text": "Az-Zalzalah menyebut bumi mengeluarkan beban beratnya, lalu Al-'Adiyat menyebut isi kubur dikeluarkan."
+  },
+  {
+   "type": "p",
+   "text": "Al-'Adiyat ditutup dengan isi kubur dan isi dada yang dikeluarkan, lalu Al-Qari'ah menyebut timbangan yang menimbang semua itu."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-'Adiyat",
+   "width": 420,
+   "height": 579,
+   "src": "/img/surat/al-adiyat/gambar-2-15c628fbf7.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak dalam tiga bagian: adegan penyerbuan, pesan yang sebenarnya, lalu akibatnya."
+  },
+  {
+   "type": "p",
+   "text": "A: sumpah dengan kuda perang yang berlari sampai napasnya terengah, kukunya memercikkan api, menyerang di waktu subuh, menerbangkan debu, lalu menembus ke tengah musuh. Kuda itu setia kepada tuannya, padahal hanya diberi makan."
+  },
+  {
+   "type": "p",
+   "text": "B: pesan yang sebenarnya. Manusia justru tidak tahu berterima kasih kepada Tuhannya, dia sendiri menyaksikan hal itu, dan cintanya pada harta sangat kuat."
+  },
+  {
+   "type": "p",
+   "text": "C: akibatnya. Isi kubur dibongkar, isi dada dikeluarkan, dan Tuhan Mahateliti tentang mereka."
+  },
+  {
+   "type": "p",
+   "text": "A dan B saling berhadapan: kuda yang setia dan manusia yang tidak setia. Cinta harta di B tersimpan di dada, dan dada itulah yang dibuka di C."
   },
   {
    "type": "h2",
@@ -116,7 +137,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "وَالْعٰدِيٰتِ ضَبْحًا ﴿١﴾\nفَالْمُوْرِيٰتِ قَدْحًا ﴿٢﴾\nفَالْمُغِيْرٰتِ صُبْحًا ﴿٣﴾",
+   "arabic": "وَالْعٰدِيٰتِ ضَبْحًا ﴿١﴾ فَالْمُوْرِيٰتِ قَدْحًا ﴿٢﴾ فَالْمُغِيْرٰتِ صُبْحًا ﴿٣﴾",
    "surahNumber": 100,
    "surahName": "Al-'Adiyat",
    "ayahs": [
@@ -175,7 +196,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang"
   },
   {
@@ -199,7 +220,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kuda itu tidak pernah menghitung jasanya. Ia hanya terus berlari untuk tuannya."
   },
   {
@@ -213,7 +234,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "فَاَثَرْنَ بِهٖ نَقْعًا ﴿٤﴾\nفَوَسَطْنَ بِهٖ جَمْعًا ﴿٥﴾",
+   "arabic": "فَاَثَرْنَ بِهٖ نَقْعًا ﴿٤﴾ فَوَسَطْنَ بِهٖ جَمْعًا ﴿٥﴾",
    "surahNumber": 100,
    "surahName": "Al-'Adiyat",
    "ayahs": [
@@ -293,7 +314,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-2"
   },
   {
@@ -317,7 +338,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Masalahnya bukan kurang hujan. Masalahnya, tidak ada yang tumbuh."
   },
   {
@@ -378,7 +399,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-3"
   },
   {
@@ -402,7 +423,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kita bisa menutupi kurangnya syukur dari semua orang, kecuali dari diri sendiri."
   },
   {
@@ -471,7 +492,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-4"
   },
   {
@@ -495,7 +516,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Harta itu baik. Yang membuat hati sesak adalah ikatannya."
   },
   {
@@ -509,7 +530,7 @@
   },
   {
    "type": "ayah",
-   "arabic": "اَفَلَا يَعْلَمُ اِذَا بُعْثِرَ مَا فِى الْقُبُوْرِ ﴿٩﴾\nوَحُصِّلَ مَا فِى الصُّدُوْرِ ﴿١٠﴾\nاِنَّ رَبَّهُمْ بِهِمْ يَوْمَىِٕذٍ لَّخَبِيْرٌ ﴿١١﴾",
+   "arabic": "اَفَلَا يَعْلَمُ اِذَا بُعْثِرَ مَا فِى الْقُبُوْرِ ﴿٩﴾ وَحُصِّلَ مَا فِى الصُّدُوْرِ ﴿١٠﴾ اِنَّ رَبَّهُمْ بِهِمْ يَوْمَىِٕذٍ لَّخَبِيْرٌ ﴿١١﴾",
    "surahNumber": 100,
    "surahName": "Al-'Adiyat",
    "ayahs": [
@@ -568,7 +589,7 @@
   },
   {
    "type": "h3",
-   "text": "TITIK TERANG",
+   "text": "Titik Terang",
    "id": "titik-terang-5"
   },
   {
@@ -592,7 +613,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang kita kubur dalam-dalam tidak hilang. Ia hanya menunggu dikeluarkan."
   },
   {
@@ -645,14 +666,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kuda setia dengan pemberian yang sedikit. Kita diberi jauh lebih banyak; jangan sampai kalah setia."
   }
  ],
  "source": {
-  "fileId": "1SLbcJlK7-2pRaa_aIkUSR_4cRSTIQYw2",
+  "fileId": "1p3y_VvdQAq-qytAclNjiJowJItg6gYPj",
   "fileName": "Inspirasi_Quran_Al-Adiyat.docx",
-  "modifiedTime": "2026-11-30T03:58:05.426Z",
-  "updatedAt": "2026-11-30T03:58:05.426Z"
+  "modifiedTime": "2026-12-03T02:59:31.143Z",
+  "updatedAt": "2026-12-03T02:59:31.143Z"
  }
 }

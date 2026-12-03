@@ -65,30 +65,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Qari'ah",
-   "width": 430,
-   "height": 446,
-   "src": "/img/surat/al-qariah/gambar-1-7d153fb054.png"
-  },
-  {
    "type": "p",
-   "text": "Bentuk surat ini mirip roti lapis: pembuka dan penutupnya berpasangan, dan di tengahnya ada dua pasang gambaran."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Baca gambarnya dari atas ke bawah. Kotak paling atas (ayat 1-3) dan kotak paling bawah (ayat 10-11) dihubungkan garis putus-putus di kanan, karena keduanya sama-sama memakai pertanyaan \"tahukah kamu?\"."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Di antaranya ada dua baris yang dibaca dari kiri ke kanan: lebih dulu manusia dan gunung yang sama-sama kehilangan bobot (ayat 4 dan 5), lalu timbangan yang berat dan yang ringan (ayat 6-7 dan 8-9)."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Panah di tengah menunjukkan perpindahannya: setelah semua yang tampak berat menjadi ringan, surat ini bertanya apa yang masih berbobot."
+   "text": "Inti surat ini: satu-satunya yang masih berbobot pada hari itu adalah amal; manusia dan gunung pun beterbangan tanpa bobot."
   },
   {
    "type": "h3",
@@ -96,8 +74,47 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Qari'ah",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/al-qariah/gambar-1-60d7b27e09.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Al-'Adiyat, ditutup dengan kubur yang dibongkar dan isi hati manusia yang dikeluarkan. Al-Qari'ah melanjutkannya dengan timbangan yang menimbang semua itu. Surat sesudahnya, At-Takatsur, kembali ke kehidupan dunia dan menunjuk kesibukan yang sering membuat lalai: berlomba memperbanyak harta sampai masuk kubur."
+   "text": "Al-'Adiyat ditutup dengan isi kubur dan isi dada yang dikeluarkan, lalu Al-Qari'ah menyebut timbangan yang menimbang semua itu."
+  },
+  {
+   "type": "p",
+   "text": "Al-Qari'ah ditutup dengan timbangan yang ringan, lalu At-Takatsur menunjuk salah satu penyebabnya: hidup habis untuk berlomba memperbanyak."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Qari'ah",
+   "width": 420,
+   "height": 496,
+   "src": "/img/surat/al-qariah/gambar-2-15ad10aefc.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini seperti roti lapis: pembuka dan penutupnya berpasangan, dan di tengahnya ada dua pasang gambaran."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': keduanya memakai pertanyaan \"tahukah kamu?\". A bertanya apa hari ketukan besar itu. A' bertanya apa jurang tempat pulang orang yang timbangannya ringan, lalu menjawab: api yang sangat panas."
+  },
+  {
+   "type": "p",
+   "text": "B: semua yang tampak berat kehilangan bobotnya. Manusia seperti laron yang beterbangan, gunung seperti bulu yang dihamburkan."
+  },
+  {
+   "type": "p",
+   "text": "C: lalu, apa yang masih berbobot? Hanya amal. Timbangan yang berat membawa hidup yang memuaskan, timbangan yang ringan pulang ke jurang."
   },
   {
    "type": "h2",
@@ -179,13 +196,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Dari semua hal yang hari ini membuat kita cemas, mana yang masih terasa penting kalau ketukan besar itu datang besok?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ketukan itu pasti datang. Yang bisa kita pilih hanya dalam keadaan apa kita membukakan pintunya."
   },
   {
@@ -277,13 +294,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Bobot apa yang selama ini paling kita andalkan supaya merasa berharga, dan apakah bobot itu masih ada ketika gunung pun melayang?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kalau gunung bisa seringan bulu, jangan gantungkan harga diri pada sesuatu yang lebih ringan dari gunung."
   },
   {
@@ -381,13 +398,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Kebaikan kecil apa yang sering kita lewatkan karena merasa tidak ada artinya?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang ramai belum tentu berat. Yang sunyi bisa jadi yang paling berat."
   },
   {
@@ -473,13 +490,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Renungkan",
+   "label": "",
    "text": "Dari kesibukan kita minggu ini, mana yang benar-benar kita niatkan untuk Allah, dan mana yang sekadar supaya dilihat orang?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Semua orang akhirnya pulang. Isi timbangannya yang menentukan ke mana."
   },
   {
@@ -553,14 +570,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Selagi ketukan itu belum datang, setiap hari adalah kesempatan untuk menambah berat timbangan."
   }
  ],
  "source": {
-  "fileId": "1INgu9Y76sAUB4p0XTGjAiUOgE95KY3u8",
+  "fileId": "1Z4-aWPFr_mUByysAJ3riWoYlLro4S3Fw",
   "fileName": "Inspirasi_Quran_Al-Qariah.docx",
-  "modifiedTime": "2026-11-30T06:29:55.849Z",
-  "updatedAt": "2026-11-30T06:29:55.849Z"
+  "modifiedTime": "2026-12-03T02:59:33.446Z",
+  "updatedAt": "2026-12-03T02:59:33.446Z"
  }
 }

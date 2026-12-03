@@ -61,30 +61,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat At-Takasur",
-   "width": 410,
-   "height": 479,
-   "src": "/img/surat/at-takasur/gambar-1-28b014e483.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini bergerak dari kehidupan dunia, makin lama makin dekat ke akhirat."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Baca gambarnya dari atas ke bawah: kotak paling atas (ayat 1-2) adalah keadaan kita di dunia, dan kotak paling bawah (ayat 8) adalah puncaknya."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Dua kotak yang berdampingan dibaca dari kiri ke kanan, ayat 3 lalu ayat 4, kemudian ayat 6 lalu ayat 7; yang kanan selalu lebih berat dari yang kiri."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Warna yang makin pekat menunjukkan peringatan yang makin dekat, sedangkan garis oranye di kanan menghubungkan ayat 1 dan ayat 8: apa yang dulu dikejar, di ujung surat ditanyakan."
+   "text": "Inti surat ini: kesibukan mengejar lebih banyak bisa menyita hidup sampai liang kubur, padahal setiap nikmat yang dikejar itu kelak ditanyakan."
   },
   {
    "type": "h3",
@@ -92,8 +70,51 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat At-Takasur",
+   "width": 400,
+   "height": 209,
+   "src": "/img/surat/at-takasur/gambar-1-ef9e2fe636.png"
+  },
+  {
    "type": "p",
-   "text": "Surat sebelumnya, Al-Qari'ah, ditutup dengan nasib orang yang timbangan amalnya ringan, dan At-Takatsur menunjukkan salah satu penyebabnya: hidup yang habis untuk berlomba memperbanyak. Surat sesudahnya, Al-'Ashr, memberi arah yang sebaliknya: waktu yang dipakai untuk iman, amal saleh, dan saling menasihati."
+   "text": "Al-Qari'ah ditutup dengan timbangan yang ringan, lalu At-Takatsur menunjuk salah satu penyebabnya: hidup habis untuk berlomba memperbanyak."
+  },
+  {
+   "type": "p",
+   "text": "At-Takatsur menegur manusia yang sibuk memperbanyak harta sampai masuk kubur, lalu Al-'Asr memberi ukuran lain: jadi apa waktu yang dipakai."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat At-Takasur",
+   "width": 420,
+   "height": 524,
+   "src": "/img/surat/at-takasur/gambar-2-9368174278.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak dari kehidupan dunia, makin lama makin dekat ke akhirat."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A menyebut kesibukan berlomba memperbanyak sampai masuk kubur. A' menutup dengan pertanyaan tentang semua nikmat. Yang dulu dikejar, di ujung surat ditanyakan."
+  },
+  {
+   "type": "p",
+   "text": "B: dua kali peringatan. Kelak kamu akan tahu, lalu sekali lagi kamu akan tahu."
+  },
+  {
+   "type": "p",
+   "text": "C di tengah: titik baliknya. Andai kamu tahu dengan yakin dari sekarang."
+  },
+  {
+   "type": "p",
+   "text": "D: dua langkah yang makin dekat. Kamu pasti melihat neraka Jahim, lalu melihatnya dengan mata kepala sendiri."
   },
   {
    "type": "h2",
@@ -173,13 +194,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Coba Hari Ini",
+   "label": "",
    "text": "Dalam sebulan terakhir, apa yang paling banyak menyita pikiran kita? Apakah itu benar-benar kita butuhkan, atau supaya kita tidak kalah dari orang lain?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Lomba yang ukurannya orang lain tidak akan pernah punya garis finis."
   },
   {
@@ -258,13 +279,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Coba Hari Ini",
+   "label": "",
    "text": "Hal penting apa yang selama ini kita tunda dengan kalimat \"nanti kalau sudah...\"?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Kubur hanya tempat mampir, dan yang ikut masuk ke sana hanya amal."
   },
   {
@@ -360,13 +381,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Coba Hari Ini",
+   "label": "",
    "text": "Kebiasaan apa yang kita jalani dengan tenang hanya karena akibatnya belum terasa?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Semua orang akhirnya tahu. Yang beruntung adalah yang tahu lebih awal."
   },
   {
@@ -445,13 +466,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Coba Hari Ini",
+   "label": "",
    "text": "Hal apa yang sudah lama kita tahu benar, tapi belum kita yakini sampai mengubah cara kita hidup?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Tahu ada di kepala. Yakin terlihat dari cara kita memakai waktu."
   },
   {
@@ -561,13 +582,13 @@
   {
    "type": "callout",
    "variant": "reflection",
-   "label": "Coba Hari Ini",
+   "label": "",
    "text": "Nikmat apa yang hari ini paling sering kita pakai, tapi paling jarang kita syukuri?"
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang dulu dikejar sampai lupa, kelak ditanya sampai tuntas."
   },
   {
@@ -616,14 +637,14 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Berhentilah berlomba sebelum kubur yang menghentikannya."
   }
  ],
  "source": {
-  "fileId": "1aFFtebLv94TSWGYEZnIXhLmMKAG2UqKi",
+  "fileId": "1QMFLWiGQLoEftdVKUZDkQWvmBWXkMlg3",
   "fileName": "Inspirasi_Quran_At_Takatsur.docx",
-  "modifiedTime": "2026-11-29T23:38:00.035Z",
-  "updatedAt": "2026-11-29T23:38:00.035Z"
+  "modifiedTime": "2026-12-03T02:59:35.839Z",
+  "updatedAt": "2026-12-03T02:59:35.839Z"
  }
 }
