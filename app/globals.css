@@ -1561,11 +1561,13 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .blok-peta { justify-content: flex-start; min-height: 0; padding-bottom: 36px; }
 .peta-rel { width: 100%; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; padding: 36px 24px 20px; box-sizing: border-box; scrollbar-width: none; }
 .peta-rel::-webkit-scrollbar { display: none; }
-.peta-kartu { flex: 0 0 268px; scroll-snap-align: start; display: flex; flex-direction: column; text-align: left; background: var(--blok-putih-bg); border-radius: 22px; overflow: hidden; text-decoration: none; color: var(--blok-teks); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(10,26,63,.07); transition: transform .2s; }
+.peta-kartu { flex: 0 0 min(calc(100vw - 56px), 380px); scroll-snap-align: start; display: flex; flex-direction: column; text-align: left; background: var(--blok-putih-bg); border-radius: 22px; overflow: hidden; color: var(--blok-teks); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(10,26,63,.07); transition: transform .2s; }
+.peta-atas, .peta-hub { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.peta-atas:hover, .peta-hub:hover { text-decoration: none; }
+.peta-atas:focus-visible, .peta-hub:focus-visible { outline: 3px solid var(--tombol2-garis); outline-offset: -3px; }
 .peta-kartu:hover { transform: translateY(-2px); }
-.peta-kartu:focus-visible { outline: 3px solid var(--tombol2-garis); outline-offset: 2px; }
-.peta-gambar { display: block; height: 300px; background: #ffffff; padding: 14px; box-sizing: border-box; border-bottom: 1px solid var(--line); }
-.peta-gambar img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.peta-gambar { display: flex; align-items: center; justify-content: center; height: auto; min-height: 260px; background: #ffffff; padding: 6px; box-sizing: border-box; border-bottom: 1px solid var(--line); }
+.peta-gambar img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: contain; object-position: center; }
 .peta-teks { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex-grow: 1; }
 .peta-nama { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 .peta-arab { font-family: var(--arabic); font-size: 22px; font-weight: 400; color: var(--label-biru); }
@@ -1574,8 +1576,7 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .peta-panah { display: none; }
 @media (min-width: 760px) {
   .peta-rel { gap: 22px; padding: 44px max(40px, calc((100% - 1100px) / 2)) 24px; scroll-padding: 0 max(40px, calc((100% - 1100px) / 2)); }
-  .peta-kartu { flex-basis: 300px; }
-  .peta-gambar { height: 340px; }
+  .peta-kartu { flex-basis: 360px; }
   .peta-panah { display: flex; gap: 12px; align-self: flex-end; padding: 0 max(40px, calc((100% - 1100px) / 2)); }
   .peta-panah button { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--line); color: var(--blok-teks); display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .peta-panah button:hover { filter: brightness(.95); }
@@ -1590,12 +1591,18 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 /* Halaman /peta: semua kartu Peta Surat */
 .peta-halaman { padding: 48px 20px 64px; background: var(--hero-bg); text-align: center; }
 .peta-halaman-kepala { max-width: 640px; margin: 0 auto; }
-.peta-kisi { max-width: 1100px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+.peta-kisi { max-width: 1100px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px; }
 .peta-kisi .peta-kartu { flex: none; }
 
 /* Hubungan dengan surat sebelum dan sesudah di kartu Peta Surat */
 .peta-inti { -webkit-line-clamp: 3; }
-.peta-hub { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
-.peta-hub-baris { display: flex; flex-direction: column; gap: 2px; }
-.peta-hub-label { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--label-biru); }
-.peta-hub-kal { font-size: 13.5px; line-height: 1.4; color: var(--blok-teks-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.peta-hub { align-items: stretch; gap: 0; padding: 16px 18px 20px; border-top: 1px solid var(--line); background: #ffffff; flex-grow: 1; }
+.hub-judul { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #1C3F8F; text-align: center; margin-bottom: 10px; }
+.hub-kotak { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1.5px solid #2F5BB7; border-radius: 8px; background: #EEF2FA; color: #13274F; text-align: center; }
+.hub-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #2F5BB7; }
+.hub-kal { font-size: 14px; line-height: 1.4; }
+.hub-ini { background: #13306E; border-color: #13306E; color: #ffffff; font-size: 16px; font-weight: 700; padding: 10px 12px; }
+.hub-panah { text-align: center; color: #2F5BB7; font-size: 15px; line-height: 1; padding: 4px 0; }
+.peta-hub .peta-lihat { text-align: left; padding-top: 14px; margin-top: 0; }
+/* Lompat ke judul di tab Baca tanpa tertutup header & tab */
+.article h2[id], .article h3[id] { scroll-margin-top: 150px; }
