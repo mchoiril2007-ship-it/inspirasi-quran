@@ -1,19 +1,7 @@
 import Link from 'next/link';
-import type { KartuPeta, Sisi } from '@/lib/petaBeranda';
+import type { KartuPeta } from '@/lib/petaBeranda';
 
 const tanpaPotong = (s: string) => s.replace(/-/g, '‑');
-
-/** Kotak surat sebelum/sesudah, bergaya sama dengan kotak di gambar peta. */
-function KotakSisi({ label, s }: { label: string; s: Sisi }) {
-  return (
-    <span className="hub-kotak">
-      <span className="hub-label">
-        {label} • {tanpaPotong(s.nama).toUpperCase()}
-      </span>
-      <span className="hub-kal">{s.kalimat}</span>
-    </span>
-  );
-}
 
 /**
  * Satu kartu Peta Surat: gambar peta, nama surat, inti surat, lalu diagram hubungan dengan surat sebelum & sesudah.
@@ -56,21 +44,41 @@ export function KartuHubungan({ k, nama }: { k: KartuPeta; nama: string }) {
     <div className="peta-kartu">
       <Link href={`${baca}#hubungan-dengan-surat-sebelum-dan-sesudah`} className="peta-hub" aria-label={`Hubungan ${nama} dengan surat sebelum dan sesudahnya`}>
         {/* komposisi sama dengan blok peta: diagram besar di atas, judul + kalimat kecil di bawah */}
+        {k.gambarHub ? (
+          /* diagram hubungan ASLI dari naskah: isinya persis sama dengan naskah */
+          <span className="peta-gambar hub-img">
+            <img src={k.gambarHub} alt={`Hubungan ${nama} dengan surat sebelum dan sesudahnya`} loading="lazy" decoding="async" />
+          </span>
+        ) : (
         <span className="hub-gambar">
+          {/* label di atas kotak; kalimat penghubung di samping panah (seperti diagram di naskah) */}
           {k.sebelum ? (
             <>
-              <KotakSisi label="SEBELUMNYA" s={k.sebelum} />
-              <span className="hub-panah" aria-hidden="true">↓</span>
+              <span className="hub-atas">SEBELUMNYA</span>
+              <span className="hub-kotak hub-sisi">{tanpaPotong(k.sebelum.nama)}</span>
+              <span className="hub-sambung">
+                <span className="hub-panah" aria-hidden="true">↓</span>
+                <span className="hub-ket">{k.sebelum.kalimat}</span>
+              </span>
             </>
           ) : null}
-          <span className="hub-kotak hub-ini">{tanpaPotong(nama)}</span>
+          <span className="hub-atas">SURAT INI</span>
+          <span className="hub-kotak hub-ini">
+            <span className="hub-ini-nama">{tanpaPotong(nama)}</span>
+            {k.ini ? <span className="hub-kal">{k.ini}</span> : null}
+          </span>
           {k.sesudah ? (
             <>
-              <span className="hub-panah" aria-hidden="true">↓</span>
-              <KotakSisi label="SESUDAHNYA" s={k.sesudah} />
+              <span className="hub-sambung">
+                <span className="hub-panah" aria-hidden="true">↓</span>
+                <span className="hub-ket">{k.sesudah.kalimat}</span>
+              </span>
+              <span className="hub-atas">SESUDAHNYA</span>
+              <span className="hub-kotak hub-sisi">{tanpaPotong(k.sesudah.nama)}</span>
             </>
           ) : null}
         </span>
+        )}
         <span className="peta-teks">
           <span className="peta-nama">
             <span>{tanpaPotong(nama)}</span>
