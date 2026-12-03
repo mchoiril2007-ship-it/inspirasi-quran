@@ -1614,3 +1614,12 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .peta-hub { border-top: 0; padding: 18px 18px 20px; }
 .hub-judul { font-size: 13px; margin-bottom: 2px; }
 .hub-sub { display: block; text-align: center; font-size: 13px; line-height: 1.4; color: var(--text-2, #6e6e73); margin-bottom: 12px; }
+/* Blok Hubungan antarsurat: komposisi seperti blok peta (diagram besar di atas, judul & kalimat kecil di bawah) */
+.peta-hub { padding: 0; }
+.hub-gambar { display: flex; flex-direction: column; justify-content: center; gap: 0; min-height: 260px; padding: 22px 20px; background: #ffffff; border-bottom: 1px solid var(--line); box-sizing: border-box; }
+.hub-gambar .hub-kotak { padding: 12px 14px; }
+.hub-gambar .hub-label { font-size: 12px; }
+.hub-gambar .hub-kal { font-size: 15.5px; }
+.hub-gambar .hub-ini { font-size: 18px; padding: 13px 14px; }
+.hub-gambar .hub-panah { font-size: 18px; padding: 6px 0; }
+.peta-hub .peta-lihat { padding-top: 8px; }

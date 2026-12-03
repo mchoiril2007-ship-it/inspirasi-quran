@@ -43,22 +43,29 @@ export default function KartuPetaItem({ k, nama, arab }: { k: KartuPeta; nama: s
       </Link>
       {k.sebelum || k.sesudah ? (
         <Link href={`${baca}#hubungan-dengan-surat-sebelum-dan-sesudah`} className="peta-hub" aria-label={`Hubungan ${nama} dengan surat sebelum dan sesudahnya`}>
-          <span className="hub-judul">Hubungan antarsurat</span>
-          <span className="hub-sub">Setiap surat tersambung dengan surat sebelum dan sesudahnya.</span>
-          {k.sebelum ? (
-            <>
-              <KotakSisi label="SEBELUMNYA" s={k.sebelum} />
-              <span className="hub-panah" aria-hidden="true">↓</span>
-            </>
-          ) : null}
-          <span className="hub-kotak hub-ini">{tanpaPotong(nama)}</span>
-          {k.sesudah ? (
-            <>
-              <span className="hub-panah" aria-hidden="true">↓</span>
-              <KotakSisi label="SESUDAHNYA" s={k.sesudah} />
-            </>
-          ) : null}
-          <span className="peta-lihat">Lihat hubungannya ›</span>
+          {/* komposisi sama dengan blok peta: diagram besar di atas, judul + kalimat kecil di bawah */}
+          <span className="hub-gambar">
+            {k.sebelum ? (
+              <>
+                <KotakSisi label="SEBELUMNYA" s={k.sebelum} />
+                <span className="hub-panah" aria-hidden="true">↓</span>
+              </>
+            ) : null}
+            <span className="hub-kotak hub-ini">{tanpaPotong(nama)}</span>
+            {k.sesudah ? (
+              <>
+                <span className="hub-panah" aria-hidden="true">↓</span>
+                <KotakSisi label="SESUDAHNYA" s={k.sesudah} />
+              </>
+            ) : null}
+          </span>
+          <span className="peta-teks">
+            <span className="peta-nama">
+              <span>Hubungan antarsurat</span>
+            </span>
+            <span className="peta-inti">Lihat bagaimana {tanpaPotong(nama)} tersambung dengan surat sebelum dan sesudahnya.</span>
+            <span className="peta-lihat">Lihat hubungannya ›</span>
+          </span>
         </Link>
       ) : null}
     </div>
