@@ -61,8 +61,11 @@ export default function BerandaBlok({ items, b, atas, peta = [] }: { items: Sura
               Lihat bentuk suratnya dulu.
             </h2>
             <p className="blok-kalimat">Setiap surat punya susunan. Satu gambar menunjukkan bagian-bagiannya dan bagaimana bagian itu saling menjawab.</p>
+            <Link href="/peta" className="blok-semua">
+              Lihat semua peta ›
+            </Link>
           </div>
-          <PetaGeser semua={<Link href="/peta" className="peta-semua">Semua peta surat ›</Link>}>
+          <PetaGeser>
             {peta.map((k) => {
               const s = items.find((i) => i.slug === k.slug);
               return <KartuPetaItem key={k.slug} k={k} nama={s?.name || k.slug} arab={s?.arabic} />;

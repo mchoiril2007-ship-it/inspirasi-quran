@@ -1645,3 +1645,6 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 /* Penjelas hubungan dari naskah (dikutip persis), tidak dipotong */
 .hub-ket-naskah { display: flex; flex-direction: column; gap: 8px; -webkit-line-clamp: unset; overflow: visible; }
 .hub-par { display: block; }
+/* Tautan "Lihat semua peta" di kepala bagian Peta Surat */
+.blok-semua { display: inline-block; margin-top: 12px; font-size: 16px; font-weight: 600; color: var(--label-biru); text-decoration: none; }
+.blok-semua:hover { text-decoration: underline; }
