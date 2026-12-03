@@ -25,7 +25,7 @@
   /* token komponen header, hero, baris Story, tombol, tile (nilai terang = tampilan asli; mode gelap menimpanya di blok :root gelap) */
   --q-1: #0a1a3f; --q-2: #1c3f8f;
   --judul-1: #0a1a3f; --judul-2: #163478; --judul-3: #2a55b0;
-  --hero-bg: #f5f5f7; --blok-putih-bg: #ffffff; --blok-teks: #1d1d1f; --blok-teks-2: #515154;
+  --hero-bg: #f5f5f7; --blok-putih-bg: #ffffff; --blok-teks: #1d1d1f; --blok-teks-2: #515154; --tema-kartu-bg: #f5f5f7; --tema-baris-bg: #ffffff; --tema-baris-hover: #eef2fa;
   --tile-bg: #0a1a3f; --tile-hover: rgba(255, 255, 255, .08); --tile-teks: #ffffff; --tile-teks-2: rgba(255, 255, 255, .78); --tile-label: #8fb0ff; --tile-arab: rgba(255, 255, 255, .4);
   --arab-hero: #1c3f8f; --label-biru: #1c3f8f;
   --tombol-bg: #1c3f8f; --tombol-teks: #ffffff; --tombol-garis: #1c3f8f; --tombol-garis-hover: rgba(28, 63, 143, .08);
@@ -71,7 +71,7 @@
     --d-ring-lihat: #3a3a3c;
     --q-1: #f5f5f7; --q-2: #f5f5f7;
     --judul-1: #f5f5f7; --judul-2: #f5f5f7; --judul-3: #f5f5f7;
-    --hero-bg: #1c1c1e; --blok-putih-bg: #1c1c1e; --blok-teks: #f5f5f7; --blok-teks-2: #a1a1a6;
+    --hero-bg: #1c1c1e; --blok-putih-bg: #1c1c1e; --blok-teks: #f5f5f7; --blok-teks-2: #a1a1a6; --tema-kartu-bg: #2c2c2e; --tema-baris-bg: #3a3a3c; --tema-baris-hover: #48484a;
     /* tile (Juz 30 dll.) di mode gelap: warna sama dengan teks judul "Quran Inspiration" (#f5f5f7), tulisan gelap */
     --tile-bg: #f5f5f7; --tile-hover: rgba(28, 28, 30, .06); --tile-teks: #1c1c1e; --tile-teks-2: #48484a; --tile-label: #6e6e73; --tile-arab: rgba(28, 28, 30, .68);
     --arab-hero: #f5f5f7; --label-biru: #d1d1d6;
@@ -115,7 +115,7 @@
     --d-ring-lihat: #3a3a3c;
     --q-1: #f5f5f7; --q-2: #f5f5f7;
     --judul-1: #f5f5f7; --judul-2: #f5f5f7; --judul-3: #f5f5f7;
-    --hero-bg: #1c1c1e; --blok-putih-bg: #1c1c1e; --blok-teks: #f5f5f7; --blok-teks-2: #a1a1a6;
+    --hero-bg: #1c1c1e; --blok-putih-bg: #1c1c1e; --blok-teks: #f5f5f7; --blok-teks-2: #a1a1a6; --tema-kartu-bg: #2c2c2e; --tema-baris-bg: #3a3a3c; --tema-baris-hover: #48484a;
     /* tile (Juz 30 dll.) di mode gelap: warna sama dengan teks judul "Quran Inspiration" (#f5f5f7), tulisan gelap */
     --tile-bg: #f5f5f7; --tile-hover: rgba(28, 28, 30, .06); --tile-teks: #1c1c1e; --tile-teks-2: #48484a; --tile-label: #6e6e73; --tile-arab: rgba(28, 28, 30, .68);
     --arab-hero: #f5f5f7; --label-biru: #d1d1d6;
@@ -1654,7 +1654,7 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .peta-item[hidden] { display: none; }
 .peta-saring { width: 100%; max-width: 640px; box-sizing: border-box; padding: 22px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .peta-cari { width: 100%; display: flex; align-items: center; gap: 8px; background: var(--blok-putih-bg, #fff); border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; height: 46px; color: var(--blok-teks-2); box-sizing: border-box; }
-.blok-putih .peta-cari { background: #F5F5F7; }
+.blok-putih .peta-cari { background: var(--tema-kartu-bg); }
 .peta-cari input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--blok-teks); }
 .peta-saring-baris { width: 100%; display: flex; gap: 10px; }
 .peta-saring-baris .peta-cari { flex: 1; width: auto; min-width: 0; }
@@ -1665,10 +1665,10 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .blok-peta .peta-saring + .peta-rel { padding-top: 22px; }
 
 /* Surat Pilihan bertema */
-.tema-kartu { padding: 26px 24px; gap: 10px; background: #F5F5F7; box-shadow: none; }
+.tema-kartu { padding: 26px 24px; gap: 10px; background: var(--tema-kartu-bg); box-shadow: none; }
 .tema-judul { font-size: 24px; font-weight: 700; letter-spacing: -0.015em; color: var(--blok-teks); }
 .tema-ket { font-size: 16px; line-height: 1.45; color: var(--blok-teks-2); }
 .tema-daftar { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-.tema-surat { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; background: #fff; color: var(--blok-teks); font-size: 17px; font-weight: 600; text-decoration: none; }
-.tema-surat:hover { text-decoration: none; background: #EEF2FA; }
+.tema-surat { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--tema-baris-bg); color: var(--blok-teks); font-size: 17px; font-weight: 600; text-decoration: none; }
+.tema-surat:hover { text-decoration: none; background: var(--tema-baris-hover); }
 .tema-arab { font-family: var(--arabic); font-size: 21px; font-weight: 400; color: var(--label-biru); }
