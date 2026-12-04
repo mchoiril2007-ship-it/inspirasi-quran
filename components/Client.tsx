@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import TitikGeser from './TitikGeser';
 import { usePathname } from 'next/navigation';
 import { IconBook, IconHeadphones, IconPlayCircle, IconRingkas, IconSearch } from './Icons';
 import { SuratStats, trackStat } from './Stats';
@@ -108,13 +109,7 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
     updateEdge();
     rail.current?.scrollTo({ left: 0, behavior: 'instant' as ScrollBehavior });
   }, [list]);
-  const slide = (dir: number) => {
-    const r = rail.current;
-    if (!r) return;
-    const card = r.querySelector('.shelf-card') as HTMLElement | null;
-    const step = card ? card.offsetWidth + 16 : r.clientWidth * 0.8;
-    r.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
+
 
   return (
     <>
@@ -196,14 +191,7 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
                 );
               })}
             </div>
-            <div className="shelf-nav wrap">
-              <button onClick={() => slide(-1)} disabled={edge.start} aria-label="Surat sebelumnya">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
-              </button>
-              <button onClick={() => slide(1)} disabled={edge.end} aria-label="Surat berikutnya">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-              </button>
-            </div>
+            <TitikGeser rel={rail} ulang={list} />
           </>
         ) : (
           <p className="empty wrap">Belum ada surat.</p>

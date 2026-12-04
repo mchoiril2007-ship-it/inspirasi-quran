@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import TitikGeser from './TitikGeser';
 
 const rapikan = (t: string) => t.toLowerCase().replace(/[^a-z0-9؀-ۿ]/g, '');
 
@@ -13,54 +14,6 @@ export default function PetaGeser({ children, semua, juzList }: { children: Reac
   const [cari, setCari] = useState('');
   const [juz, setJuz] = useState<number | null>(null);
   const [jumlah, setJumlah] = useState<number | null>(null);
-  // titik geser ala apple.com: maks. 5 titik, yang aktif memanjang, ujung mengecil bila masih ada kartu lain
-  const [aktif, setAktif] = useState(0);
-  const [total, setTotal] = useState(0);
-  // .peta-item memakai display: contents, jadi ukur kartu di dalamnya
-  const kartu = () =>
-    Array.from(ref.current?.querySelectorAll<HTMLElement>('.peta-rel > *:not([hidden])') || []).map((k) =>
-      getComputedStyle(k).display === 'contents' && k.firstElementChild ? (k.firstElementChild as HTMLElement) : k,
-    );
-  const hitung = () => {
-    const el = ref.current;
-    if (!el) return;
-    const ks = kartu();
-    setTotal(ks.length);
-    if (!ks.length) return;
-    const kiri = el.getBoundingClientRect().left;
-    let terbaik = 0;
-    let jarak = Infinity;
-    ks.forEach((k, i) => {
-      const d = Math.abs(k.getBoundingClientRect().left - kiri - parseFloat(getComputedStyle(el).scrollPaddingLeft || '0'));
-      if (d < jarak) {
-        jarak = d;
-        terbaik = i;
-      }
-    });
-    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) terbaik = ks.length - 1;
-    setAktif(terbaik);
-  };
-  const keKartu = (i: number) => {
-    const el = ref.current;
-    const k = kartu()[i];
-    if (el && k) el.scrollTo({ left: el.scrollLeft + k.getBoundingClientRect().left - el.getBoundingClientRect().left - parseFloat(getComputedStyle(el).scrollPaddingLeft || '0'), behavior: 'smooth' });
-  };
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let t = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(t);
-      t = requestAnimationFrame(hitung);
-    };
-    el.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    hitung();
-    return () => {
-      el.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el || !juzList) return;
@@ -75,7 +28,6 @@ export default function PetaGeser({ children, semua, juzList }: { children: Reac
     });
     setJumlah(n);
     el.scrollTo({ left: 0 });
-    requestAnimationFrame(hitung);
   }, [cari, juz, juzList]);
   return (
     <>
@@ -105,29 +57,7 @@ export default function PetaGeser({ children, semua, juzList }: { children: Reac
       <div className="peta-rel" ref={ref}>
         {children}
       </div>
-      {total > 1 ? (
-        <div className="peta-titik" role="group" aria-label={`Kartu ${aktif + 1} dari ${total}`}>
-          {(() => {
-            const n = Math.min(5, total);
-            const awal = Math.max(0, Math.min(aktif - 2, total - n));
-            return Array.from({ length: n }, (_, j) => {
-              const i = awal + j;
-              const kecil = (j === 0 && awal > 0) || (j === n - 1 && awal + n < total);
-              const kecil2 = (j === 1 && awal > 1) || (j === n - 2 && awal + n < total - 1);
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  className={i === aktif ? 'on' : kecil ? 'xs' : kecil2 && n === 5 ? 's' : ''}
-                  aria-label={`Ke kartu ${i + 1}`}
-                  aria-current={i === aktif ? 'true' : undefined}
-                  onClick={() => keKartu(i)}
-                />
-              );
-            });
-          })()}
-        </div>
-      ) : null}
+      <TitikGeser rel={ref} ulang={`${cari}|${juz}`} />
       <div className="peta-bawah">
         {semua}
       </div>
