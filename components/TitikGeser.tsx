@@ -3,7 +3,7 @@
 // titik di ujung mengecil bila masih ada kartu lain, bisa diketuk. Menggantikan tombol panah kiri/kanan (pilihan pemilik).
 import { useEffect, useState, type RefObject } from 'react';
 
-export default function TitikGeser({ rel, ulang }: { rel: RefObject<HTMLDivElement | null>; ulang?: unknown }) {
+export default function TitikGeser({ rel, ulang, atas }: { rel: RefObject<HTMLDivElement | null>; ulang?: unknown; atas?: boolean }) {
   const [aktif, setAktif] = useState(0);
   const [total, setTotal] = useState(0);
 
@@ -64,7 +64,7 @@ export default function TitikGeser({ rel, ulang }: { rel: RefObject<HTMLDivEleme
   const n = Math.min(5, total);
   const awal = Math.max(0, Math.min(aktif - 2, total - n));
   return (
-    <div className="peta-titik" role="group" aria-label={`Kartu ${aktif + 1} dari ${total}`}>
+    <div className={atas ? 'peta-titik peta-titik-atas' : 'peta-titik'} role="group" aria-label={`Kartu ${aktif + 1} dari ${total}`}>
       {Array.from({ length: n }, (_, j) => {
         const i = awal + j;
         const kecil = (j === 0 && awal > 0) || (j === n - 1 && awal + n < total);

@@ -54,10 +54,11 @@ export default function PetaGeser({ children, semua, juzList }: { children: Reac
           {jumlah === 0 ? <p className="peta-kosong">Belum ada peta untuk surat itu.</p> : null}
         </div>
       ) : null}
+      {/* titik geser di ATAS kartu (kartu peta panjang, titik di bawah tak terlihat; pilihan pemilik) */}
+      <TitikGeser rel={ref} ulang={`${cari}|${juz}`} atas />
       <div className="peta-rel" ref={ref}>
         {children}
       </div>
-      <TitikGeser rel={ref} ulang={`${cari}|${juz}`} />
       <div className="peta-bawah">
         {semua}
       </div>

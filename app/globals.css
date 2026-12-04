@@ -1830,3 +1830,11 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
   :root:not([data-tema='terang']) .peta-titik button { background: rgba(255,255,255,.45); }
   :root:not([data-tema='terang']) .peta-titik button.on { background: #fff; }
 }
+/* Titik geser di atas kartu Peta Surat & Peta Hubungan: lebih kecil, rapat ke kartu */
+.peta-titik-atas { margin: 16px auto 0; padding: 7px 12px; gap: 7px; }
+.peta-titik-atas button { width: 6px; height: 6px; }
+.peta-titik-atas button.on { width: 24px; }
+.peta-titik-atas button.s { width: 5px; height: 5px; }
+.peta-titik-atas button.xs { width: 3px; height: 3px; }
+.peta-titik-atas + .peta-rel { padding-top: 14px; }
+@media (min-width: 760px) { .peta-titik-atas + .peta-rel { padding-top: 18px; } }
