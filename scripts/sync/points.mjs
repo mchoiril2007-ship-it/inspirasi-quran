@@ -23,6 +23,8 @@ export function pointifyMap(blocks) {
         sawLabelled = true;
         return push('li', t.replace(/^•\s*/, ''));
       }
+      // Format Peta Surat baru: satu paragraf per bagian berlabel huruf ("A:", "B dan B':", "C di tengah:") tetap paragraf utuh
+      if (/^[A-Z]['’]?(\s+dan\s+[A-Z]['’]?)?(\s+di tengah)?:\s/.test(t)) return push('p', t);
       const sents = t.split(SENT);
       if (!sawLabelled && sents.length >= 3 && t.length > 300) {
         push('p', sents[0]);
