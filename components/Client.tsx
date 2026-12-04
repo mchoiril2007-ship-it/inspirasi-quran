@@ -9,6 +9,19 @@ import { SuratStats, trackStat } from './Stats';
 export function Tabs({ slug, ringkas = false }: { slug: string; ringkas?: boolean }) {
   const p = usePathname();
   const base = `/surat/${slug}`;
+  // Pindah tab saat sudah menggulir jauh: halaman tujuan (Dengarkan/Tonton) lebih pendek, jadi tanpa ini
+  // layar mendarat di bagian Langganan paling bawah. Kembalikan ke awal isi tab (bilah tab tetap di atas).
+  const patok = useRef<HTMLDivElement>(null);
+  const pindah = useRef(false);
+  useEffect(() => {
+    if (!pindah.current) return;
+    pindah.current = false;
+    const el = patok.current;
+    if (!el) return;
+    const kepala = parseFloat(getComputedStyle(el.nextElementSibling as Element).top) || 0;
+    const y = el.getBoundingClientRect().top + window.scrollY - kepala;
+    if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+  }, [p]);
   const items = [
     ...(ringkas ? [{ href: base, label: 'Ringkas', icon: <IconRingkas /> }] : []),
     { href: ringkas ? `${base}/baca` : base, label: 'Baca', icon: <IconBook /> },
@@ -16,6 +29,8 @@ export function Tabs({ slug, ringkas = false }: { slug: string; ringkas?: boolea
     { href: `${base}/dengarkan`, label: 'Dengarkan', icon: <IconHeadphones /> },
   ];
   return (
+    <>
+    <div ref={patok} aria-hidden="true" />
     <nav className="tabs-bar" aria-label="Pilih cara menikmati">
       <div className="wrap">
         <div className="tabs">
@@ -26,6 +41,7 @@ export function Tabs({ slug, ringkas = false }: { slug: string; ringkas?: boolea
               aria-current={p === it.href ? 'page' : undefined}
               scroll={false}
               onClick={() => {
+                pindah.current = true;
                 // Ketuk tab Dengarkan = langsung putar (dibuka lewat tautan langsung tetap diam)
                 if (it.href.endsWith('/dengarkan'))
                   try {
@@ -40,6 +56,7 @@ export function Tabs({ slug, ringkas = false }: { slug: string; ringkas?: boolea
         </div>
       </div>
     </nav>
+    </>
   );
 }
 
