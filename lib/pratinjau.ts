@@ -45,7 +45,7 @@ export function daftarPratinjau(k: KeputusanBridge): ItemPratinjau[] {
       baruSurat: !live.has(d.slug),
       audio: getAudio(AWALAN_PRATINJAU + d.slug) ? 'siap' : 'dibuat',
       keputusan,
-      label: keputusan === 'diterbitkan' ? 'Diterbitkan, menunggu sinkron (maks. ±30 menit)' : keputusan === 'ditahan' ? 'Ditahan' : 'Menunggu keputusan',
+      label: keputusan === 'diterbitkan' ? 'Diterbitkan, menunggu sinkron (±04.41 / ±16.41 WIB)' : keputusan === 'ditahan' ? 'Ditahan' : 'Menunggu keputusan',
       catatan: k.catatan[d.slug] || '',
       tautan: `/surat/${AWALAN_PRATINJAU}${d.slug}`,
     };

@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   }
   if (aksi === 'terbitkan') {
     const langsung = await jalankanSinkron();
-    return NextResponse.json({ ok: true, status: 'Diterbitkan, menunggu sinkron', pesan: langsung ? 'Diterbitkan. Sinkron dijalankan sekarang; surat tayang dalam beberapa menit.' : 'Diterbitkan. Surat tayang pada sinkron otomatis berikutnya (paling lama ±30 menit). Mau lebih cepat? Jalankan "Sinkron otomatis" di tab Actions GitHub.' });
+    return NextResponse.json({ ok: true, status: 'Diterbitkan, menunggu sinkron', pesan: langsung ? 'Diterbitkan. Sinkron dijalankan sekarang; surat tayang dalam beberapa menit.' : 'Diterbitkan. Surat tayang pada sinkron otomatis berikutnya (dua kali sehari, ±04.41 dan ±16.41 WIB). Mau lebih cepat? Jalankan "Sinkron otomatis" di tab Actions GitHub.' });
   }
   if (aksi === 'tahan') return NextResponse.json({ ok: true, status: 'Ditahan', pesan: 'Ditahan. Surat tidak akan terbit sampai Bapak menekan Terbitkan.' });
   return NextResponse.json({ ok: true, pesan: 'Catatan tersimpan.' });

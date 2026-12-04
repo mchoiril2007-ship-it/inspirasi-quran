@@ -7,7 +7,7 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
 - **Web**: Next.js 15 (App Router) di Vercel. Push ke `main` = web terbit ulang otomatis.
 - **Isi**: `content/surat/<slug>.json` (hasil ubah naskah), `content/videos.json`, `content/audio.json`, `content/config.json`.
   File-file ini DITULIS OLEH SINKRON OTOMATIS. Jangan edit manual isi naskah; ubah naskahnya di Google Drive.
-- **Sinkron 2x per jam** (menit 17 & 47): `.github/workflows/sync.yml` → `scripts/sync/index.mjs`
+- **Sinkron 2x sehari** (±04.41 & ±16.41 WIB, pilihan pemilik Des 2026; dulu 2x per jam; maks. 12 audio sekali jalan): `.github/workflows/sync.yml` → `scripts/sync/index.mjs`
   - Naskah: folder Drive "Inspirasi Quran" (id `1-1ZW84uj74cpH4s7Hq6HdzPzq7y4PitP`), .docx / Google Docs. Nama file dicocokkan ke surat (`lib/match.mjs`).
   - Ubah .docx → blok halaman: `scripts/sync/docx.mjs` + `scripts/sync/parse.mjs`.
   - Video: channel YouTube "M.Choiril Alam" `@quraninspiration` (`content/config.json` → `youtubeHandle`). Dicocokkan berurutan lewat
@@ -81,7 +81,7 @@ Jangan pernah menulis nilai rahasia ke file repo, commit, atau chat.
 
 ## Tugas umum
 - **Persetujuan**: DIMATIKAN atas permintaan pemilik (`content/persetujuan.json` → `wajib: false`). Pemilik sendiri yang mengontrol surat mana yang ditaruh di folder Drive; semua naskah di sana langsung tayang. Ubah `wajib` ke `true` untuk mengaktifkan lagi (hanya slug di `disetujui` yang tayang).
-- Menambah surat: cukup taruh naskah di folder Drive "Inspirasi Quran" dengan nama surat di nama file. Tunggu ≤1 jam.
+- Menambah surat: cukup taruh naskah di folder Drive "Inspirasi Quran" dengan nama surat di nama file. Tunggu sampai sinkron berikutnya (2x sehari).
   Untuk mempercepat: jalankan workflow "Sinkron otomatis" (tab Actions → Run workflow), atau `gh workflow run sync.yml`.
 - Mengubah tampilan: `app/globals.css` (warna brand teal #1A7A6E, oranye #C45000), komponen di `components/`.
 - Menambah alias nama surat: `data/surah.tsv` lalu `node scripts/gen-surah-data.mjs`.
