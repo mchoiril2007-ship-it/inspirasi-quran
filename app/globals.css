@@ -1816,3 +1816,17 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 @media (min-width: 760px) { .gz-gulir img.gz-besar { width: 150vw; max-width: 2000px; } }
 .gz-gulir img.gz-besar.gz-tegak { width: 165vw; }
 .gz-gulir:has(.gz-tegak.gz-besar) { align-items: flex-start; }
+/* Titik geser di bawah kartu Peta Surat & Peta Hubungan (ala apple.com, pilihan pemilik) */
+.peta-titik { display: flex; justify-content: center; align-items: center; gap: 10px; width: max-content; margin: 18px auto 0; padding: 10px 16px; border-radius: 999px; background: rgba(120,120,128,.16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.peta-titik button { display: block; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(60,60,67,.45); cursor: pointer; transition: width .25s ease, background .25s ease; }
+.peta-titik button.on { width: 34px; background: #1d1d1f; }
+.peta-titik button.s { width: 6px; height: 6px; }
+.peta-titik button.xs { width: 4px; height: 4px; }
+.bv-a .peta-titik { background: rgba(255,255,255,.14); }
+.bv-a .peta-titik button { background: rgba(255,255,255,.45); }
+.bv-a .peta-titik button.on { background: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='terang']) .peta-titik { background: rgba(255,255,255,.14); }
+  :root:not([data-tema='terang']) .peta-titik button { background: rgba(255,255,255,.45); }
+  :root:not([data-tema='terang']) .peta-titik button.on { background: #fff; }
+}
