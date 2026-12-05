@@ -10105,10 +10105,10 @@
   "generatedAt": "2026-12-03T12:01:39.477Z"
  },
  "an-nas": {
-  "hash": "49ee6c2f9a896928",
-  "url": "https://github.com/mchoiril2007-ship-it/inspirasi-quran/releases/download/audio/114-an-nas.mp3",
-  "file": "114-an-nas.mp3",
-  "duration": 1536,
+  "hash": "3a8a3b2e0dde3e01",
+  "url": "https://github.com/mchoiril2007-ship-it/inspirasi-quran/releases/download/audio/pratinjau-114-an-nas.mp3",
+  "file": "pratinjau-114-an-nas.mp3",
+  "duration": 1539,
   "chapters": [
    {
     "title": "Pembuka",
@@ -10184,19 +10184,19 @@
    },
    {
     "title": "Titik Terang",
-    "start": 1338
+    "start": 1341
    },
    {
     "title": "Bawa ke Hidup",
-    "start": 1409
+    "start": 1413
    },
    {
     "title": "Penutup",
-    "start": 1477
+    "start": 1481
    },
    {
     "title": "M. Choiril Alam • @quran.insp",
-    "start": 1533
+    "start": 1537
    }
   ],
   "marks": [
@@ -10666,80 +10666,80 @@
    ],
    [
     118,
-    1325.7
+    1329.1
    ],
    [
     119,
-    1337.2
+    1340.6
    ],
    [
     120,
-    1340.2
+    1343.6
    ],
    [
     121,
-    1353.7
+    1357
    ],
    [
     122,
-    1383.5
+    1386.8
    ],
    [
     123,
-    1386
+    1389.4
    ],
    [
     124,
-    1393.5
+    1396.9
    ],
    [
     125,
-    1402.7
+    1406
    ],
    [
     126,
-    1408.4
+    1411.8
    ],
    [
     127,
-    1414
+    1417.4
    ],
    [
     128,
-    1416.7
+    1420.1
    ],
    [
     129,
-    1438.1
+    1441.5
    ],
    [
     130,
-    1458.3
+    1461.7
    ],
    [
     131,
-    1476.3
+    1479.6
    ],
    [
     132,
-    1481.5
+    1484.9
    ],
    [
     133,
-    1507.2
+    1510.5
    ],
    [
     134,
-    1521.6
+    1525
    ],
    [
     135,
-    1532.6
+    1536
    ]
   ],
   "reciterName": "Syekh Yasser Ad-Dossary",
-  "driveId": "1O8kYaZtZaRoAl3A6yHmxbeoj0kF-XkNH",
-  "generatedAt": "2026-12-03T12:03:18.562Z"
+  "driveId": null,
+  "generatedAt": "2026-12-05T02:32:29.188Z"
  },
  "al-lahab": {
   "hash": "545d069846cad333",
