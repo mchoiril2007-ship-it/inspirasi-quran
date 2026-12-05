@@ -316,7 +316,11 @@
   "Zam'ah": "Zam'ah",
   "Al-Qamar": "Al Qamar",
   "Qamar": "Qamar",
-  "Al-Anbiya'": "Al Anbiya'"
+  "Al-Anbiya'": "Al Anbiya'",
+  "Al-Infitar": "Al Infitar",
+  "Al-Insyiqaq": "Al Insyiqaq",
+  "Insyiqaq": "Insyiqaq",
+  "Qatadah": "Qatadah"
  },
  "_catatan2": "Istilah Inggris diganti padanan Indonesia KHUSUS untuk audio (teks web tidak berubah). Tambahkan entri baru di 'manual' bila ada istilah Inggris lain."
 }
