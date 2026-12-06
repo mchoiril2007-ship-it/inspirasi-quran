@@ -324,7 +324,12 @@
   "Al-Muthaffifin": "Al Muthaffifin",
   "Muthaffifin": "Muthaffifin",
   "Khamar": "Khamar",
-  "Al-Mutaffifin": "Al Mutaffifin"
+  "Al-Mutaffifin": "Al Mutaffifin",
+  "Al-Fajr": "Al Fajr",
+  "Al-Ghasyiyah": "Al Ghasyiyah",
+  "Ghasyiyah": "Ghasyiyah",
+  "Dzulhijjah": "Dzulhijjah",
+  "Ahqaf": "Ahqaf"
  },
  "_catatan2": "Istilah Inggris diganti padanan Indonesia KHUSUS untuk audio (teks web tidak berubah). Tambahkan entri baru di 'manual' bila ada istilah Inggris lain."
 }
