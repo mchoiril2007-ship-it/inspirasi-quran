@@ -59,6 +59,11 @@
   "status": "tayang",
   "at": "2026-12-03T01:03:41.304Z"
  },
+ "al-infitar": {
+  "hash": "5f9ca0820aee",
+  "status": "tayang",
+  "at": "2026-12-06T12:29:28.353Z"
+ },
  "al-jumuah": {
   "hash": "2abe4b021bdc",
   "status": "tayang",
@@ -108,6 +113,11 @@
   "hash": "ad2c145abcf6",
   "status": "tayang",
   "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-mutaffifin": {
+  "hash": "89204e08ae79",
+  "status": "tayang",
+  "at": "2026-12-06T12:29:28.353Z"
  },
  "al-qadr": {
   "hash": "9af24731948d",
