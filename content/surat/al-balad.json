@@ -1,0 +1,724 @@
+{
+ "slug": "al-balad",
+ "number": 90,
+ "name": "Al-Balad",
+ "title": "Inspirasi Quran Surat Al-Balad",
+ "tagline": "Semua Orang Lelah. Tidak Semua Mendaki.",
+ "meta": "Surat ke-90 • 20 ayat • Turun di Makkah",
+ "author": "M. Choiril Alam • @quran.insp",
+ "description": "Pukul empat pagi, seorang ibu sudah mendorong gerobak sayurnya ke pasar. Pukul sepuluh malam, seorang pegawai muda baru turun dari kereta dengan punggung…",
+ "blocks": [
+  {
+   "type": "h2",
+   "text": "Awal Cerita",
+   "num": 1,
+   "id": "awal-cerita"
+  },
+  {
+   "type": "p",
+   "text": "Pukul empat pagi, seorang ibu sudah mendorong gerobak sayurnya ke pasar. Pukul sepuluh malam, seorang pegawai muda baru turun dari kereta dengan punggung yang pegal. Lewat tengah malam, pemilik toko di ujung gang masih menghitung utang dagangannya, padahal tokonya terlihat paling ramai. Pekerjaan mereka berbeda, isi dompetnya berbeda, tapi ada satu yang sama: semuanya lelah."
+  },
+  {
+   "type": "p",
+   "text": "Kita sering mengira lelah hanya milik orang yang hidupnya kurang beruntung. Kenyataannya, tidak ada orang yang hidup tanpa lelah. Yang berbeda hanya bentuknya, dan ke mana lelah itu dibawa."
+  },
+  {
+   "type": "p",
+   "text": "Di Makkah, pada tahun-tahun awal Islam, Nabi Muhammad ﷺ menanggung lelah yang jauh lebih berat. Makkah adalah kota kelahiran beliau, kota yang dihormati turun-temurun sejak Nabi Ibrahim membangun Ka'bah. Di kota yang dianggap suci itulah beliau diejek dan disakiti oleh kaumnya sendiri, sementara para pembesarnya merasa kuat dan bangga dengan harta mereka."
+  },
+  {
+   "type": "p",
+   "text": "Pada masa itulah Surat Al-Balad turun. Al-Balad artinya negeri atau kota, diambil dari ayat pertamanya, dan kota yang dimaksud adalah Makkah. Surat ini dibuka dengan sumpah demi kota itu, lalu langsung menyampaikan kenyataan yang jujur: manusia memang diciptakan dalam susah payah."
+  },
+  {
+   "type": "callout",
+   "variant": "key",
+   "label": "Inti Pesan Surat",
+   "text": "Semua manusia hidup dalam susah payah, tanpa kecuali. Yang membedakan adalah arahnya: lelah dan harta bisa dihabiskan untuk menyombongkan diri, atau dipakai mendaki jalan yang berat, yaitu membebaskan orang yang terbelenggu dan memberi makan yang lapar, bersama orang-orang yang saling menguatkan dalam sabar dan kasih sayang."
+  },
+  {
+   "type": "h2",
+   "text": "Konteks Surat",
+   "num": 2,
+   "id": "konteks-surat"
+  },
+  {
+   "type": "p",
+   "text": "Al-Balad adalah surat ke-90 dalam urutan Al-Qur'an, terdiri dari 20 ayat, dan turun di Makkah sebelum Nabi ﷺ hijrah ke Madinah. Suasananya keras. Orang yang beriman masih sedikit. Sebagian dari mereka budak dan orang lemah yang disiksa majikannya karena memilih Islam, sementara para pembesar Makkah merasa kedudukan dan harta mereka tidak tergoyahkan."
+  },
+  {
+   "type": "p",
+   "text": "Ironinya terasa sejak awal surat. Makkah begitu dihormati sampai pohonnya pun tidak boleh ditebang, tetapi Rasulullah ﷺ, orang yang paling mulia di dalamnya, justru diperlakukan seolah boleh disakiti. Kota itu sendiri menjadi saksi: ada Ka'bah yang dibangun Nabi Ibrahim, ada Rasul yang disakiti, dan ada orang-orang yang membanggakan hartanya. Semua yang dibicarakan surat ini sedang terjadi di depan mata pendengarnya."
+  },
+  {
+   "type": "p",
+   "text": "Kemiskinan dan kelaparan juga nyata di kota itu. Anak yatim sering diperlakukan tidak adil, bahkan oleh kerabatnya sendiri. Karena itu, ketika surat ini menjelaskan jalan yang harus didaki, contohnya sangat membumi: membebaskan budak, memberi makan saat paceklik, menolong yatim yang masih kerabat, dan menolong orang miskin yang hidup di atas tanah."
+  },
+  {
+   "type": "p",
+   "text": "Kita tidak lagi hidup di zaman perbudakan. Tapi kita hidup di zaman yang sering mengukur orang dari apa yang ia habiskan: barang yang dibeli, tempat yang dikunjungi, pesta yang digelar. Al-Balad mengajukan ukuran lain. Yang ditanyakan surat ini adalah ke mana harta dan tenaga kita pergi, tidak sekadar berapa banyak."
+  },
+  {
+   "type": "h2",
+   "text": "Peta Surat",
+   "num": 3,
+   "id": "peta-surat"
+  },
+  {
+   "type": "p",
+   "text": "Inti surat ini: lelah tidak bisa dihindari, tapi bisa diarahkan. Allah sudah memberi bekal dan menunjukkan dua jalan, dan jalan yang mendaki ternyata berupa kepedulian kepada orang-orang paling lemah di sekitar kita."
+  },
+  {
+   "type": "h3",
+   "text": "Hubungan dengan Surat Sebelum dan Sesudah",
+   "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Balad",
+   "width": 400,
+   "height": 212,
+   "src": "/img/surat/al-balad/gambar-1-0c0bcff391.png"
+  },
+  {
+   "type": "p",
+   "text": "Al-Fajr menegur orang yang menelantarkan yatim dan miskin, lalu Al-Balad menunjukkan jalan mendaki: memberi mereka makan."
+  },
+  {
+   "type": "p",
+   "text": "Al-Balad menyebut Allah menunjukkan dua jalan, yang baik dan yang buruk, lalu Asy-Syams menjelaskan bahwa jiwa sudah dikenalkan pada keduanya."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Balad",
+   "width": 420,
+   "height": 657,
+   "src": "/img/surat/al-balad/gambar-2-25a0aa5a01.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini bergerak dari lelah yang dialami semua manusia, ke harta yang dibanggakan, berhenti pada pilihan untuk mendaki, lalu kembali ke harta yang dibagikan dan ke ujung perjalanan."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': A dibuka dengan sumpah demi Makkah, kota tempat Rasul disakiti, lalu menegaskan bahwa semua manusia diciptakan dalam susah payah. A' menjawab ke mana susah payah itu berujung. Orang yang beriman dan saling menguatkan dalam sabar dan kasih sayang menjadi golongan kanan, sedangkan yang mengingkari ayat-ayat Allah menjadi golongan kiri."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': B memotret orang yang merasa kuat, membanggakan harta yang sudah ia habiskan, dan mengira tidak ada yang melihatnya. B' memperlihatkan harta yang sama dikeluarkan ke arah lain: membebaskan orang yang terbelenggu, dan memberi makan yatim serta orang miskin di masa sulit."
+  },
+  {
+   "type": "p",
+   "text": "C di tengah: manusia sudah diberi mata, lidah, dan bibir, sudah ditunjukkan dua jalan, tetapi tidak mau menempuh jalan yang mendaki. Persoalan utamanya ada di titik ini: manusia tahu jalannya, tapi enggan naik."
+  },
+  {
+   "type": "h2",
+   "text": "Bedah Surat",
+   "num": 4,
+   "id": "bedah-surat"
+  },
+  {
+   "type": "p",
+   "text": "Semua 20 ayat dibahas berurutan. Ayat yang menjadi pusat makna dibahas lengkap, ayat penghubung dibahas lebih ringkas."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 1-3: Sumpah demi Kota, Rasul, dan Keluarga",
+   "id": "ayat-1-3"
+  },
+  {
+   "type": "ayah",
+   "arabic": "لَآ اُقْسِمُ بِهٰذَا الْبَلَدِ ﴿١﴾ وَاَنْتَ حِلٌّۢ بِهٰذَا الْبَلَدِ ﴿٢﴾ وَوَالِدٍ وَّمَا وَلَدَ ﴿٣﴾",
+   "surahNumber": 90,
+   "surahName": "Al-Balad",
+   "ayahs": [
+    1,
+    2,
+    3
+   ],
+   "ref": "QS. Al-Balad: 1–3",
+   "translation": "Aku bersumpah dengan negeri ini (Mekah), (1) dan engkau (Muhammad), bertempat di negeri (Mekah) ini, (2) dan demi (pertalian) bapak dan anaknya. (3)"
+  },
+  {
+   "type": "p",
+   "text": "Allah bersumpah demi negeri ini, yaitu Makkah. Ayat ini dibuka dengan kata لَآ, yang biasanya berarti tidak. Di sini kata itu justru menguatkan sumpah, sehingga artinya menjadi: Aku benar-benar bersumpah. Makkah dipilih karena kehormatannya sudah dijaga sejak Ka'bah dibangun oleh Nabi Ibrahim."
+  },
+  {
+   "type": "p",
+   "text": "Ayat 2 menyebut Rasulullah ﷺ yang tinggal di kota itu. Kata حِلٌّۢ memang berarti bertempat, tetapi juga bisa berarti dihalalkan: penduduk Makkah menganggap halal menyakiti beliau, padahal kota itu sendiri mereka muliakan. Ayat 3 lalu bersumpah demi bapak dan anak yang dilahirkannya. Sumpah ini meluas dari satu kota ke setiap keluarga manusia. Orang tua bersusah payah membesarkan anak, dan anak kelak mengulang lelah yang sama. Semua itu mengantar ke kalimat utama di ayat berikutnya."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 4: Diciptakan dalam Susah Payah",
+   "id": "ayat-4"
+  },
+  {
+   "type": "ayah",
+   "arabic": "لَقَدْ خَلَقْنَا الْاِنْسَانَ فِيْ كَبَدٍ ﴿٤﴾",
+   "surahNumber": 90,
+   "surahName": "Al-Balad",
+   "ayahs": [
+    4
+   ],
+   "ref": "QS. Al-Balad: 4",
+   "translation": "Sungguh, Kami telah menciptakan manusia berada dalam susah payah."
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Sungguh",
+   "arabic": "لَقَدْ",
+   "text": "dua kata penegas sekaligus. Allah menekankan kalimat ini dengan sungguh-sungguh, karena kenyataan ini mudah kita lupakan."
+  },
+  {
+   "type": "keyword",
+   "term": "Manusia",
+   "arabic": "الْاِنْسَانَ",
+   "text": "siapa pun, tanpa kecuali. Kaya atau miskin, nabi atau orang biasa."
+  },
+  {
+   "type": "keyword",
+   "term": "Susah payah",
+   "arabic": "كَبَدٍ",
+   "text": "beban berat yang terus-menerus. Dalam bahasa Arab, kata ini dekat dengan kata hati, sehingga ada ahli tafsir yang menjelaskannya sebagai kesulitan yang sampai menggelisahkan hati."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Ayat ini adalah isi dari tiga sumpah sebelumnya. Setelah menyebut kota suci dan Rasul yang disakiti di sana, Allah menyampaikan kenyataan yang berlaku untuk semua orang. Para ulama generasi awal menjelaskan bahwa susah payah itu dimulai sejak dalam kandungan. Ibu mengandung dengan berat dan melahirkan dengan berat, lalu anak tumbuh, belajar berjalan dan berbicara, dan kelak mencari nafkah. Tidak ada satu tahap pun yang bebas dari lelah."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Kita sering menganggap capek sebagai tanda ada yang salah. Lembur tidak selesai-selesai, cicilan berjalan, orang tua mulai sakit, sementara orang lain di layar tampak santai. Diam-diam kita menyimpulkan: hidupkulah yang paling berat."
+  },
+  {
+   "type": "p",
+   "text": "Ayat 4 meluruskan anggapan itu. Lelah adalah bagian dari cara manusia diciptakan, berlaku untuk orang yang tampak santai di layar maupun untuk kita. Pertanyaan yang lebih berguna pun berubah: capek ini sedang membawa kita ke mana?"
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang"
+  },
+  {
+   "type": "p",
+   "text": "Ayat ini diletakkan tepat sesudah sumpah tentang Rasul yang disakiti. Kalau manusia yang paling dicintai Allah pun hidup dalam susah payah, maka lelah tidak berarti Allah sedang menjauh."
+  },
+  {
+   "type": "p",
+   "text": "Lalu kenapa Allah yang Maha Penyayang menciptakan manusia dalam keadaan seperti ini? Setiap orang memang sedang berjuang. Ada yang berjuang demi kesenangan, ada yang demi harta atau kedudukan, ada yang demi imannya. Semua mendaki bukitnya masing-masing, dan nilainya ditentukan oleh ujung perjalanannya. Lelah membuat pilihan manusia punya bobot, dan ayat-ayat sesudahnya menunjukkan ke mana lelah itu sebaiknya diarahkan."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "Renungkan",
+   "text": "Dari semua hal yang membuat kita capek bulan ini, mana yang sebenarnya pantas untuk dicapekkan?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "Kalimat Kunci",
+   "text": "Allah tidak menjanjikan hidup tanpa lelah. Ia menunjukkan ke mana lelah itu layak dibawa."
+  },
+  {
+   "type": "p",
+   "text": "Tapi manusia punya kebiasaan aneh: begitu merasa kuat, ia lupa bahwa dirinya lemah dan selalu diawasi."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 5-7: Merasa Kuat dan Merasa Tak Dilihat",
+   "id": "ayat-5-7"
+  },
+  {
+   "type": "ayah",
+   "arabic": "اَيَحْسَبُ اَنْ لَّنْ يَّقْدِرَ عَلَيْهِ اَحَدٌ ﴿٥﴾ يَقُوْلُ اَهْلَكْتُ مَالًا لُّبَدًا ﴿٦﴾ اَيَحْسَبُ اَنْ لَّمْ يَرَهٗٓ اَحَدٌ ﴿٧﴾",
+   "surahNumber": 90,
+   "surahName": "Al-Balad",
+   "ayahs": [
+    5,
+    6,
+    7
+   ],
+   "ref": "QS. Al-Balad: 5–7",
+   "translation": "Apakah dia (manusia) itu mengira bahwa tidak ada sesuatu pun yang berkuasa atasnya? (5) Dia mengatakan, “Aku telah menghabiskan harta yang banyak.” (6) Apakah dia mengira bahwa tidak ada sesuatu pun yang melihatnya? (7)"
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Apakah dia mengira",
+   "arabic": "اَيَحْسَبُ",
+   "text": "pertanyaan yang menyindir. Pertanyaan yang sama diulang di ayat 7, sehingga pengakuan si manusia di ayat 6 terjepit di antara dua sindiran."
+  },
+  {
+   "type": "keyword",
+   "term": "Aku telah menghabiskan",
+   "arabic": "اَهْلَكْتُ",
+   "text": "kata yang dipakai juga berarti membinasakan. Harta yang ia banggakan itu sudah habis, lenyap dari tangannya."
+  },
+  {
+   "type": "keyword",
+   "term": "Yang banyak",
+   "arabic": "لُّبَدًا",
+   "text": "bertumpuk-tumpuk, harta yang banyak dan terkumpul."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Tiga ayat ini memotret manusia yang lupa pada ayat 4. Begitu punya kekuatan dan harta, ia merasa tidak ada yang bisa menyentuhnya, membanggakan berapa banyak yang sudah ia habiskan, dan mengira tidak ada yang memperhatikan. Seorang ulama generasi awal menjelaskan anggapan itu dengan sederhana: ia mengira tidak akan ditanya dari mana hartanya didapat dan ke mana dibelanjakan. Potret ini tidak menunjuk satu orang saja. Siapa pun bisa terjebak di dalamnya."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Banyak dari kita mengeluarkan uang supaya terlihat mampu: pesta yang harus lebih meriah, gawai yang harus terbaru, liburan yang harus diunggah. Di saat yang sama, saldo dan jabatan memberi rasa aman yang membuat kita merasa tak tersentuh."
+  },
+  {
+   "type": "p",
+   "text": "Ayat 5-7 mengingatkan dua hal yang mudah terlupa. Selalu ada yang berkuasa atas kita, dan selalu ada yang melihat ke mana uang kita pergi. Rasa aman yang dibangun di atas harta bisa runtuh dalam sehari."
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang-2"
+  },
+  {
+   "type": "p",
+   "text": "Orang ini tidak ditegur karena kaya, dan tidak juga karena mengeluarkan uang. Ia ditegur karena menghitung hal yang salah. Ia bangga pada banyaknya harta yang keluar, tapi lupa bertanya untuk apa harta itu keluar. Allah melihat keduanya: apa yang dibelanjakan dan apa alasannya."
+  },
+  {
+   "type": "p",
+   "text": "Ada beda halus antara ayat 5 dan ayat 7. Ayat 5 memakai kata yang mengarah ke masa depan: ia mengira tidak akan ada yang menguasainya. Ayat 7 memakai kata yang mengarah ke masa lalu: ia mengira tidak ada yang melihatnya selama ini. Pengawasan Allah meliputi keduanya, yang sudah terjadi dan yang akan datang."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "Renungkan",
+   "text": "Kalau semua pengeluaran kita sebulan terakhir dibacakan di hadapan Allah, bagian mana yang ingin kita lewati cepat-cepat?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "Kalimat Kunci",
+   "text": "Yang Allah tanyakan tentang harta kita bukan seberapa banyak, melainkan ke mana ia pergi."
+  },
+  {
+   "type": "p",
+   "text": "Orang yang mengira tidak dilihat lalu diingatkan tentang alat melihat yang ia pakai setiap hari."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 8-9: Dua Mata, Lidah, dan Dua Bibir",
+   "id": "ayat-8-9"
+  },
+  {
+   "type": "ayah",
+   "arabic": "اَلَمْ نَجْعَلْ لَّهٗ عَيْنَيْنِ ﴿٨﴾ وَلِسَانًا وَّشَفَتَيْنِ ﴿٩﴾",
+   "surahNumber": 90,
+   "surahName": "Al-Balad",
+   "ayahs": [
+    8,
+    9
+   ],
+   "ref": "QS. Al-Balad: 8–9",
+   "translation": "Bukankah Kami telah menjadikan untuknya sepasang mata, (8) dan lidah dan sepasang bibir? (9)"
+  },
+  {
+   "type": "p",
+   "text": "Orang yang mengira tidak ada yang melihatnya ditanya balik: bukankah Kami yang memberinya sepasang mata? Yang memberi alat untuk melihat tentu lebih dulu melihat. Lalu disebut lidah dan sepasang bibir, alat untuk berbicara dan mengungkapkan isi hati, juga untuk makan dan memperindah wajah."
+  },
+  {
+   "type": "p",
+   "text": "Ayat 8 dan 9 masih satu rangkaian dengan ayat 10, dan ketiganya diakhiri bunyi yang sama. Mata untuk mengenali mana yang benar, lidah dan bibir untuk mengatakannya. Semua bekal itu sudah diberikan sebelum manusia ditunjukkan jalannya."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 10-12: Dua Jalan dan Tanjakan yang Dihindari",
+   "id": "ayat-10-12"
+  },
+  {
+   "type": "ayah",
+   "arabic": "وَهَدَيْنٰهُ النَّجْدَيْنِ ﴿١٠﴾ فَلَا اقْتَحَمَ الْعَقَبَةَ ﴿١١﴾ وَمَآ اَدْرٰىكَ مَا الْعَقَبَةُ ﴿١٢﴾",
+   "surahNumber": 90,
+   "surahName": "Al-Balad",
+   "ayahs": [
+    10,
+    11,
+    12
+   ],
+   "ref": "QS. Al-Balad: 10–12",
+   "translation": "Dan Kami telah menunjukkan kepadanya dua jalan (kebajikan dan kejahatan), (10) tetapi dia tidak menempuh jalan yang mendaki dan sukar? (11) Dan tahukah kamu apakah jalan yang mendaki dan sukar itu? (12)"
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Dua jalan",
+   "arabic": "النَّجْدَيْنِ",
+   "text": "asal katanya dataran tinggi yang tampak jelas dari jauh. Jalan baik dan jalan buruk sama-sama terlihat terang, sehingga manusia tidak bisa berkata tidak tahu."
+  },
+  {
+   "type": "keyword",
+   "term": "Menempuh",
+   "arabic": "اقْتَحَمَ",
+   "text": "masuk menerobos sesuatu yang berat. Jalan ini tidak bisa dilalui sambil santai."
+  },
+  {
+   "type": "keyword",
+   "term": "Jalan yang mendaki",
+   "arabic": "الْعَقَبَةَ",
+   "text": "jalan sempit dan sulit di pegunungan. Dalam Al-Qur'an kata ini hanya muncul dua kali, dan keduanya ada di surat ini."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Ayat 10 melengkapi bekal di ayat 8-9. Selain alat, manusia juga diberi peta: dua jalan sudah ditunjukkan. Ayat 11 lalu menyampaikan kalimat yang menjadi pusat surat: tetapi dia tidak menempuh jalan yang mendaki. Ayat 12 tidak langsung menjelaskan apa jalan itu. Allah bertanya dulu, supaya kita berhenti dan menebak sendiri."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Hampir semua dari kita tahu mana yang baik. Kita tahu seharusnya menjenguk kerabat yang lama sakit, membantu teman yang sedang terpuruk, menyisihkan sebagian gaji untuk orang lain. Rencananya sudah lama tersimpan di catatan HP."
+  },
+  {
+   "type": "p",
+   "text": "Yang berat adalah melangkah: melewati rasa malas, rasa sayang pada uang, dan kebiasaan berkata nanti saja. Ayat 11 menyebut masalah itu dengan jujur. Manusia tidak kekurangan petunjuk; ia enggan naik."
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang-3"
+  },
+  {
+   "type": "p",
+   "text": "Kenapa kebaikan digambarkan sebagai tanjakan? Karena memang begitu rasanya. Rasulullah ﷺ bersabda bahwa surga dikelilingi hal-hal yang tidak disukai, sedangkan neraka dikelilingi hal-hal yang diinginkan hawa nafsu (diriwayatkan Muslim dari Anas bin Malik). Rasa berat saat berbuat baik tidak berarti kita salah jalan."
+  },
+  {
+   "type": "p",
+   "text": "Tanjakan itu juga disebut supaya kita bersemangat. Ia diberi nama, lalu isinya dijelaskan satu per satu di ayat berikutnya, tanda bahwa jalan itu bisa didaki. Lagi pula, semua orang toh sudah lelah. Pilihannya tinggal satu: lelah yang naik, atau lelah yang berputar di tempat."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "Renungkan",
+   "text": "Kebaikan apa yang sudah lama kita tahu harus dilakukan, tapi terus kita tunda karena terasa menanjak?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "Kalimat Kunci",
+   "text": "Kalau kebaikan terasa menanjak, kaki kita sedang berada di jalan yang benar."
+  },
+  {
+   "type": "p",
+   "text": "Lalu apa sebenarnya isi tanjakan itu? Jawabannya ternyata sangat dekat dengan kehidupan sehari-hari."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 13-16: Isi Tanjakan yang Ternyata Dekat",
+   "id": "ayat-13-16"
+  },
+  {
+   "type": "ayah",
+   "arabic": "فَكُّ رَقَبَةٍ ﴿١٣﴾ اَوْ اِطْعَامٌ فِيْ يَوْمٍ ذِيْ مَسْغَبَةٍ ﴿١٤﴾ يَّتِيْمًا ذَا مَقْرَبَةٍ ﴿١٥﴾ اَوْ مِسْكِيْنًا ذَا مَتْرَبَةٍ ﴿١٦﴾",
+   "surahNumber": 90,
+   "surahName": "Al-Balad",
+   "ayahs": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "ref": "QS. Al-Balad: 13–16",
+   "translation": "(yaitu) melepaskan perbudakan (hamba sahaya), (13) atau memberi makan pada hari terjadi kelaparan, (14) (kepada) anak yatim yang ada hubungan kerabat, (15) atau orang miskin yang sangat fakir. (16)"
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Melepaskan",
+   "arabic": "فَكُّ",
+   "text": "membuka ikatan. Yang dilepaskan adalah رَقَبَةٍ, arti harfiahnya leher, kiasan untuk budak atau siapa pun yang hidupnya terbelenggu."
+  },
+  {
+   "type": "keyword",
+   "term": "Kelaparan",
+   "arabic": "مَسْغَبَةٍ",
+   "text": "masa ketika lapar melanda banyak orang, seperti musim paceklik."
+  },
+  {
+   "type": "keyword",
+   "term": "Sangat fakir",
+   "arabic": "مَتْرَبَةٍ",
+   "text": "arti harfiahnya yang menempel di tanah. Begitu miskinnya sampai tidak punya tempat berlindung selain tanah."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Ayat-ayat ini menjawab langsung ayat 6. Orang tadi bangga sudah menghabiskan harta yang banyak. Di sini Allah menunjukkan ke mana harta semestinya keluar: membebaskan orang, dan memberi makan di saat paling sulit. Di Makkah waktu itu, budak yang beriman disiksa majikannya, lalu Abu Bakar membeli dan membebaskan beberapa di antara mereka. Perbuatan seperti itu contoh nyata mendaki tanjakan."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Orang yang paling mudah terlupa sering justru yang paling dekat. Sepupu yang ditinggal ayahnya, paman yang usahanya bangkrut, saudara yang diam-diam terlilit utang. Kita rajin membantu di tempat jauh, sementara kabar keluarga sendiri jarang kita tanyakan."
+  },
+  {
+   "type": "p",
+   "text": "Ayat 15 menyebut anak yatim yang masih kerabat. Rasulullah ﷺ bersabda bahwa sedekah kepada orang miskin bernilai sedekah, sedangkan kepada kerabat bernilai dua: sedekah dan menyambung silaturahim (diriwayatkan An-Nasa'i dan Ibnu Majah dari Salman bin Amir). Tanjakan pertama sering berada di dalam keluarga sendiri."
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang-4"
+  },
+  {
+   "type": "p",
+   "text": "Perbudakan memang sudah dihapus, dan Islam sejak awal membuka banyak pintu untuk membebaskan budak sampai praktik itu berakhir. Tapi semangat melepaskan leher tetap hidup, karena masih banyak orang yang terbelenggu: utang yang menjerat, pinjaman yang mencekik, atau penindasan dalam bentuk lain. Membantu mereka keluar termasuk tanjakan yang sama."
+  },
+  {
+   "type": "p",
+   "text": "Bagaimana kalau kita sendiri sedang susah? Ayat 14 justru menyebut memberi makan pada hari kelaparan, saat semua orang sedang sulit. Kata memberi makan di sini juga menyiratkan bahwa makanan itu milik si pemberi sendiri, yang sebenarnya juga ia butuhkan. Karena itu nilainya tinggi. Yang diminta adalah kesediaan berbagi walau sedikit, tanpa harus mengorbankan kebutuhan pokok keluarga."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "Renungkan",
+   "text": "Siapa di keluarga besar kita yang sedang hidup susah, dan sudah berapa lama kita tidak menanyakan kabarnya?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "Kalimat Kunci",
+   "text": "Tanjakan itu ternyata dekat: perut yang lapar dan leher yang terjerat di sekitar kita."
+  },
+  {
+   "type": "p",
+   "text": "Tapi amal sebesar apa pun butuh pijakan. Ayat berikutnya menyebut pijakan itu, sekaligus tanjakan terakhirnya."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 17: Beriman dan Saling Menguatkan",
+   "id": "ayat-17"
+  },
+  {
+   "type": "ayah",
+   "arabic": "ثُمَّ كَانَ مِنَ الَّذِيْنَ اٰمَنُوْا وَتَوَاصَوْا بِالصَّبْرِ وَتَوَاصَوْا بِالْمَرْحَمَةِ ﴿١٧﴾",
+   "surahNumber": 90,
+   "surahName": "Al-Balad",
+   "ayahs": [
+    17
+   ],
+   "ref": "QS. Al-Balad: 17",
+   "translation": "Kemudian dia termasuk orang-orang yang beriman dan saling berpesan untuk bersabar dan saling berpesan untuk berkasih sayang."
+  },
+  {
+   "type": "label",
+   "text": "Kata Kunci"
+  },
+  {
+   "type": "keyword",
+   "term": "Kemudian",
+   "arabic": "ثُمَّ",
+   "text": "di sini menunjukkan tingkat yang lebih tinggi, tidak sekadar urutan waktu. Iman adalah langkah terpenting yang memberi nilai pada semua amal sebelumnya."
+  },
+  {
+   "type": "keyword",
+   "term": "Saling berpesan",
+   "arabic": "وَتَوَاصَوْا",
+   "text": "saling mengingatkan, dua arah. Hari ini kita yang menguatkan, besok kita yang dikuatkan."
+  },
+  {
+   "type": "keyword",
+   "term": "Kasih sayang",
+   "arabic": "بِالْمَرْحَمَةِ",
+   "text": "sayang kepada sesama, dari yang kecil sampai yang tua."
+  },
+  {
+   "type": "label",
+   "text": "Konteks Ayat"
+  },
+  {
+   "type": "p",
+   "text": "Setelah amal di ayat 13-16, ayat ini menyebut iman. Membebaskan orang dan memberi makan naik nilainya ketika lahir dari iman, tidak semata karena ingin dipuji orang. Lalu iman itu tidak hidup sendirian. Orang-orang beriman saling berpesan untuk sabar dan saling berpesan untuk kasih sayang."
+  },
+  {
+   "type": "label",
+   "text": "Cermin Kehidupan"
+  },
+  {
+   "type": "p",
+   "text": "Berjuang sendirian lama-lama mengubah kita. Ada yang menjadi keras: kuat bertahan, tapi dingin kepada orang lain. Ada juga yang akhirnya menyerah karena tidak ada yang menguatkan."
+  },
+  {
+   "type": "p",
+   "text": "Ayat 17 memasangkan dua hal yang dibutuhkan setiap pendaki. Sabar menjaga kaki tetap melangkah, kasih sayang menjaga hati tetap lembut. Keduanya diminta untuk saling dipesankan, sehingga pendakian ini memang dirancang untuk dilakukan bersama."
+  },
+  {
+   "type": "h3",
+   "text": "Titik Terang",
+   "id": "titik-terang-5"
+  },
+  {
+   "type": "p",
+   "text": "Kenapa iman disebut sesudah amal? Kata kemudian di sini menunjukkan derajat. Membebaskan orang dan memberi makan memang mulia, tapi iman yang membuatnya bernilai di sisi Allah dan membuatnya bertahan lama. Tanpa iman, kebaikan mudah berhenti di tengah jalan atau berubah menjadi cara mencari nama."
+  },
+  {
+   "type": "p",
+   "text": "Saling mengingatkan juga lebih tinggi daripada sabar dan penyayang sendirian, karena ia membangun lingkungan yang saling menopang. Rasulullah ﷺ bersabda bahwa orang-orang yang penyayang akan disayangi oleh Yang Maha Penyayang; sayangilah yang ada di bumi, niscaya yang di langit menyayangi kalian (diriwayatkan Abu Dawud dari Abdullah bin Amr)."
+  },
+  {
+   "type": "label",
+   "text": "Coba Hari Ini"
+  },
+  {
+   "type": "callout",
+   "variant": "reflection",
+   "label": "Renungkan",
+   "text": "Siapa satu orang yang bisa kita ajak saling menguatkan, dan kapan terakhir kali kita mengiriminya pesan yang benar-benar menguatkan?"
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "Kalimat Kunci",
+   "text": "Sabar membuat kita tetap mendaki. Kasih sayang membuat kita tidak mendaki sendirian."
+  },
+  {
+   "type": "p",
+   "text": "Surat ini lalu ditutup dengan memperlihatkan ke mana dua jalan itu berujung."
+  },
+  {
+   "type": "h3",
+   "text": "Ayat 18-20: Golongan Kanan dan Golongan Kiri",
+   "id": "ayat-18-20"
+  },
+  {
+   "type": "ayah",
+   "arabic": "اُولٰۤىِٕكَ اَصْحٰبُ الْمَيْمَنَةِ ﴿١٨﴾ وَالَّذِيْنَ كَفَرُوْا بِاٰيٰتِنَا هُمْ اَصْحٰبُ الْمَشْئَمَةِ ﴿١٩﴾ عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌ ﴿٢٠﴾",
+   "surahNumber": 90,
+   "surahName": "Al-Balad",
+   "ayahs": [
+    18,
+    19,
+    20
+   ],
+   "ref": "QS. Al-Balad: 18–20",
+   "translation": "Mereka (orang-orang yang beriman dan saling berpesan itu) adalah golongan kanan. (18) Dan orang-orang yang kafir kepada ayat-ayat Kami, mereka itu adalah golongan kiri. (19) Mereka berada dalam neraka yang ditutup rapat. (20)"
+  },
+  {
+   "type": "p",
+   "text": "Orang-orang yang menempuh tanjakan tadi disebut golongan kanan, اَصْحٰبُ الْمَيْمَنَةِ. Kata kanan di sini dekat dengan kata keberkahan. Sebaliknya, orang yang mengingkari ayat-ayat Allah disebut golongan kiri. Kata kiri di sini dekat dengan kata kesialan, lawan dari keberkahan. Susah payah yang disebut di ayat 4 akhirnya berujung di salah satu dari dua golongan ini."
+  },
+  {
+   "type": "p",
+   "text": "Ayat 20 menggambarkan tempat golongan kiri: api yang ditutup rapat, tanpa celah untuk keluar. Ujung ini berlawanan dengan isi tanjakan. Orang yang mendaki menghabiskan hidupnya untuk membuka: membuka belenggu orang lain dan membuka tangan untuk memberi makan. Orang yang menolak mendaki berakhir di tempat yang tertutup. Peringatan ini disampaikan selagi masih ada waktu untuk memilih jalan."
+  },
+  {
+   "type": "p",
+   "text": "Dua jalan itu tidak hanya terlihat di akhirat. Setiap hari kita memilih salah satunya, lewat keputusan-keputusan kecil."
+  },
+  {
+   "type": "h2",
+   "text": "Bawa ke Hidup",
+   "num": 5,
+   "id": "bawa-ke-hidup"
+  },
+  {
+   "type": "li",
+   "n": 1,
+   "text": "Tanyakan arah lelah. Saat capek, tambahkan satu pertanyaan: lelah ini membawaku naik, atau hanya berputar? Pertanyaan kecil ini membantu kita memilah mana yang layak dipertahankan dan mana yang bisa dilepas."
+  },
+  {
+   "type": "li",
+   "n": 2,
+   "text": "Alihkan sebagian harta ke tanjakan. Buka catatan pengeluaran sebulan terakhir dan tandai yang keluar hanya supaya terlihat mampu. Alihkan sebagian kecilnya untuk satu orang yang sedang susah, dimulai dari kerabat sendiri."
+  },
+  {
+   "type": "li",
+   "n": 3,
+   "text": "Cari satu teman mendaki. Pilih satu orang yang bisa saling mengingatkan untuk sabar dan untuk kasih sayang. Kirim satu pesan yang menguatkan, lalu izinkan dia melakukan hal yang sama kepada kita."
+  },
+  {
+   "type": "h2",
+   "text": "Penutup",
+   "num": 6,
+   "id": "penutup"
+  },
+  {
+   "type": "p",
+   "text": "Al-Balad dibuka dengan sebuah kota tempat Rasul disakiti, dan ditutup dengan dua golongan di ujung perjalanan. Sejak awal, surat ini jujur kepada kita: hidup memang berat, untuk siapa pun."
+  },
+  {
+   "type": "p",
+   "text": "Kabar baiknya, beratnya hidup tidak harus sia-sia. Lelah yang sama bisa dipakai untuk berputar mengejar gengsi, atau untuk mendaki: membebaskan orang yang terjerat, mengenyangkan yang lapar, dan saling menguatkan dalam sabar dan kasih sayang."
+  },
+  {
+   "type": "p",
+   "text": "Tanjakan itu tidak jauh. Mungkin ia ada di grup keluarga yang jarang kita buka, atau di rumah tetangga yang dapurnya sedang sepi."
+  },
+  {
+   "type": "callout",
+   "variant": "golden",
+   "label": "Kalimat Kunci",
+   "text": "Kita semua sudah lelah. Pastikan lelah itu membawa kita naik."
+  }
+ ],
+ "source": {
+  "fileId": "1s3gi3Zbsngbkp5leztjnFbRljPVBLm-u",
+  "fileName": "Inspirasi_Quran_Al-Balad.docx",
+  "modifiedTime": "2026-12-07T00:28:43.760Z",
+  "updatedAt": "2026-12-07T00:28:43.760Z"
+ }
+}
