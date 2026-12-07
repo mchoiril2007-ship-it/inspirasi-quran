@@ -2,6 +2,8 @@ name: promo-tts (sementara)
 on:
   push:
     branches: [promo-tts]
+permissions:
+  contents: write
 jobs:
   tts:
     runs-on: ubuntu-latest
@@ -14,7 +16,8 @@ jobs:
             [ -z "$id" ] && continue
             edge-tts --voice id-ID-ArdiNeural --rate=+6% --text "$t" --write-media out/$id.mp3
           done < promo-tts/narasi.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: tts
-          path: out
+      - run: |
+          [ -f promo-tts/out/01.mp3 ] && exit 0
+          mkdir -p promo-tts/out && cp out/*.mp3 promo-tts/out/
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add promo-tts/out && git commit -m "narasi" && git push
