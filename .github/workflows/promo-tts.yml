@@ -1,0 +1,20 @@
+name: promo-tts (sementara)
+on:
+  push:
+    branches: [promo-tts]
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts
+      - run: |
+          mkdir out
+          while IFS='|' read -r id t; do
+            [ -z "$id" ] && continue
+            edge-tts --voice id-ID-ArdiNeural --rate=+6% --text "$t" --write-media out/$id.mp3
+          done < promo-tts/narasi.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tts
+          path: out
