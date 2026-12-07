@@ -24,6 +24,11 @@
   "status": "tayang",
   "at": "2026-12-01T22:21:10.782Z"
  },
+ "al-balad": {
+  "hash": "fcc280637fb6",
+  "status": "tayang",
+  "at": "2026-12-07T00:43:53.235Z"
+ },
  "al-bayyinah": {
   "hash": "698019c5286c",
   "status": "tayang",
@@ -48,6 +53,11 @@
   "hash": "ea630b115f73",
   "status": "tayang",
   "at": "2026-12-01T22:21:10.782Z"
+ },
+ "al-gasyiyah": {
+  "hash": "14aef9f13931",
+  "status": "tayang",
+  "at": "2026-12-07T00:43:53.235Z"
  },
  "al-hasyr": {
   "hash": "5cd593c3717d",
