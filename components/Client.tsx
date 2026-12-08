@@ -127,6 +127,44 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
     rail.current?.scrollTo({ left: 0, behavior: 'instant' as ScrollBehavior });
   }, [list]);
 
+  // Efek geser ala kartu "aplikasi terbaru" di HP (pilihan pemilik Des 2026): kartu tengah utuh,
+  // tetangganya mengecil, meredup, dan terselip di belakang. Hanya di layar HP, mati bila "kurangi gerakan".
+  useEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    const hp = window.matchMedia('(max-width: 759px)');
+    const tenang = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let t = 0;
+    const atur = () => {
+      const aktif = hp.matches && !tenang.matches;
+      el.classList.toggle('shelf-geser', aktif);
+      const ks = Array.from(el.querySelectorAll<HTMLElement>('.shelf-card'));
+      if (!aktif) {
+        ks.forEach((k) => { k.style.transform = ''; k.style.opacity = ''; k.style.zIndex = ''; });
+        return;
+      }
+      const tengah = el.scrollLeft + el.clientWidth / 2;
+      ks.forEach((k) => {
+        const d = (k.offsetLeft + k.offsetWidth / 2 - tengah) / k.offsetWidth;
+        const a = Math.min(1, Math.abs(d));
+        k.style.transform = `translateX(${(-d * 14).toFixed(2)}%) scale(${(1 - 0.12 * a).toFixed(3)})`;
+        k.style.opacity = String(1 - 0.4 * a);
+        k.style.zIndex = String(100 - Math.round(a * 50));
+      });
+    };
+    const onScroll = () => { cancelAnimationFrame(t); t = requestAnimationFrame(atur); };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    hp.addEventListener?.('change', onScroll);
+    atur();
+    return () => {
+      cancelAnimationFrame(t);
+      el.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      hp.removeEventListener?.('change', onScroll);
+    };
+  }, [list]);
+
 
   return (
     <>
