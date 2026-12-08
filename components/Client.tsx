@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import TitikGeser from './TitikGeser';
+import { juzOf } from '@/lib/juz';
 import { usePathname } from 'next/navigation';
 import { IconBook, IconHeadphones, IconPlayCircle, IconRingkas, IconSearch } from './Icons';
 import { SuratStats, trackStat } from './Stats';
@@ -83,6 +84,15 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
   const [juz, setJuz] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
   const juzList = useMemo(() => [...new Set(items.map((i) => i.juz))].sort((a, b) => a - b), [items]);
+  // Kelengkapan tiap juz: jumlah surat yang sudah tayang dibanding jumlah surat yang dimulai di juz itu.
+  const juzIsi = useMemo(() => {
+    const total = new Map<number, number>();
+    for (let n = 1; n <= 114; n++) total.set(juzOf(n), (total.get(juzOf(n)) || 0) + 1);
+    const ada = new Map<number, number>();
+    for (const it of items) ada.set(it.juz, (ada.get(it.juz) || 0) + 1);
+    return new Map(juzList.map((j) => [j, { ada: ada.get(j) || 0, total: total.get(j) || 0 }]));
+  }, [items, juzList]);
+  const juzLengkap = juzList.filter((j) => { const x = juzIsi.get(j); return !!x && x.total > 0 && x.ada >= x.total; });
   // Surat berlabel BARU di paling kiri (terbaru dulu); sisanya urut nomor surat. Berlaku juga di dalam juz.
   const urut = useMemo(
     () => [...items].sort((a, b) => a.number - b.number), // urut nomor surat; surat baru dikenali dari pita BARU (pilihan pemilik)
@@ -98,8 +108,13 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
       setJuz(typeof j === 'number' && juzList.includes(j) ? j : null);
       setMenu(false);
     };
+    const buka = () => setMenu(true);
     window.addEventListener('qi-juz', on);
-    return () => window.removeEventListener('qi-juz', on);
+    window.addEventListener('qi-buka-juz', buka);
+    return () => {
+      window.removeEventListener('qi-juz', on);
+      window.removeEventListener('qi-buka-juz', buka);
+    };
   }, [juzList]);
 
   // Tutup dropdown: ketuk di luar atau tekan Esc
@@ -198,6 +213,13 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
                     }}
                   >
                     <span>{j === null ? 'Semua Juz' : `Juz ${j}`}</span>
+                    {j !== null && juzIsi.get(j) ? (
+                      juzLengkap.includes(j) ? (
+                        <span className="juz-tanda">✓ Lengkap</span>
+                      ) : (
+                        <span className="juz-tanda blm">{juzIsi.get(j)!.ada} dari {juzIsi.get(j)!.total}</span>
+                      )
+                    ) : null}
                     {juz === j ? (
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M5 12.5l4.5 4.5L19 7.5" />
