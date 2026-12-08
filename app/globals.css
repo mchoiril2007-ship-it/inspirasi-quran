@@ -1864,3 +1864,9 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 }
 :root[data-tema='gelap'] .juz-tanda { background: #16301f; color: #7ED09A; }
 :root[data-tema='gelap'] .juz-tanda.blm { background: #2C2C2E; color: #A1A1A6; }
+
+/* ===== Story Hari Ini: 7 Story bergilir tiap hari + "Lihat semua" (Des 2026) ===== */
+.sr-semua { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; color: inherit; }
+.sr-plus { font-family: var(--font-display, inherit); font-size: 15px; font-weight: 700; color: #1C3F8F; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema='terang']) .sr-plus { color: var(--aksen); } }
+:root[data-tema='gelap'] .sr-plus { color: var(--aksen); }
