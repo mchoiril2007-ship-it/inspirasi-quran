@@ -9,7 +9,7 @@ const rapikan = (t: string) => t.toLowerCase().replace(/[^a-z0-9؀-ۿ]/g, '');
  * Dengan `juzList`: kolom cari (nama/nomor surat) + tombol penyaring juz di atas deretan.
  * Tiap kartu dibungkus elemen ber-atribut data-cari (nama, nomor, nama Arab) dan data-juz (lihat Beranda).
  */
-export default function PetaGeser({ children, semua, juzList }: { children: React.ReactNode; semua?: React.ReactNode; juzList?: number[] }) {
+export default function PetaGeser({ children, semua, juzList, geser }: { children: React.ReactNode; semua?: React.ReactNode; juzList?: number[]; geser?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [cari, setCari] = useState('');
   const [juz, setJuz] = useState<number | null>(null);
@@ -29,6 +29,42 @@ export default function PetaGeser({ children, semua, juzList }: { children: Reac
     setJumlah(n);
     el.scrollTo({ left: 0 });
   }, [cari, juz, juzList]);
+  // Peta Surat (pilihan pemilik Des 2026): kartu lebih pendek + di HP bergeser ala kartu "aplikasi terbaru",
+  // sama dengan "Surat tersedia": kartu tengah utuh, tetangga mengecil/meredup di belakang.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !geser) return;
+    const hp = window.matchMedia('(max-width: 759px)');
+    const tenang = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let t = 0;
+    const atur = () => {
+      const aktif = hp.matches && !tenang.matches;
+      el.classList.toggle('peta-geser', aktif);
+      const ks = Array.from(el.querySelectorAll<HTMLElement>('.peta-kartu'));
+      if (!aktif) {
+        ks.forEach((k) => { k.style.transform = ''; k.style.opacity = ''; k.style.zIndex = ''; });
+        return;
+      }
+      const tengah = el.scrollLeft + el.clientWidth / 2;
+      ks.forEach((k) => {
+        if (!k.offsetWidth) return;
+        const d = (k.offsetLeft + k.offsetWidth / 2 - tengah) / k.offsetWidth;
+        const a = Math.min(1, Math.abs(d));
+        k.style.transform = `translateX(${(-d * 14).toFixed(2)}%) scale(${(1 - 0.12 * a).toFixed(3)})`;
+        k.style.opacity = String(1 - 0.4 * a);
+        k.style.zIndex = String(100 - Math.round(a * 50));
+      });
+    };
+    const onScroll = () => { cancelAnimationFrame(t); t = requestAnimationFrame(atur); };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    atur();
+    return () => {
+      cancelAnimationFrame(t);
+      el.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [geser, cari, juz]);
   return (
     <>
       {juzList ? (
@@ -56,7 +92,7 @@ export default function PetaGeser({ children, semua, juzList }: { children: Reac
       ) : null}
       {/* titik geser di ATAS kartu (kartu peta panjang, titik di bawah tak terlihat; pilihan pemilik) */}
       <TitikGeser rel={ref} ulang={`${cari}|${juz}`} atas />
-      <div className="peta-rel" ref={ref}>
+      <div className={`peta-rel${geser ? ' peta-pendek' : ''}`} ref={ref}>
         {children}
       </div>
       <div className="peta-bawah">

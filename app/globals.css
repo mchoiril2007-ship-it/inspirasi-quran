@@ -1870,3 +1870,16 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .sr-plus { font-family: var(--font-display, inherit); font-size: 15px; font-weight: 700; color: #1C3F8F; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema='terang']) .sr-plus { color: var(--aksen); } }
 :root[data-tema='gelap'] .sr-plus { color: var(--aksen); }
+
+/* ===== Peta Surat: kartu pendek + geser ala kartu "aplikasi terbaru" di HP (Des 2026, mockup disetujui pemilik) ===== */
+.peta-pendek .peta-gambar { position: relative; height: 330px; min-height: 0; align-items: flex-start; overflow: hidden; padding: 0; }
+.peta-pendek .peta-gambar img { max-height: none; }
+.peta-pendek .peta-gambar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); pointer-events: none; }
+.peta-pendek .gz-tanda { z-index: 2; top: auto; width: auto; height: auto; left: 50%; right: auto; bottom: 14px; transform: translateX(-50%); padding: 8px 14px; font-size: 13px; gap: 6px; background: #0A1A3F; white-space: nowrap; }
+.peta-pendek .gz-tanda svg { width: 15px; height: 15px; }
+.peta-pendek .gz-tanda::after { content: "Ketuk untuk lihat penuh"; }
+.peta-pendek .peta-inti { -webkit-line-clamp: 2; }
+@media (max-width: 759px) {
+  .peta-rel.peta-geser { position: relative; gap: 0; padding-left: calc((100vw - min(82vw, 340px)) / 2); padding-right: calc((100vw - min(82vw, 340px)) / 2); scroll-padding-left: calc((100vw - min(82vw, 340px)) / 2); }
+  .peta-geser .peta-kartu { flex: 0 0 min(82vw, 340px); transform-origin: center top; transition: none; }
+}

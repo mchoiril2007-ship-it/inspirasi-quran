@@ -79,7 +79,7 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
               Lihat semua peta ›
             </Link>
           </div>
-          <PetaGeser juzList={petaJuz}>
+          <PetaGeser juzList={petaJuz} geser>
             {peta.map((k) => {
               const s = items.find((i) => i.slug === k.slug);
               return (
