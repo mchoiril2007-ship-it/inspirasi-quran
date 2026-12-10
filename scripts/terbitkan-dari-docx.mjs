@@ -36,6 +36,7 @@ for (const b of doc.blocks) {
   delete b.ext;
 }
 doc.source = { fileId, fileName, modifiedTime, updatedAt: modifiedTime };
+const suratBaru = !fs.existsSync(path.join(ROOT, 'content', 'surat', `${doc.slug}.json`));
 fs.writeFileSync(path.join(ROOT, 'content', 'surat', `${doc.slug}.json`), JSON.stringify(doc, null, 1) + '\n');
 // pratinjau lama untuk surat ini (bila ada) tidak berlaku lagi
 fs.rmSync(path.join(ROOT, 'content', 'pratinjau', `${doc.slug}.json`), { force: true });
@@ -61,4 +62,10 @@ try {
   const l = JSON.parse(fs.readFileSync(fl, 'utf8'));
   if (l[doc.slug]) { delete l[doc.slug]; fs.writeFileSync(fl, JSON.stringify(l, null, 1) + '\n'); }
 } catch {}
+// surat baru: catat waktu tayang (penanda BARU 14 hari, bagian "Baru Terbit" di beranda, urutan Story)
+if (suratBaru) {
+  const ft = path.join(ROOT, 'content', 'ditambahkan.json');
+  const t = rj(ft, {});
+  if (!t[doc.slug]) { t[doc.slug] = new Date().toISOString(); wj(ft, t); }
+}
 console.log('terbit:', doc.slug, `(${doc.blocks.filter((b) => b.type === 'ayah').length} kutipan ayat)`);

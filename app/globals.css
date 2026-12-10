@@ -1883,3 +1883,20 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
   .peta-rel.peta-geser { position: relative; gap: 0; padding-left: calc((100vw - min(82vw, 340px)) / 2); padding-right: calc((100vw - min(82vw, 340px)) / 2); scroll-padding-left: calc((100vw - min(82vw, 340px)) / 2); }
   .peta-geser .peta-kartu { flex: 0 0 min(82vw, 340px); transform-origin: center top; transition: none; }
 }
+
+/* ===== Baru Terbit (beranda, sebelum Surat tersedia; pengganti pita juz, pilihan pemilik Des 2026) ===== */
+.blok.bt-blok { min-height: 0; justify-content: flex-start; background: #FFFFFF; color: #1D1D1F; padding: 48px 22px 32px; }
+.bt-label { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #6E6E73; }
+.bt-judul { margin: 10px 0 0; font-size: 34px; line-height: 1.08; font-weight: 900; letter-spacing: -.04em; color: #0A1A3F; }
+.bt-judul span { color: #86868B; }
+.bt-daftar { list-style: none; margin: 28px 0 0; padding: 0; width: 100%; max-width: 560px; text-align: left; }
+.bt-baris { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #E5E5EA; min-height: 44px; color: inherit; text-decoration: none; }
+.bt-daftar li:last-child .bt-baris { border-bottom: 1px solid #E5E5EA; }
+.bt-arab { width: 60px; height: 48px; flex: none; border-radius: 12px; background: #EEF1F8; display: flex; align-items: center; justify-content: center; font-family: var(--arabic); font-weight: 700; font-size: 15px; color: #163478; overflow: hidden; white-space: nowrap; padding: 0 4px; box-sizing: border-box; }
+.bt-teks { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.bt-nama { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: #1D1D1F; }
+.bt-pil { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #fff; background: #C45000; border-radius: 99px; padding: 3px 8px; }
+.bt-tag { font-size: 13px; line-height: 1.3; color: #6E6E73; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-kapan { font-size: 12px; font-weight: 600; color: #1C3F8F; }
+.bt-semua { margin-top: 14px; font-size: 16px; font-weight: 600; color: #1C3F8F; padding: 12px 8px; text-decoration: none; }
+@media (hover: hover) { .bt-baris:hover .bt-nama { color: #1C3F8F; } }
