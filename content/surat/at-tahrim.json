@@ -6,7 +6,7 @@
  "tagline": "Keselamatan Tidak Bisa Numpang",
  "meta": "Surat ke-66 • 12 ayat • Turun di Madinah",
  "author": "M. Choiril Alam • @quran.insp",
- "description": "Ada malam ketika kita mengalah demi orang yang kita sayangi. Pasangan kurang suka kita main futsal tiap Kamis, jadi kita bilang, \"Ya sudah, mulai sekarang…",
+ "description": "Ada malam ketika kita mengikat janji demi orang yang kita sayangi. Pasangan merasa tersaingi setiap kita berangkat kajian bersama teman-teman, jadi kita…",
  "blocks": [
   {
    "type": "h2",
@@ -16,7 +16,7 @@
   },
   {
    "type": "p",
-   "text": "Ada malam ketika kita mengalah demi orang yang kita sayangi. Pasangan kurang suka kita main futsal tiap Kamis, jadi kita bilang, \"Ya sudah, mulai sekarang aku berhenti.\" Orang tua menganggap hobi menggambar kita buang-buang waktu, jadi buku sketsa itu masuk lemari dan tidak pernah keluar lagi. Kalimatnya terdengar dewasa, dan niatnya memang baik. Tapi beberapa minggu kemudian ada yang terasa sempit di dada, karena yang kita lepaskan sebenarnya tidak salah apa-apa."
+   "text": "Ada malam ketika kita mengikat janji demi orang yang kita sayangi. Pasangan merasa tersaingi setiap kita berangkat kajian bersama teman-teman, jadi kita bilang, “Demi kamu, aku janji berhenti ikut kajian bareng teman-temanku.” Kajiannya baik, teman-temannya juga baik. Kalimatnya terdengar dewasa, dan niatnya memang baik. Tapi beberapa minggu kemudian ada yang terasa sempit di dada, karena yang kita lepaskan sebenarnya tidak salah apa-apa."
   },
   {
    "type": "p",
@@ -73,8 +73,43 @@
    "id": "peta-surat"
   },
   {
+   "type": "image",
+   "alt": "Peta struktur Surat At-Tahrim",
+   "width": 520,
+   "height": 357,
+   "src": "/img/surat/at-tahrim/gambar-1-c15e9481af.png"
+  },
+  {
    "type": "p",
-   "text": "Inti surat ini: yang Allah lihat adalah arah hati masing-masing orang, bukan rumah tempat ia tinggal."
+   "text": "Surat ini terbagi menjadi empat bagian yang saling bercermin, seperti cincin."
+  },
+  {
+   "type": "li",
+   "n": 1,
+   "text": "Bagian pertama (A) dan bagian terakhir (A') sama-sama dibuka dengan panggilan \"Wahai Nabi\", lalu berlanjut ke pelajaran dari para perempuan: di awal dari rumah Rasulullah sendiri, di akhir dari empat perempuan dalam sejarah."
+  },
+  {
+   "type": "li",
+   "n": 2,
+   "text": "Garis hijau di sisi kanan gambar menghubungkan pasangan luar ini."
+  },
+  {
+   "type": "p",
+   "text": "Dua bagian di tengahnya juga berpasangan, dihubungkan garis oranye."
+  },
+  {
+   "type": "li",
+   "n": 3,
+   "text": "Bagian B mengajak dua istri Rasulullah bertobat dan menyebut malaikat sebagai penolong beliau."
+  },
+  {
+   "type": "li",
+   "n": 4,
+   "text": "Bagian B' mengajak semua orang beriman menjaga keluarga dari api yang dijaga malaikat, lalu ditutup dengan ajakan tobat. Keduanya bergerak dari peringatan menuju harapan."
+  },
+  {
+   "type": "p",
+   "text": "Tanda bintang di bagian terakhir menunjukkan ke mana seluruh surat ini mengarah: doa istri Firaun di ayat 11, yang meminta rumah di sisi Allah. Surat ini mengajak kita memilih dekat dengan Allah, di rumah mana pun kita tinggal."
   },
   {
    "type": "h3",
@@ -82,43 +117,12 @@
    "id": "hubungan-dengan-surat-sebelum-dan-sesudah"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat At-Tahrim",
-   "width": 400,
-   "height": 209,
-   "src": "/img/surat/at-tahrim/gambar-1-1654d8416b.png"
+   "type": "p",
+   "text": "Surat sebelumnya, At-Talaq, membahas aturan perceraian, masa tunggu seorang istri setelah dicerai, dan nafkah. Keduanya berpasangan dan sama-sama membahas cinta dalam rumah tangga beserta batasnya. At-Talaq berbicara tentang pernikahan yang terlalu lemah untuk diteruskan. At-Tahrim berbicara tentang cinta yang begitu kuat sampai bisa menarik seseorang menggeser batas yang dibuat Allah."
   },
   {
    "type": "p",
-   "text": "At-Talaq membahas rumah tangga yang sampai pada perpisahan, lalu At-Tahrim membahas gesekan di dalam rumah tangga Nabi sendiri; keduanya dibuka dengan \"Wahai Nabi\"."
-  },
-  {
-   "type": "p",
-   "text": "At-Tahrim ditutup dengan istri nabi yang tidak selamat dan perempuan taat yang selamat, lalu Al-Mulk dibuka dengan hidup sebagai ujian amal."
-  },
-  {
-   "type": "h3",
-   "text": "Bagian-Bagian Surat",
-   "id": "bagian-bagian-surat"
-  },
-  {
-   "type": "image",
-   "alt": "Peta struktur Surat At-Tahrim",
-   "width": 420,
-   "height": 442,
-   "src": "/img/surat/at-tahrim/gambar-2-b17e9919f2.png"
-  },
-  {
-   "type": "p",
-   "text": "Surat ini terbagi empat bagian yang saling bercermin, seperti cincin."
-  },
-  {
-   "type": "p",
-   "text": "A dan A': keduanya dibuka dengan panggilan \"Wahai Nabi\", lalu berlanjut ke pelajaran dari para perempuan. Di awal dari rumah Rasulullah sendiri, di akhir dari empat perempuan dalam sejarah, dengan puncaknya doa istri Firaun yang meminta rumah di sisi Allah."
-  },
-  {
-   "type": "p",
-   "text": "B dan B': keduanya mengajak bertobat dan menyebut malaikat. B mengajak dua istri Rasulullah bertobat dan menyebut malaikat sebagai penolong beliau. B' mengajak semua orang beriman menjaga diri dan keluarga dari api yang dijaga malaikat, lalu ditutup dengan ajakan tobat."
+   "text": "Surat sesudahnya, Al-Mulk, membuka juz ke-29, dan isinya menyambung. At-Tahrim ditutup dengan dua istri nabi yang binasa tanpa bisa ditolong siapa pun, dan dua perempuan taat yang selamat. Al-Mulk lalu dibuka dengan penegasan bahwa semua itu berada di tangan Allah, yang menguasai segala kerajaan dan Mahakuasa atas segala sesuatu. Kisah rahasia di ayat 3 juga bergema di sana: rahasiakan perkataanmu atau nyatakanlah, Allah Maha Mengetahui segala isi hati."
   },
   {
    "type": "h2",
@@ -197,7 +201,7 @@
   },
   {
    "type": "p",
-   "text": "Banyak dari kita pelan-pelan melepas hal yang baik demi diterima orang. Olahraga yang membuat sehat ditinggalkan karena pasangan merasa ditinggal. Kebiasaan datang ke kajian berhenti karena takut dibilang sok alim. Uang hasil usaha sendiri tidak pernah dipakai untuk diri sendiri, karena merasa bersalah kalau tidak semuanya untuk keluarga."
+   "text": "Banyak dari kita pelan-pelan melepas hal yang baik demi diterima orang. Kadang semua itu sampai diikat dengan janji: “Demi kamu, aku janji berhenti ikut kajian bareng teman-temanku.” Kajiannya baik, teman-temannya juga baik, tapi semuanya dilepas dengan satu janji supaya pasangan tidak merasa tersaingi. Uang hasil usaha sendiri tidak pernah dipakai untuk diri sendiri, karena merasa bersalah kalau tidak semuanya untuk keluarga."
   },
   {
    "type": "p",
@@ -237,7 +241,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Kalimat Kunci",
+   "label": "Golden Sentence",
    "text": "Mengalah itu akhlak. Menggeser batas yang dibuat Allah demi diterima orang, itu urusan yang berbeda."
   },
   {
@@ -332,7 +336,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Kalimat Kunci",
+   "label": "Golden Sentence",
    "text": "Rasulullah tahu semuanya, tapi menyebut separuh saja. Teguran itu obat, dan obat selalu ada takarannya."
   },
   {
@@ -475,7 +479,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Kalimat Kunci",
+   "label": "Golden Sentence",
    "text": "Pelindung untuk keluarga dirakit dari pelindung diri sendiri."
   },
   {
@@ -594,7 +598,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Kalimat Kunci",
+   "label": "Golden Sentence",
    "text": "Tobat yang sungguh-sungguh tidak berhenti di rasa menyesal. Ia mengambil jarum, lalu menjahit yang sudah robek."
   },
   {
@@ -709,7 +713,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Kalimat Kunci",
+   "label": "Golden Sentence",
    "text": "Lingkungan yang baik memudahkan jalan. Yang melangkah tetap kaki kita sendiri."
   },
   {
@@ -819,7 +823,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Kalimat Kunci",
+   "label": "Golden Sentence",
    "text": "Istana Firaun tidak sanggup membungkam doa seorang perempuan yang sudah memilih Allah."
   },
   {
@@ -839,7 +843,7 @@
   {
    "type": "li",
    "n": 1,
-   "text": "Kembalikan satu hal halal yang kita tinggalkan demi diterima orang (ayat 1). Bisa olahraga yang membuat sehat, kebiasaan ibadah yang kita sembunyikan karena takut dibilang sok alim, atau batasan diri yang kita lepas demi menyenangkan orang lain. Kita tetap boleh mengalah dalam banyak hal, asal tidak dengan menggeser batas yang dibuat Allah."
+   "text": "Kembalikan satu hal halal yang kita tinggalkan demi diterima orang (ayat 1). Bisa kajian bersama teman-teman yang baik yang kita tinggalkan karena sebuah janji, kebiasaan ibadah yang kita sembunyikan karena takut dibilang sok alim, atau batasan diri yang kita lepas demi menyenangkan orang lain. Kita tetap boleh mengalah dalam banyak hal, asal tidak dengan menggeser batas yang dibuat Allah."
   },
   {
    "type": "li",
@@ -872,7 +876,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "Kalimat Kunci",
+   "label": "Golden Sentence",
    "text": "Allah tidak menilai alamat kita. Yang Ia lihat adalah ke mana hati kita menghadap, dan pintu untuk memutar arah itu bernama tobat."
   },
   {
@@ -882,9 +886,9 @@
   }
  ],
  "source": {
-  "fileId": "1vt9tvPCJm_nkJO5IS57R6Y0K4GsucdLU",
+  "fileId": "1VEslWDSAXJMJKO21Mr7sHR7uQT0kJyJS",
   "fileName": "Inspirasi_Quran_At-Tahrim.docx",
-  "modifiedTime": "2026-12-03T08:15:54.872Z",
-  "updatedAt": "2026-12-03T08:15:54.872Z"
+  "modifiedTime": "2026-12-11T02:12:32.132Z",
+  "updatedAt": "2026-12-11T02:12:32.132Z"
  }
 }
