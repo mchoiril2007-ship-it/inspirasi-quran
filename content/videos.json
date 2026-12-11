@@ -5,6 +5,32 @@
   "handle": "@quraninspiration"
  },
  "bySurah": {
+  "at-tahrim": [
+   {
+    "id": "kY0ElZkBS9A",
+    "title": "Keluarga yang baik pun bukan jaminan, kalau hati tidak ikut memilih. #attahrim",
+    "publishedAt": "2026-12-10T23:08:09Z",
+    "matchedBy": "hashtag"
+   },
+   {
+    "id": "iN3sfWYZOHQ",
+    "title": "Strategi musuh-musuh Islam dalam menjatuhkan Pemimpin Islam",
+    "publishedAt": "2019-11-08T12:06:27Z",
+    "matchedBy": "hashtag"
+   },
+   {
+    "id": "fkjQP6KKoRY",
+    "title": "MENGATASI KEMUNAFIKAN DI SEKITAR KITA (AT - TAHRIM 9-12)",
+    "publishedAt": "2019-11-04T11:16:55Z",
+    "matchedBy": "judul"
+   },
+   {
+    "id": "SeuLMUlnqNQ",
+    "title": "MEMBELA HAK TANPA MEMBUAT ORANG LAIN MERASA BERSALAH (AT-TAHRIM : 1)",
+    "publishedAt": "2019-10-29T13:59:32Z",
+    "matchedBy": "judul"
+   }
+  ],
   "at-talaq": [
    {
     "id": "B7eQ4uj7NgM",
@@ -2275,6 +2301,12 @@
     "title": "KEMUDAHAN DIBALIK KESULITAN (AS - SYARH)",
     "publishedAt": "2019-08-09T10:56:43Z",
     "matchedBy": "judul"
+   },
+   {
+    "id": "siAiOKoT1Ac",
+    "title": "KEMUDAHAN DIBALIK KESULITAN (AS - SYARH)",
+    "publishedAt": "2019-08-09T10:56:43Z",
+    "matchedBy": "judul"
    }
   ],
   "at-takasur": [
@@ -2458,26 +2490,6 @@
     "id": "IlWtygHF0qM",
     "title": "HUKUMAN BAGI ORANG - ORANG YANG TIDAK PERCAYA HARI KIAMAT (AN - NAZIAT)",
     "publishedAt": "2019-11-19T06:14:12Z",
-    "matchedBy": "judul"
-   }
-  ],
-  "at-tahrim": [
-   {
-    "id": "iN3sfWYZOHQ",
-    "title": "Strategi musuh-musuh Islam dalam menjatuhkan Pemimpin Islam",
-    "publishedAt": "2019-11-08T12:06:27Z",
-    "matchedBy": "hashtag"
-   },
-   {
-    "id": "fkjQP6KKoRY",
-    "title": "MENGATASI KEMUNAFIKAN DI SEKITAR KITA (AT - TAHRIM 9-12)",
-    "publishedAt": "2019-11-04T11:16:55Z",
-    "matchedBy": "judul"
-   },
-   {
-    "id": "SeuLMUlnqNQ",
-    "title": "MEMBELA HAK TANPA MEMBUAT ORANG LAIN MERASA BERSALAH (AT-TAHRIM : 1)",
-    "publishedAt": "2019-10-29T13:59:32Z",
     "matchedBy": "judul"
    }
   ],
@@ -3494,9 +3506,9 @@
    "publishedAt": "2026-01-03T10:41:18Z"
   },
   {
-   "id": "C_o71qnWwuY",
-   "title": "Hidup Penuh Rasa Takut",
-   "publishedAt": "2026-01-03T10:41:18Z"
+   "id": "fn-naVNW9eQ",
+   "title": "Isi dompet atau isi hati yang bikin sempit ?",
+   "publishedAt": "2026-01-03T10:38:50Z"
   },
   {
    "id": "UzQenbWTM5E",
@@ -4612,11 +4624,6 @@
    "id": "gAx7D2yPqrc",
    "title": "Belajar Bahasa Alquran - Day 8 : Kata Jamak",
    "publishedAt": "2019-08-16T22:42:03Z"
-  },
-  {
-   "id": "6HireP8lKzk",
-   "title": "Belajar Bahasa Alquran - Day 7 :  Idafah",
-   "publishedAt": "2019-08-08T13:47:00Z"
   },
   {
    "id": "szQeFhJunGQ",
