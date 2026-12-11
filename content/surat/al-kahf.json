@@ -38,7 +38,7 @@
    "type": "callout",
    "variant": "key",
    "label": "Inti Pesan Surat",
-   "text": "Dunia ini hiasan yang dipasang untuk menguji kita. Lewat empat kisah, Al-Kahfi mengajarkan cara tetap lurus ketika iman ditekan, harta melimpah, ilmu terasa cukup, dan kekuasaan ada di tangan: bersandar kepada Allah, bukan kepada yang tampak."
+   "text": "Dunia ini hiasan yang dipasang untuk menguji kita. Empat kisah Al-Kahfi memperlihatkan empat ujian: iman saat tidak punya apa-apa, harta, ilmu, dan kekuasaan. Yang lulus adalah yang tetap berusaha, lalu mengembalikan pujian kepada Allah, bukan kepada dirinya sendiri."
   },
   {
    "type": "h2",
@@ -69,30 +69,8 @@
    "id": "peta-surat"
   },
   {
-   "type": "image",
-   "alt": "Peta struktur Surat Al-Kahf",
-   "width": 300,
-   "height": 307,
-   "src": "/img/pratinjau/al-kahf/gambar-1-e5571fca42.png"
-  },
-  {
    "type": "p",
-   "text": "Surat ini terbagi dua paruh, masing-masing berisi empat bagian."
-  },
-  {
-   "type": "li",
-   "n": 1,
-   "text": "Baca gambarnya dari atas ke bawah, kolom kiri dulu lalu kolom kanan. Kotak terang berisi nasihat, kotak gelap berisi kisah."
-  },
-  {
-   "type": "li",
-   "n": 2,
-   "text": "Garis lengkung di kiri memasangkan kisah pemuda gua (ayat 9-26) yang tak punya apa-apa dengan pemilik dua kebun (ayat 32-44) yang punya segalanya, sedangkan garis lengkung di kanan memasangkan Musa (ayat 60-82), yang terikat janji kepada gurunya sehingga tak bisa bertindak, dengan Zulkarnain (ayat 83-98) yang berkuasa."
-  },
-  {
-   "type": "li",
-   "n": 3,
-   "text": "Garis putus-putus menghubungkan pembuka (ayat 1-8) dengan penutup (ayat 99-110), karena surat ini dibuka dan ditutup dengan pesan yang sama: Allah Yang Esa dan Kitab-Nya yang lurus."
+   "text": "Inti surat ini: Al-Kahfi dibuka dengan pujian bagi Allah (اَلْحَمْدُ لِلّٰهِ) dan ditutup dengan larangan mempersekutukan-Nya; di antaranya, empat kisah menguji apakah pujian itu tetap kita kembalikan kepada Allah, saat tidak punya apa-apa, saat punya harta, saat merasa berilmu, dan saat berkuasa."
   },
   {
    "type": "h3",
@@ -102,13 +80,49 @@
   {
    "type": "image",
    "alt": "Peta struktur Surat Al-Kahf",
-   "width": 370,
-   "height": 210,
-   "src": "/img/pratinjau/al-kahf/gambar-2-806f4aeb91.png"
+   "width": 400,
+   "height": 228,
+   "src": "/img/surat/al-kahf/gambar-1-c3127edbf3.png"
   },
   {
    "type": "p",
-   "text": "Surat sebelumnya, Al-Isra, ditutup dengan perintah memuji Allah yang tidak mempunyai anak (ayat 111), lalu Al-Kahfi dibuka dengan pujian itu dan peringatan bagi yang berkata Allah punya anak (ayat 1 dan 4). Di ujungnya, Al-Kahfi berbicara tentang kalimat Allah yang tidak habis ditulis lautan tinta (ayat 109), lalu Surat Maryam dibuka dengan kisah rahmat Allah kepada hamba-Nya, Zakaria (ayat 2)."
+   "text": "Al-Isra berakhir dengan perintah memuji Allah yang tidak mempunyai anak, lalu Al-Kahfi dimulai dengan pujian itu."
+  },
+  {
+   "type": "p",
+   "text": "Al-Kahfi berakhir dengan kalimat Allah yang tak habis ditulis lautan tinta, lalu Maryam dimulai dengan kisah rahmat-Nya kepada Zakaria."
+  },
+  {
+   "type": "h3",
+   "text": "Bagian-Bagian Surat",
+   "id": "bagian-bagian-surat"
+  },
+  {
+   "type": "image",
+   "alt": "Peta struktur Surat Al-Kahf",
+   "width": 420,
+   "height": 455,
+   "src": "/img/surat/al-kahf/gambar-2-29e19496f0.png"
+  },
+  {
+   "type": "p",
+   "text": "Surat ini terbagi dua paruh. Masing-masing berisi dua nasihat dan dua kisah, dan setiap kisah adalah satu ujian."
+  },
+  {
+   "type": "p",
+   "text": "A dan A': pembuka dan penutup saling menjawab. Pembuka memuji Allah yang menurunkan Kitab yang lurus dan mengingatkan bahwa dunia hanya hiasan untuk menguji. Penutup mengajak beramal baik tanpa mempersekutukan Allah, karena semua hiasan itu akan berakhir."
+  },
+  {
+   "type": "p",
+   "text": "B dan B': ujian iman saat tidak punya apa-apa, dan ujian harta. Para pemuda gua tidak punya harta dan pengikut, tapi tetap beriman, dan Allah menjaga mereka. Pemilik kebun punya segalanya, tapi pujiannya ia arahkan ke dirinya sendiri, lalu kehilangan semuanya."
+  },
+  {
+   "type": "p",
+   "text": "C dan D: dua nasihat di sela kisah. C meminta kita tetap bersama orang yang mengingat Allah dan tidak silau perhiasan dunia. D mengingatkan bahwa dunia cepat layu seperti tanaman setelah hujan, dan semua amal akan tercatat."
+  },
+  {
+   "type": "p",
+   "text": "E dan E': ujian ilmu dan ujian kekuasaan. Nabi Musa terikat janji kepada gurunya, jadi ia tidak bisa bertindak atas kejadian yang tampak salah, dan belajar bahwa ilmu manusia hanya setetes. Zulkarnain punya kuasa untuk bertindak, memperbaiki keadaan, lalu mengembalikan semuanya kepada Allah: ini rahmat dari Tuhanku."
   },
   {
    "type": "h2",
@@ -303,7 +317,7 @@
   },
   {
    "type": "p",
-   "text": "Ayat 8 langsung memberi ujung ceritanya: semua yang ada di atas bumi akan menjadi tanah tandus. Jadi sejak awal surat, kita diberi tahu bahwa yang indah ini sementara, dan yang dinilai adalah amal kita selama ia ada."
+   "text": "Ayat 8 sengaja diletakkan tepat setelah gambaran hiasan itu. Ujungnya diberitahukan sejak awal surat, supaya kita menilai hiasan dunia dari akhirnya, bukan dari kilaunya sekarang."
   },
   {
    "type": "label",
@@ -343,7 +357,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Hiasan boleh dinikmati. Yang dinilai adalah amal kita di tengah hiasan itu."
   },
   {
@@ -478,7 +492,7 @@
   },
   {
    "type": "p",
-   "text": "Para pemuda ini hidup di tengah kaum yang menyembah tuhan-tuhan selain Allah (ayat 15). Mereka tidak sekadar diam-diam beriman. Ayat 14 menyebut mereka \"berdiri\" lalu menyatakan dengan terang: Tuhan kami adalah Tuhan langit dan bumi, kami tidak akan menyeru tuhan selain Dia."
+   "text": "Ayat 9-12 menceritakan kisah ini secara ringkas. Mulai ayat 13, Allah menceritakannya dengan rinci dan menegaskan bahwa inilah kisah yang sebenarnya. Para pemuda ini hidup di tengah kaum yang menyembah tuhan-tuhan selain Allah (ayat 15), dan mereka tidak menyembunyikan sikapnya: iman itu mereka nyatakan dengan terang."
   },
   {
    "type": "p",
@@ -490,7 +504,7 @@
   },
   {
    "type": "p",
-   "text": "Kita mungkin tidak dipaksa menyembah berhala. Tapi rasa menjadi satu-satunya yang beda itu nyata. Satu-satunya yang menolak ikut cara curang di kantor, satu-satunya di keluarga besar yang mulai menjaga salat, satu-satunya di tongkrongan yang pamit lebih dulu. Lama-lama muncul suara di kepala: jangan-jangan aku yang berlebihan."
+   "text": "Kita mungkin tidak dipaksa menyembah berhala. Tapi rasa menjadi satu-satunya yang beda itu nyata. Satu-satunya di keluarga besar yang menolak ikut ritual yang bertentangan dengan tauhid. Satu-satunya yang tetap menjaga salat di lingkungan yang menganggap agama urusan kuno. Lama-lama muncul suara di kepala: jangan-jangan aku yang berlebihan."
   },
   {
    "type": "p",
@@ -507,7 +521,7 @@
   },
   {
    "type": "p",
-   "text": "Apakah ini berarti kita harus menjauhi lingkungan yang berbeda? Para pemuda pergi ke gua setelah tidak ada lagi ruang untuk iman mereka (ayat 16). Kepergian itu adalah hijrah, yaitu pindah tempat demi menjaga iman, bukan untuk memusuhi orang. Ayat 19 bahkan meminta yang pergi ke kota agar berlaku lemah lembut. Selama iman masih bisa dijaga di tengah orang-orang, yang diminta adalah keteguhan, bukan permusuhan."
+   "text": "Apakah ini berarti kita harus menjauhi lingkungan yang berbeda? Para pemuda pergi ke gua setelah tidak ada lagi ruang untuk iman mereka (ayat 16). Kepergian itu adalah hijrah, yaitu pindah tempat demi menjaga iman, bukan untuk memusuhi orang. Ayat 19 bahkan meminta yang pergi ke kota agar berlaku lemah lembut. Jadi yang mereka jaga adalah iman, sementara sikap mereka kepada orang lain tetap lembut."
   },
   {
    "type": "label",
@@ -522,7 +536,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Keteguhan tidak dibawa dari rumah. Allah menambahkannya di tengah jalan kepada yang berani melangkah."
   },
   {
@@ -663,7 +677,7 @@
   },
   {
    "type": "p",
-   "text": "Allah lalu memperlihatkan mereka kepada manusia, supaya orang tahu bahwa janji Allah benar dan hari Kiamat pasti datang. Orang-orang yang tertidur ratusan tahun lalu bangun kembali adalah gambaran kecil dari kebangkitan. Setelah itu orang-orang berselisih tentang apa yang harus dilakukan terhadap mereka, dan Al-Qur'an mencatat ucapan orang-orang itu."
+   "text": "Allah lalu memperlihatkan mereka kepada manusia, supaya orang tahu bahwa janji Allah benar dan hari Kiamat pasti datang. Orang-orang yang tertidur ratusan tahun lalu bangun kembali adalah gambaran kecil dari kebangkitan. Setelah itu orang-orang berselisih tentang apa yang harus dilakukan terhadap mereka. Rencana membangun rumah ibadah di atasnya adalah ucapan orang-orang itu yang direkam ayat, bukan perintah. Menjelang wafatnya, Nabi ﷺ bersabda bahwa Allah melaknat Yahudi dan Nasrani karena menjadikan kubur nabi-nabi mereka sebagai tempat ibadah (HR. Al-Bukhari dari Aisyah)."
   },
   {
    "type": "p",
@@ -708,7 +722,7 @@
   },
   {
    "type": "p",
-   "text": "Bagaimana kalau lupa mengucapkannya? Ayat 24 menjawab: ingatlah Tuhanmu ketika teringat. Artinya, kalau lupa, ucapkan saat ingat. Lalu ada doa yang rendah hati: semoga Tuhanku menunjukkan yang lebih dekat kepada kebenaran daripada ini. Letaknya pas, tepat setelah perdebatan soal jumlah pemuda gua. Pengetahuan dan rencana kita sama-sama terbatas."
+   "text": "Bagaimana kalau lupa mengucapkannya? Ayat 24 menjawab: ingatlah Tuhanmu ketika teringat. Artinya, kalau lupa mengucapkannya, ucapkan saat ingat. Lebih luas lagi, setiap kali tersadar telah lupa kepada Allah, kembalilah mengingat-Nya. Lalu ada doa yang rendah hati: semoga Tuhanku menunjukkan yang lebih dekat kepada kebenaran daripada ini. Letaknya pas, tepat setelah perdebatan soal jumlah pemuda gua. Pengetahuan dan rencana kita sama-sama terbatas."
   },
   {
    "type": "p",
@@ -748,6 +762,10 @@
   {
    "type": "p",
    "text": "Ayat 26 langsung mengembalikan urusan itu kepada Allah: Allah lebih tahu berapa lama mereka tinggal. Hanya Dia yang memiliki yang gaib di langit dan di bumi, tidak ada pelindung selain Dia, dan Dia tidak berbagi keputusan dengan siapa pun. Kisah pemuda yang mencari perlindungan ke gua ditutup dengan penegasan bahwa Pelindung yang sebenarnya hanya Allah."
+  },
+  {
+   "type": "p",
+   "text": "Ujian pertama, iman saat tidak punya apa-apa: para pemuda lulus. Di tengah kaum yang menyembah selain Allah, mereka tetap berkata \"Tuhan kami adalah Tuhan langit dan bumi\", berhati-hati menyusun langkah, dan menyerahkan urusannya kepada Allah sejak doa pertama."
   },
   {
    "type": "h3",
@@ -827,7 +845,7 @@
   },
   {
    "type": "p",
-   "text": "Ayat ini memerintahkan Nabi ﷺ untuk tetap bersama orang-orang beriman yang menyeru Allah pagi dan petang, tanpa melihat status sosial mereka. Banyak di antara mereka orang biasa, bahkan miskin."
+   "text": "Perintah ini ditujukan kepada Nabi ﷺ sendiri, tentang sahabat-sahabatnya. Banyak di antara mereka orang biasa, bahkan miskin, dan Allah meminta beliau tetap bersama mereka tanpa melihat status sosial."
   },
   {
    "type": "p",
@@ -871,7 +889,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Pilih teman dari arah hatinya, bukan dari kilau hidupnya."
   },
   {
@@ -1075,11 +1093,11 @@
   },
   {
    "type": "p",
-   "text": "Kawan yang beriman menunjukkan apa yang seharusnya diucapkan pemilik kebun ketika memasuki kebunnya: semua ini atas kehendak Allah, tidak ada kekuatan kecuali dengan Allah."
+   "text": "Kalimat ini diucapkan kawan yang beriman, orang yang tadi diremehkan karena hartanya lebih sedikit. Ia tidak membalas dengan memamerkan apa pun. Ia menunjukkan kalimat yang seharusnya keluar dari mulut pemilik kebun."
   },
   {
    "type": "p",
-   "text": "Di ujung ayat ia menambahkan, sekalipun engkau menganggap harta dan anakku lebih sedikit darimu. Ia sadar sedang diremehkan, tapi tidak merasa kecil karenanya."
+   "text": "Letaknya tepat setelah kawan itu menyatakan imannya di ayat 38. Pujian yang di ayat 34 berbelok ke diri sendiri (\"hartaku lebih banyak, pengikutku lebih kuat\") dikembalikan arahnya kepada Allah."
   },
   {
    "type": "label",
@@ -1119,7 +1137,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Ingat Allah saat kebun sedang berbuah, jangan menunggu ia layu."
   },
   {
@@ -1215,7 +1233,7 @@
   },
   {
    "type": "p",
-   "text": "Dua kisah di paruh pertama sudah selesai. Paruh kedua dibuka dengan perumpamaan tentang hujan."
+   "text": "Ujian kedua, harta: pemilik kebun gagal. Pujiannya berbelok ke dirinya sendiri, \"hartaku lebih banyak, pengikutku lebih kuat\", sampai diri dan hartanya menjadi tandingan bagi Allah. Pujian itu baru kembali kepada Allah setelah semuanya runtuh."
   },
   {
    "type": "h3",
@@ -1375,7 +1393,7 @@
   },
   {
    "type": "p",
-   "text": "Iblis tidak dihadirkan saat langit, bumi, dan dirinya sendiri diciptakan. Ia tidak punya andil apa pun dalam penciptaan, jadi tidak layak diikuti. Pada hari Kiamat, orang-orang diminta memanggil sekutu-sekutu yang dulu mereka andalkan, dan tidak ada yang menjawab. Mereka melihat neraka dan tidak menemukan jalan untuk menghindar."
+   "text": "Iblis tidak ikut menyaksikan saat langit, bumi, dan dirinya sendiri diciptakan. Ia tidak punya andil apa pun dalam penciptaan, jadi tidak layak diikuti. Pada hari Kiamat, orang-orang diminta memanggil sekutu-sekutu yang dulu mereka andalkan, dan tidak ada yang menjawab. Mereka melihat neraka dan tidak menemukan jalan untuk menghindar."
   },
   {
    "type": "h3",
@@ -1676,7 +1694,7 @@
   },
   {
    "type": "p",
-   "text": "Kalau semua ada hikmahnya, apakah kita diam saja melihat ketidakadilan? Musa sendiri, seorang nabi, langsung bersuara setiap melihat hal yang tampak salah, dan Allah mengabadikan keberatannya. Kisah berikutnya dalam surat ini, Zulkarnain, memperlihatkan orang yang diberi kuasa lalu langsung memperbaiki ketidakadilan yang ia temui. Sabar di ayat ini adalah sabar atas takdir yang di luar kendali kita. Kezaliman yang bisa kita cegah tetap harus dicegah."
+   "text": "Kalau semua ada hikmahnya, apakah kita diam saja melihat ketidakadilan? Musa sendiri, seorang nabi, langsung bersuara setiap melihat hal yang tampak salah, dan Allah mengabadikan keberatannya. Kisah berikutnya dalam surat ini, Zulkarnain, memperlihatkan orang yang diberi kuasa lalu langsung memperbaiki ketidakadilan yang ia temui. Dua kisah yang berpasangan ini memberi pelajaran: atas takdir yang di luar kendali, kita bersabar; atas kezaliman yang bisa kita cegah, kita bertindak."
   },
   {
    "type": "label",
@@ -1691,7 +1709,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Yang kita lihat baru potongan. Allah melihat seluruh gambarnya."
   },
   {
@@ -1925,7 +1943,7 @@
   },
   {
    "type": "p",
-   "text": "Musa tidak bisa berbuat apa-apa atas yang ia lihat. Kisah berikutnya memperlihatkan seorang yang diberi kuasa penuh untuk bertindak."
+   "text": "Ujian ketiga, ilmu: perjalanan ini mengajarkan bahwa ilmu seorang nabi pun dikembalikan kepada Allah. Gurunya sendiri menutup dengan kalimat: semua ini bukan kemauanku."
   },
   {
    "type": "h3",
@@ -1988,7 +2006,7 @@
   },
   {
    "type": "p",
-   "text": "Ayat 83 menyebut ada orang yang bertanya kepada Nabi ﷺ tentang Zulkarnain, dan Allah menjawab lewat kisah ini. Al-Qur'an tidak menyebut siapa dia atau kapan ia hidup. Para ulama tidak memastikan identitasnya, dan menolak anggapan bahwa ia Aleksander dari Makedonia, karena Zulkarnain dalam Al-Qur'an adalah seorang yang beriman. Yang penting adalah pelajarannya."
+   "text": "Ayat 83 menyebut ada orang yang bertanya kepada Nabi ﷺ tentang Zulkarnain, dan Allah menjawab lewat kisah ini. Al-Qur'an tidak menyebut siapa dia atau kapan ia hidup. Identitasnya tidak bisa dipastikan. Anggapan bahwa ia Aleksander dari Makedonia juga sulit diterima, karena Zulkarnain dalam Al-Qur'an adalah seorang yang beriman. Yang penting adalah pelajarannya."
   },
   {
    "type": "p",
@@ -2200,6 +2218,10 @@
   {
    "type": "p",
    "text": "Ayat 99 langsung membawa kita ke ujung zaman: pada hari itu manusia dibiarkan bercampur satu sama lain, sangkakala (terompet tanda kebangkitan) ditiup, dan semuanya dikumpulkan. Kisah kekuasaan yang hebat ditutup dengan bayangan hari kebangkitan, sekaligus membuka nasihat terakhir surat ini."
+  },
+  {
+   "type": "p",
+   "text": "Ujian keempat, kekuasaan: Zulkarnain lulus. Ia bekerja keras membangun dinding bersama rakyatnya, lalu di puncak karyanya mengembalikan pujian kepada Allah: ini rahmat dari Tuhanku."
   },
   {
    "type": "h3",
@@ -2427,7 +2449,7 @@
   },
   {
    "type": "p",
-   "text": "Ini ayat penutup. Awal dan akhir surat saling bercermin. Di awal, Allah dipuji sebagai yang menurunkan Kitab kepada hamba-Nya, dan orang yang berkata Allah punya anak diperingatkan. Di akhir, Nabi ﷺ diminta berkata: aku hanya manusia seperti kamu yang menerima wahyu, dan Tuhan kalian Tuhan Yang Esa."
+   "text": "Ini ayat penutup, dan ia menjawab ayat pembuka. Di awal, Allah dipuji sebagai yang menurunkan Kitab kepada hamba-Nya, dan orang yang berkata Allah punya anak diperingatkan. Di akhir, Nabi ﷺ menegaskan bahwa dirinya hanya manusia yang menerima wahyu, sehingga pujian dan ibadah tidak boleh dibagi untuk selain Allah."
   },
   {
    "type": "p",
@@ -2471,7 +2493,7 @@
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
+   "label": "Kalimat Kunci",
    "text": "Amal yang ikhlas tidak butuh penonton. Cukup Allah yang dituju."
   },
   {
@@ -2479,14 +2501,15 @@
    "text": "Empat kisah dalam surat ini tidak berhenti di gua, kebun, laut, dan dinding. Semuanya bisa dibawa pulang ke hari-hari kita."
   },
   {
-   "type": "h3",
+   "type": "h2",
    "text": "Bawa ke Hidup",
+   "num": 5,
    "id": "bawa-ke-hidup"
   },
   {
    "type": "li",
    "n": 1,
-   "text": "Baca Al-Kahfi setiap Jumat dengan satu pertanyaan. Ujian mana yang paling dekat dengan kita minggu ini: iman, harta, ilmu, atau kuasa? Pilih satu kisah yang paling pas, lalu baca terjemahannya pelan-pelan sampai selesai. Waktunya sejak Kamis selepas magrib sampai Jumat sebelum magrib."
+   "text": "Baca Al-Kahfi setiap Jumat dengan satu pertanyaan. Ujian mana yang paling dekat dengan kita minggu ini: iman, harta, ilmu, atau kuasa? Pilih satu kisah yang paling pas, lalu baca terjemahannya pelan-pelan sampai selesai. Waktunya bisa sejak Kamis selepas magrib sampai Jumat sore."
   },
   {
    "type": "li",
@@ -2501,28 +2524,32 @@
   {
    "type": "h2",
    "text": "Penutup",
-   "num": 5,
+   "num": 6,
    "id": "penutup"
   },
   {
    "type": "p",
-   "text": "Pemuda yang tidak punya apa-apa dijaga Allah di dalam gua. Pemilik kebun yang punya segalanya kehilangan semuanya. Musa yang berilmu belajar bahwa ilmunya hanya setetes. Zulkarnain yang berkuasa menyebut karyanya rahmat dari Tuhan. Empat kisah, satu arah: yang menentukan bukan apa yang ada di tangan, melainkan kepada siapa hati bersandar."
+   "text": "Surat ini dibuka dengan \"Segala puji bagi Allah\", dan empat kisahnya memperlihatkan kalimat itu diuji. Para pemuda gua tidak punya apa-apa, tapi lulus karena tetap bersandar kepada Tuhannya. Pemilik kebun punya segalanya, tapi pujiannya ia arahkan ke dirinya sendiri. Nabi Musa belajar bahwa ilmu manusia hanya setetes dibanding ilmu Allah. Zulkarnain berkuasa luas, dan lulus dengan satu kalimat: ini rahmat dari Tuhanku."
   },
   {
    "type": "p",
-   "text": "Mungkin karena itu surat ini dianjurkan dibaca setiap pekan. Setiap Jumat kita kembali ke gua yang sama: tempat berlindung sebentar dari silau dunia, sebelum keluar lagi dan menghadapinya dengan hati yang lebih tenang."
+   "text": "Sepanjang surat, tandingan bagi Allah muncul dalam banyak rupa: berhala yang disembah kaum pemuda gua, harta dan diri sendiri pada pemilik kebun, sampai amal yang dibagi untuk selain Dia. Ayat terakhirnya menutup semua itu: jangan mempersekutukan apa pun dengan Allah. Bentuk yang paling halus bisa menimpa kita juga: menyandarkan hasil pada diri sendiri, atau beramal supaya dilihat orang."
+  },
+  {
+   "type": "p",
+   "text": "Mengembalikan pujian kepada Allah tidak berarti berhenti berusaha. Para pemuda tetap berhati-hati, Musa tetap berjalan jauh, Zulkarnain tetap membangun. Bedanya ada di hati: hasil usaha itu disandarkan kepada Allah. Setiap Jumat, surat ini mengingatkan kita lagi ke mana pujian seharusnya diarahkan."
   },
   {
    "type": "callout",
    "variant": "golden",
-   "label": "",
-   "text": "Dunia akan menjadi tanah tandus. Yang kekal hanyalah amal yang kita kerjakan karena Allah."
+   "label": "Kalimat Kunci",
+   "text": "Segala puji bagi Allah bukan hanya kalimat pembuka surat ini. Ia jawaban di setiap ujian."
   }
  ],
  "source": {
-  "fileId": "1Rh2KWmCd3-AF53SiXl8G1iGur30ZJRwi",
+  "fileId": "15o9O8dowTPpZ8OGTfdjXj7bLeI-PKPN_",
   "fileName": "Inspirasi_Quran_Al-Kahfi.docx",
-  "modifiedTime": "2026-12-02T22:33:58.056Z",
-  "updatedAt": "2026-12-02T22:33:58.056Z"
+  "modifiedTime": "2026-12-11T07:36:09.227Z",
+  "updatedAt": "2026-12-11T07:36:09.227Z"
  }
 }
