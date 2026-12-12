@@ -1,0 +1,411 @@
+{
+ "lastSync": "2026-12-12T10:44:38.258Z",
+ "bridge": "ok",
+ "naskah": [
+  {
+   "file": "Inspirasi_Quran_Al-Kahfi.docx",
+   "slug": "al-kahf",
+   "status": "warning",
+   "message": "Ada lebih dari satu naskah untuk Al-Kahf; yang dipakai adalah yang terbaru."
+  },
+  {
+   "file": "Inspirasi_Quran_Yasin.docx",
+   "slug": "yasin",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Kahfi.docx",
+   "slug": "al-kahf",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Mursalat.docx",
+   "slug": "al-mursalat",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_At-Tahrim.docx",
+   "slug": "at-tahrim",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Insan.docx",
+   "slug": "al-insan",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Qiyamah.docx",
+   "slug": "al-qiyamah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Muddatstsir.docx",
+   "slug": "al-muddassir",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Muzzammil.docx",
+   "slug": "al-muzzammil",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Jin.docx",
+   "slug": "al-jinn",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Nuh.docx",
+   "slug": "nuh",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Maarij.docx",
+   "slug": "al-maarij",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Haqqah.docx",
+   "slug": "al-haqqah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Qalam.docx",
+   "slug": "al-qalam",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_At-Tariq.docx",
+   "slug": "at-tariq",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Buruj.docx",
+   "slug": "al-buruj",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Ala.docx",
+   "slug": "al-ala",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Insyiqaq.docx",
+   "slug": "al-insyiqaq",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Balad.docx",
+   "slug": "al-balad",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Ghasyiyah.docx",
+   "slug": "al-gasyiyah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Fajr.docx",
+   "slug": "al-fajr",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Muthaffifin.docx",
+   "slug": "al-mutaffifin",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Infitar.docx",
+   "slug": "al-infitar",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_At-Takwir.docx",
+   "slug": "at-takwir",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_At-Taghabun.docx",
+   "slug": "at-taghabun",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Munafiqun.docx",
+   "slug": "al-munafiqun",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_AshShaff.docx",
+   "slug": "ash-shaff",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_An-Nas.docx",
+   "slug": "an-nas",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Ikhlas.docx",
+   "slug": "al-ikhlas",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Masad.docx",
+   "slug": "al-lahab",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Kafirun.docx",
+   "slug": "al-kafirun",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Humazah.docx",
+   "slug": "al-humazah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Qadr.docx",
+   "slug": "al-qadr",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_At-Tin.docx",
+   "slug": "at-tin",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Lail.docx",
+   "slug": "al-lail",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Abasa.docx",
+   "slug": "abasa",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_An-Naziat.docx",
+   "slug": "an-naziat",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_An_Naba.docx",
+   "slug": "an-naba",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Asy-Syams.docx",
+   "slug": "asy-syams",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Ad-Duha.docx",
+   "slug": "ad-duha",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Mulk.docx",
+   "slug": "al-mulk",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Mumtahanah.docx",
+   "slug": "al-mumtahanah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Hasyr.docx",
+   "slug": "al-hasyr",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Mujadilah.docx",
+   "slug": "al-mujadilah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_At-Talaq.docx",
+   "slug": "at-talaq",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Jumuah.docx",
+   "slug": "al-jumuah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Asy-Syarh.docx",
+   "slug": "asy-syarh",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Bayyinah.docx",
+   "slug": "al-bayyinah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Alaq.docx",
+   "slug": "al-alaq",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_At_Takatsur.docx",
+   "slug": "at-takasur",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Qariah.docx",
+   "slug": "al-qariah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Adiyat.docx",
+   "slug": "al-adiyat",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_An-Nasr.docx",
+   "slug": "an-nasr",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Falaq.docx",
+   "slug": "al-falaq",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Fil.docx",
+   "slug": "al-fil",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Asr.docx",
+   "slug": "al-asr",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Kautsar.docx",
+   "slug": "al-kausar",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Maun.docx",
+   "slug": "al-maun",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Quraisy.docx",
+   "slug": "quraisy",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Fatihah.docx",
+   "slug": "al-fatihah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Az-Zalzalah.docx",
+   "slug": "az-zalzalah",
+   "status": "ok",
+   "message": "Tidak berubah"
+  },
+  {
+   "file": "Inspirasi_Quran_Al-Waqiah.docx",
+   "slug": "al-waqiah",
+   "status": "ok",
+   "message": "Menunggu pratinjau (belum tayang)"
+  }
+ ],
+ "audio": [
+  {
+   "slug": "al-kahf",
+   "status": "warning",
+   "message": "Salinan audio ke Drive gagal: terminated"
+  },
+  {
+   "slug": "yasin",
+   "status": "warning",
+   "message": "Salinan audio ke Drive gagal: terminated"
+  }
+ ],
+ "youtube": {
+  "ok": true,
+  "channel": {
+   "id": "UC08gqVpjgJ4Uvr56k5ERyhw",
+   "title": "M.Choiril Alam",
+   "handle": "@quraninspiration"
+  },
+  "total": 948,
+  "matched": 454,
+  "unmatched": 494,
+  "matchedBy": {
+   "hashtag": 26,
+   "judul": 285,
+   "deskripsi": 20,
+   "playlist": 28,
+   "tag": 95
+  },
+  "playlists": 33
+ },
+ "errors": [],
+ "finishedAt": "2026-12-12T11:05:26.979Z"
+}
