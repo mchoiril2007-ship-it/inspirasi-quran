@@ -3,11 +3,11 @@
 import { useEffect } from 'react';
 import { fmt, PauseIcon, PlayIcon, useAudio, type Chapter } from './AudioContext';
 
-export default function AudioPlayer({ src, title, arabic, duration, chapters: rawChapters, slug }: { src: string; title: string; arabic: string; duration: number; chapters: Chapter[]; slug: string }) {
+export default function AudioPlayer({ src, direct, title, arabic, duration, chapters: rawChapters, slug }: { src: string; direct?: string; title: string; arabic: string; duration: number; chapters: Chapter[]; slug: string }) {
   const chapters = rawChapters.filter((c, i) => i === 0 || c.title !== rawChapters[i - 1].title);
   const ctx = useAudio();
   const isCurrent = ctx.track?.slug === slug;
-  const track = { slug, src, title, arabic, duration, chapters };
+  const track = { slug, src, direct, title, arabic, duration, chapters };
 
   // Siapkan audio surat ini bila belum ada yang diputar (tanpa memutar otomatis)
   useEffect(() => {

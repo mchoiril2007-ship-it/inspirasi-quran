@@ -7,7 +7,17 @@ import { trackStat } from './Stats';
 import { track } from '@/lib/tracker';
 
 export type Chapter = { title: string; start: number };
-export type Track = { slug: string; src: string; title: string; arabic: string; duration: number; chapters: Chapter[] };
+export type Track = { slug: string; src: string; direct?: string; title: string; arabic: string; duration: number; chapters: Chapter[] };
+
+// Hemat kuota Vercel: audio diputar langsung dari GitHub Releases. Safari/iPhone menolak file berlabel
+// "application/octet-stream" dari GitHub, jadi di sana (dan bila pemutaran langsung gagal) dipakai /api/audio.
+function pakaiLangsung() {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent;
+  const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  const safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Edg|Android/.test(ua);
+  return !apple && !safari;
+}
 
 export const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
 
@@ -84,7 +94,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
         const saved = parseFloat(store.get(posKey(t.slug)) || '0');
         pendingSeek.current = startAt != null ? startAt : saved > 5 ? saved : 0;
         setTime(pendingSeek.current);
-        a.src = t.src;
+        a.src = t.direct && pakaiLangsung() ? t.direct : t.src;
         a.playbackRate = speed;
         a.load();
       }
@@ -168,6 +178,17 @@ export function AudioProvider({ children }: { children: ReactNode }) {
           }
         }}
         onPause={() => setPlaying(false)}
+        onError={(e) => {
+          // Pemutaran langsung dari GitHub gagal (mis. tautan kedaluwarsa): pindah ke /api/audio, posisi dipertahankan
+          const a = e.currentTarget;
+          if (!track?.direct || !a.currentSrc.startsWith('https://github.com/')) return;
+          const pos = a.currentTime || pendingSeek.current;
+          const lanjut = !a.paused || playing;
+          pendingSeek.current = pos;
+          a.src = track.src;
+          a.load();
+          if (lanjut) a.play().catch(() => {});
+        }}
         onLoadedMetadata={(e) => {
           const a = e.currentTarget;
           setDur(a.duration || track?.duration || 0);

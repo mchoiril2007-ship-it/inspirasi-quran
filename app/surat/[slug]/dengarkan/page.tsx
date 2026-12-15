@@ -21,7 +21,7 @@ export default async function DengarkanPage({ params }: { params: Promise<{ slug
     <div className="read">
       {audio ? (
         <>
-          <AudioPlayer src={`/api/audio/${slug}?v=${audio.hash}`} title={doc.title} arabic={s.arabic} duration={audio.duration} chapters={audio.chapters || []} slug={slug} />
+          <AudioPlayer src={`/api/audio/${slug}?v=${audio.hash}`} direct={`${audio.url}?v=${audio.hash}`} title={doc.title} arabic={s.arabic} duration={audio.duration} chapters={audio.chapters || []} slug={slug} />
           <p className="audio-note">Ayat dibacakan oleh {audio.reciterName || 'Syekh Abdurrahman As-Sudais'} (rekaman EveryAyah). Narasi dibacakan suara AI.</p>
         </>
       ) : (

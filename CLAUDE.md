@@ -15,7 +15,7 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
     `content/video-manual.json` (`{"ID_VIDEO": "al-munafiqun"}`; `null` = sembunyikan). Kalau pemilik minta "video X masuk surat Y", isi file itu.
   - Audio: `scripts/sync/audio.mjs` — narasi suara AI Edge TTS laki-laki (`id-ID-ArdiNeural`, disetujui pemilik) + kamus pelafalan + murattal per ayat
     Syekh Yasser Ad-Dossary dari EveryAyah (`config.reciter` = `Yasser_Ad-Dussary_128kbps`),
-    disimpan sebagai aset GitHub Release `audio` dan disalin ke subfolder Drive "Audio". Web memutarnya lewat `/api/audio/<slug>`.
+    disimpan sebagai aset GitHub Release `audio` dan disalin ke subfolder Drive "Audio". Web memutarnya LANGSUNG dari GitHub Releases (`direct` di Track, hemat kuota Vercel; web sempat "temporarily paused" Des 2026 karena kuota gratis habis); Safari/iPhone, atau bila pemutaran langsung gagal, lewat `/api/audio/<slug>` (`pakaiLangsung` + `onError` di `components/AudioContext.tsx`).
   - Kamus pelafalan suara: `content/pelafalan.json` (`manual` = ditulis tangan, `otomatis` = istilah Arab baru dari naskah,
     ditambahkan sinkron). Hanya untuk suara, teks web tidak berubah. Aktif bila `config.ttsDictionary` = true.
     Contoh audio: `node scripts/sample-audio.mjs <slug> <voice> <kamus 1|0> <rate> <pitch> out.mp3` (lokal perlu `NODE_USE_ENV_PROXY=1`).

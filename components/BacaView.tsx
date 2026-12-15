@@ -29,7 +29,7 @@ export default function BacaView({ slug }: { slug: string }) {
       <LanjutCatat slug={doc.slug} nama={s.name} />
       {audio?.marks?.length ? (
         <ReadAlong
-          track={{ slug: doc.slug, src: `/api/audio/${doc.slug}?v=${audio.hash}`, title: doc.title, arabic: s.arabic, duration: audio.duration, chapters: audio.chapters || [] }}
+          track={{ slug: doc.slug, src: `/api/audio/${doc.slug}?v=${audio.hash}`, direct: `${audio.url}?v=${audio.hash}`, title: doc.title, arabic: s.arabic, duration: audio.duration, chapters: audio.chapters || [] }}
           marks={audio.marks}
         />
       ) : null}
