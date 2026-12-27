@@ -1,6 +1,6 @@
 """Karosel Instagram "1 Menit Memahami" (format lama, sama dengan karosel Al-Ikhlas/At-Tahrim), 1080x1350,
 sebagai artboard .dc.html untuk kanvas Design. Isinya = materi Story di web (lib/story.ts), dikutip persis:
-sampul (tagline) -> esensi (callout key) -> satu slide per Golden Sentence ayat (maks. 6, dengan teks Arab ayatnya)
+sampul (tagline) -> esensi (callout key) -> satu slide per Golden Sentence ayat (maks. 6, tanpa teks Arab)
 -> penutup (Golden Sentence penutup) + QR code ke halaman surat. Tanpa peta surat, tanpa hubungan surat.
 
 usage: python3 scripts/karosel/menit.py <slug> <folder>/project <Prefix>"""
@@ -86,7 +86,7 @@ isi2 = (f'<p style="margin: 0; font-size: 50px; line-height: 1.3; font-weight: 7
 S.append(wrap(2, "#FFFFFF", f'<span style="{LBL}">ESENSI SURAT {UP}</span>\n' + isi2))
 for k, (ay, ar, g) in enumerate(golden):
     i = k + 3
-    arab = f'<p lang="ar" dir="rtl" style="margin: 0; font-family: Amiri, serif; font-weight: 700; font-size: {76 if len(ar) < 45 else 60}px; line-height: 1.6; color: #0A1A3F; text-align: right">{ar}</p>\n' if ar else ""
+    arab = ""  # pemilik (Des 2026): slide ayat tanpa tulisan Arab, cukup Golden Sentence
     S.append(wrap(i, "#F5F5F7", f'<span style="{LBL}">INSPIRASI {UP} · AYAT {ay}</span>\n' + arab +
         f'<div style="display: flex; gap: 32px"><span style="width: 6px; flex-shrink: 0; border-radius: 3px; background: #1C3F8F"></span>\n'
         f'<p style="margin: 0; font-size: {68 if len(g) < 110 else 56}px; line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; color: #1D1D1F">{g}</p></div>\n'))
