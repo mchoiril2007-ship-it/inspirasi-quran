@@ -1,6 +1,6 @@
 """Karosel Instagram "1 Menit Memahami" (format lama, sama dengan karosel Al-Ikhlas/At-Tahrim), 1080x1350,
 sebagai artboard .dc.html untuk kanvas Design. Isinya = materi Story di web (lib/story.ts), dikutip persis:
-sampul (tagline) -> esensi (callout key) -> satu slide per Golden Sentence ayat (maks. 6, tanpa teks Arab)
+sampul (tagline) -> esensi (callout key) -> satu slide per Golden Sentence ayat (maks. 6, tanpa teks Arab; terjemahan Kemenag ayatnya di atas Golden Sentence)
 -> penutup (Golden Sentence penutup) + QR code ke halaman surat. Tanpa peta surat, tanpa hubungan surat.
 
 usage: python3 scripts/karosel/menit.py <slug> <folder>/project <Prefix>"""
@@ -26,7 +26,7 @@ for b in D["blocks"]:
         elif ayah is not None:
             m = re.search(r":\s*([\d\-–]+)", ayah.get("ref", ""))
             ar = re.sub(r"\s*﴿[^﴾]*﴾\s*", " ", ayah.get("arabic", "")).strip()
-            golden.append((m.group(1) if m else "", ar, b["text"].strip()))
+            golden.append((m.group(1) if m else "", ayah.get("translation", "").strip(), b["text"].strip()))
 assert inti and golden and penutup, "materi Story (inti / golden ayat / golden penutup) tidak lengkap"
 if len(golden) > 6:  # sama dengan pilihGolden di lib/story.ts: sebar merata
     idx = sorted({round(i * (len(golden) - 1) / 5) for i in range(6)}); golden = [golden[i] for i in idx]
@@ -86,8 +86,10 @@ isi2 = (f'<p style="margin: 0; font-size: 50px; line-height: 1.3; font-weight: 7
 S.append(wrap(2, "#FFFFFF", f'<span style="{LBL}">ESENSI SURAT {UP}</span>\n' + isi2))
 for k, (ay, ar, g) in enumerate(golden):
     i = k + 3
-    arab = ""  # pemilik (Des 2026): slide ayat tanpa tulisan Arab, cukup Golden Sentence
-    S.append(wrap(i, "#F5F5F7", f'<span style="{LBL}">INSPIRASI {UP} · AYAT {ay}</span>\n' + arab +
+    # pemilik (Des 2026): tanpa tulisan Arab; terjemahan Kemenag ayatnya di atas, sebelum Golden Sentence (inspirasi)
+    arab = (f'<p style="margin: 0; font-size: 36px; line-height: 1.4; font-weight: 500; color: #424245">“{ar}” <span style="color: #6E6E73; font-size: 28px; white-space: nowrap">(QS. {NAMA}: {ay})</span></p>\n') if ar else ""
+    S.append(wrap(i, "#F5F5F7", f'<span style="{LBL}">{UP} · AYAT {ay}</span>\n' + arab +
+        f'<span style="{LBL}; margin-bottom: -16px">INSPIRASI</span>\n'
         f'<div style="display: flex; gap: 32px"><span style="width: 6px; flex-shrink: 0; border-radius: 3px; background: #1C3F8F"></span>\n'
         f'<p style="margin: 0; font-size: {68 if len(g) < 110 else 56}px; line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; color: #1D1D1F">{g}</p></div>\n'))
 S.append(wrap(N, "#FFFFFF", f'''<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 34px">
