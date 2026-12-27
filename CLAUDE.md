@@ -76,8 +76,8 @@ Balas dalam bahasa Indonesia yang sederhana. Proyek ini TERPISAH dari dashboard 
 
 ## Konten Instagram
 - **Karosel "Peta Surat"** (pola disetujui pemilik Des 2026): `python3 scripts/karosel/peta.py <slug> <folder>/project <url_blob_gambar_peta> <Prefix>` membuat artboard 1080x1350 untuk kanvas Design: sampul = gambar Peta Surat asli (gambar ke-2 di `public/img/surat/<slug>/`, diunggah dulu sebagai aset kanvas), satu slide per paragraf "Bagian-Bagian Surat", hubungan surat sebelum/sesudah, penutup Golden Sentence + QR ke `/surat/<slug>`. Semua kalimat dikutip persis.
-- **Karosel Harian Juz 30**: kanvas Design `c18ecb83-906b-4f38-82c6-5cdfa2823dfc` (https://claude.ai/artifact/QuH7Xs2jfSRxQbuevhwBKq), satu baris per hari mulai An-Naba' (hari 1 = 23 Des 2026), lalu surat berikutnya, dibuat oleh tugas terjadwal harian.
-
+- **Karosel Harian Juz 30** (peta, kanvas `c18ecb83-906b-4f38-82c6-5cdfa2823dfc`): tugas terjadwalnya DIHENTIKAN pemilik 28 Des 2026.
+- **Karosel "1 Menit Memahami"** (format lama, pilihan pemilik 28 Des 2026): `python3 scripts/karosel/menit.py <slug> <folder>/project <Prefix>`: sampul, esensi (callout key), slide per ayat = judul ayat + terjemahan Kemenag + label INSPIRASI + Golden Sentence (TANPA tulisan Arab ayat), penutup + QR. Kanvas harian: `a720ea62-af2e-4898-bf84-3328818cacb4` (https://claude.ai/artifact/MdzPWS9Wxzn3z3rbTtQtRH), mulai Al-Lahab (111) lalu MUNDUR satu surat per hari (±04.55 WIB, tugas terjadwal) sampai An-Naba' (78). An-Nas, Al-Falaq, Al-Ikhlas sudah dibuat pemilik sendiri.
 ## Rahasia (secret)
 - GitHub Actions secrets: `BRIDGE_KEY` (wajib), opsional `BRIDGE_URL` (default: `content/config.json` → `bridgeUrl`) dan `VERCEL_DEPLOY_HOOK`.
 - Vercel env: `BRIDGE_KEY`, `ADMIN_PASSWORD` (URL jembatan dibaca dari `content/config.json`).
