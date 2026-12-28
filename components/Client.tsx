@@ -78,11 +78,31 @@ export function ReadingProgress() {
 
 type CardItem = { slug: string; number: number; juz: number; name: string; arabic: string; meaning: string; ayat: number; place: string; tagline: string; aliases: string[]; hasVideo: boolean; hasAudio: boolean; addedAt: string; baru: boolean };
 
+const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+/** Kapan surat tayang (WIB): "Hari ini" / "Kemarin" / "n hari lalu" / "12 Des". Sebelum terpasang di perangkat: tanggal saja. */
+function kapanTayang(iso: string, now: number | null): string {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return '';
+  const WIB = 7 * 3600000;
+  const d = new Date(t + WIB);
+  const tgl = `${d.getUTCDate()} ${BULAN_ID[d.getUTCMonth()]}`;
+  if (now == null) return tgl;
+  const sel = Math.floor((now + WIB) / 86400000) - Math.floor((t + WIB) / 86400000);
+  if (sel <= 0) return 'Hari ini';
+  if (sel === 1) return 'Kemarin';
+  if (sel < 7) return `${sel} hari lalu`;
+  return tgl;
+}
+
 export function SuratSearch({ items }: { items: CardItem[] }) {
   const rail = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   const [juz, setJuz] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
+  // "Terbaru" (bawaan): surat terakhir tayang paling depan, menggantikan bagian Baru Terbit (pilihan pemilik, Des 2026, mockup Opsi E)
+  const [terbaru, setTerbaru] = useState(true);
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => setNow(Date.now()), []);
   const juzList = useMemo(() => [...new Set(items.map((i) => i.juz))].sort((a, b) => a - b), [items]);
   // Kelengkapan tiap juz: jumlah surat yang sudah tayang dibanding jumlah surat yang dimulai di juz itu.
   const juzIsi = useMemo(() => {
@@ -98,7 +118,14 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
     () => [...items].sort((a, b) => a.number - b.number), // urut nomor surat; surat baru dikenali dari pita BARU (pilihan pemilik)
     [items],
   );
-  const list = useMemo(() => (juz === null ? urut : urut.filter((i) => i.juz === juz)), [urut, juz]);
+  const urutBaru = useMemo(
+    () => [...items].sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || '') || a.number - b.number),
+    [items],
+  );
+  const list = useMemo(
+    () => (juz !== null ? urut.filter((i) => i.juz === juz) : terbaru ? urutBaru : urut),
+    [urut, urutBaru, juz, terbaru],
+  );
   const filterRef = useRef<HTMLDivElement>(null);
 
   // Penyaring juz dari tombol di blok halaman depan ("Selengkapnya")
@@ -106,6 +133,7 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
     const on = (e: Event) => {
       const j = (e as CustomEvent).detail;
       setJuz(typeof j === 'number' && juzList.includes(j) ? j : null);
+      if (typeof j === 'number') setTerbaru(false);
       setMenu(false);
     };
     const buka = () => setMenu(true);
@@ -194,6 +222,19 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
           <p className="shelf-head-sub">Setiap surat dibahas dari awal sampai akhir: maknanya, susunannya, dan pesannya untuk hidup kita.</p>
         </div>
         <div className="juz-filter wrap" ref={filterRef}>
+          <button
+            type="button"
+            className={`urut-btn${terbaru && juz === null ? ' aktif' : ''}`}
+            aria-pressed={terbaru && juz === null}
+            onClick={() => {
+              setJuz(null);
+              setTerbaru(true);
+              setMenu(false);
+              rail.current?.scrollTo({ left: 0, behavior: 'smooth' });
+            }}
+          >
+            Terbaru
+          </button>
           <button type="button" className="juz-btn" onClick={() => setMenu((m) => !m)} aria-haspopup="listbox" aria-expanded={menu}>
             {juz === null ? 'Semua Juz' : `Juz ${juz}`}
             <svg className={`juz-chev${menu ? ' up' : ''}`} width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -209,6 +250,7 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
                     className="juz-opt"
                     onClick={() => {
                       setJuz(j);
+                      setTerbaru(false);
                       setMenu(false);
                     }}
                   >
@@ -239,7 +281,11 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
                   <Link key={it.slug} href={`/surat/${it.slug}`} className="shelf-card">
                     <div className="shelf-upper">
                       <span className="shelf-eyebrow">Surat ke-{it.number}</span>
-                      {it.baru ? (
+                      {i === 0 && terbaru && juz === null && it.addedAt ? (
+                        <span className={`shelf-terbaru${it.baru ? ' baru' : ''}`}>
+                          {it.baru ? 'BARU' : 'TERBARU'} · {kapanTayang(it.addedAt, now)}
+                        </span>
+                      ) : it.baru ? (
                         <span className="pita" aria-label="Baru">
                           <span className="pita-isi">BARU</span>
                         </span>

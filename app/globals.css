@@ -1900,3 +1900,13 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 .bt-kapan { font-size: 12px; font-weight: 600; color: #1C3F8F; }
 .bt-semua { margin-top: 14px; font-size: 16px; font-weight: 600; color: #1C3F8F; padding: 12px 8px; text-decoration: none; }
 @media (hover: hover) { .bt-baris:hover .bt-nama { color: #1C3F8F; } }
+
+/* ===== Surat tersedia: tombol "Terbaru" + label surat terbaru (pengganti bagian Baru Terbit, pilihan pemilik Des 2026, Opsi E) ===== */
+.juz-filter { gap: 10px; }
+.urut-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 0; border-radius: 99px; background: #F5F5F7; color: #1D1D1F; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.urut-btn.aktif { background: #0A1A3F; color: #FFFFFF; }
+.shelf-terbaru { float: right; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #FFFFFF; background: #1C3F8F; border-radius: 99px; padding: 4px 10px; text-transform: uppercase; }
+.shelf-terbaru.baru { background: #C45000; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema='terang']) .urut-btn { background: #2C2C2E; color: #F5F5F7; } :root:not([data-tema='terang']) .urut-btn.aktif { background: #F5F5F7; color: #0A1A3F; } }
+:root[data-tema='gelap'] .urut-btn { background: #2C2C2E; color: #F5F5F7; }
+:root[data-tema='gelap'] .urut-btn.aktif { background: #F5F5F7; color: #0A1A3F; }

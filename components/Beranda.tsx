@@ -4,7 +4,6 @@ import { TombolGulir, TombolLink } from './BerandaTombol';
 import SorotGeser from './SorotGeser';
 import PetaGeser from './PetaGeser';
 import { juzOf } from '@/lib/juz';
-import BaruTerbit from './BaruTerbit';
 import KartuPetaItem, { KartuHubungan } from './KartuPeta';
 import type { KartuPeta } from '@/lib/petaBeranda';
 import berandaBawaan from '@/content/beranda.json';
@@ -38,8 +37,6 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
   const pilih = items.find((i) => i.slug === b.pilihan.slug) || items[0];
   const tema = b.pilihan.tema || pilih?.tagline || '';
 
-  // "Baru Terbit": 5 surat terakhir yang tayang (pengganti pita "Juz … sudah lengkap", pilihan pemilik Des 2026)
-  const baruTerbit = urutBaru.filter((i) => i.addedAt).slice(0, 5);
 
   return (
     <div className="blok-susun">
@@ -57,9 +54,6 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
           القرآن
         </div>
       </section>
-
-      {/* 1a. BARU TERBIT: daftar ringkas surat terakhir, tepat sebelum Surat tersedia */}
-      <BaruTerbit items={baruTerbit} />
 
       {/* 1b. DAFTAR SURAT (cari + pilih juz): inti web, tepat di bawah pembuka */}
       {daftar}
