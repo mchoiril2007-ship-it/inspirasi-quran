@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import TitikGeser from './TitikGeser';
-import { juzOf } from '@/lib/juz';
+import { juzSpan } from '@/lib/juz';
 import { usePathname } from 'next/navigation';
 import { IconBook, IconHeadphones, IconPlayCircle, IconRingkas, IconSearch } from './Icons';
 import { SuratStats, trackStat } from './Stats';
@@ -103,13 +103,14 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
   const [terbaru, setTerbaru] = useState(true);
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => setNow(Date.now()), []);
-  const juzList = useMemo(() => [...new Set(items.map((i) => i.juz))].sort((a, b) => a - b), [items]);
-  // Kelengkapan tiap juz: jumlah surat yang sudah tayang dibanding jumlah surat yang dimulai di juz itu.
+  // Juz dihitung dari semua juz yang dilewati tiap surat (Al-Baqarah = juz 1, 2, 3), bukan hanya juz awalnya.
+  const juzList = useMemo(() => [...new Set(items.flatMap((i) => juzSpan(i.number)))].sort((a, b) => a - b), [items]);
+  // Kelengkapan tiap juz: surat yang sudah tayang dibanding semua surat yang ada di juz itu (seluruhnya atau sebagian).
   const juzIsi = useMemo(() => {
     const total = new Map<number, number>();
-    for (let n = 1; n <= 114; n++) total.set(juzOf(n), (total.get(juzOf(n)) || 0) + 1);
+    for (let n = 1; n <= 114; n++) for (const j of juzSpan(n)) total.set(j, (total.get(j) || 0) + 1);
     const ada = new Map<number, number>();
-    for (const it of items) ada.set(it.juz, (ada.get(it.juz) || 0) + 1);
+    for (const it of items) for (const j of juzSpan(it.number)) ada.set(j, (ada.get(j) || 0) + 1);
     return new Map(juzList.map((j) => [j, { ada: ada.get(j) || 0, total: total.get(j) || 0 }]));
   }, [items, juzList]);
   const juzLengkap = juzList.filter((j) => { const x = juzIsi.get(j); return !!x && x.total > 0 && x.ada >= x.total; });
@@ -123,7 +124,7 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
     [items],
   );
   const list = useMemo(
-    () => (juz !== null ? urut.filter((i) => i.juz === juz) : terbaru ? urutBaru : urut),
+    () => (juz !== null ? urut.filter((i) => juzSpan(i.number).includes(juz)) : terbaru ? urutBaru : urut),
     [urut, urutBaru, juz, terbaru],
   );
   const filterRef = useRef<HTMLDivElement>(null);

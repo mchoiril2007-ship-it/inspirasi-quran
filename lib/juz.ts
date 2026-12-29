@@ -13,6 +13,18 @@ export function juzOf(surahNumber: number): number {
   return START[surahNumber] ?? 30;
 }
 
+// Juz tempat surat BERAKHIR, hanya untuk surat yang membentang lebih dari satu juz (mushaf Madinah).
+const END: Record<number, number> = {
+  2: 3, 3: 4, 4: 6, 5: 7, 6: 8, 7: 9, 8: 10, 9: 11, 11: 12, 12: 13, 18: 16, 25: 19, 27: 20, 29: 21, 33: 22, 36: 23, 39: 24, 41: 25, 51: 27,
+};
+
+/** Semua juz yang dilewati sebuah surat, mis. Al-Baqarah = [1, 2, 3]. Dipakai untuk menu juz dan tanda "Lengkap". */
+export function juzSpan(surahNumber: number): number[] {
+  const a = juzOf(surahNumber);
+  const b = END[surahNumber] ?? a;
+  return Array.from({ length: b - a + 1 }, (_, i) => a + i);
+}
+
 /** Kelompokkan daftar surat per juz (hanya juz yang punya surat), urut dari juz terkecil. */
 export function groupByJuz<T extends { number: number }>(items: T[]): { juz: number; items: T[] }[] {
   const map = new Map<number, T[]>();
