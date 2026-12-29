@@ -20,7 +20,7 @@ export default function PetaGeser({ children, semua, juzList, geser }: { childre
     const q = rapikan(cari);
     let n = 0;
     el.querySelectorAll<HTMLElement>('[data-cari]').forEach((it) => {
-      const cocokJuz = juz === null || it.dataset.juz === String(juz);
+      const cocokJuz = juz === null || (it.dataset.juz || '').split(' ').includes(String(juz));
       const cocokCari = !q || (it.dataset.cari || '').includes(q) || it.dataset.nomor === q;
       const tampil = cocokJuz && cocokCari;
       it.hidden = !tampil;

@@ -21,6 +21,12 @@ export function Rich({ text }: { text: string }) {
   );
 }
 
+// Penanda ayat pertama dari rujukan "QS. Al-Baqarah: 142-143" → "ayat-142" (dipakai tautan juz dari beranda).
+function idAyat(ref?: string): string | undefined {
+  const m = ref?.match(/:\s*(\d+)/);
+  return m ? `ayat-${m[1]}` : undefined;
+}
+
 export default function Article({ blocks }: { blocks: Block[] }) {
   const out: ReactNode[] = [];
   let list: { n: number; text: string; k: number }[] = [];
@@ -117,7 +123,7 @@ export default function Article({ blocks }: { blocks: Block[] }) {
         break;
       case 'ayah':
         out.push(
-          <figure key={k} data-b={k} className="ayah">
+          <figure key={k} data-b={k} className="ayah" id={idAyat(b.ref)}>
             {b.arabic.split('\n').map((line, i) => (
               <p key={i} className="ayah-ar" lang="ar" dir="rtl">
                 {line}

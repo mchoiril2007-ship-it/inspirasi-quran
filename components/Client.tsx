@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import TitikGeser from './TitikGeser';
-import { juzSpan } from '@/lib/juz';
+import { juzSpan, juzAyat } from '@/lib/juz';
 import { usePathname } from 'next/navigation';
 import { IconBook, IconHeadphones, IconPlayCircle, IconRingkas, IconSearch } from './Icons';
 import { SuratStats, trackStat } from './Stats';
@@ -278,13 +278,21 @@ export function SuratSearch({ items }: { items: CardItem[] }) {
           <>
             <div className="shelf-rail" ref={rail} onScroll={updateEdge}>
               {list.map((it, i) => {
+                // Saat satu juz dipilih dan surat ini hanya sebagian masuk juz itu (mis. Al-Baqarah di juz 2),
+                // kartu menunjukkan rentang ayatnya dan membuka naskah tepat di ayat awal juz.
+                const bag = juz !== null ? juzAyat(it.number, juz, it.ayat) : null;
+                const href = bag && bag.dari > 1 ? `/surat/${it.slug}/baca#ayat-${bag.dari}` : `/surat/${it.slug}`;
                 return (
-                  <Link key={it.slug} href={`/surat/${it.slug}`} className="shelf-card">
+                  <Link key={it.slug} href={href} className="shelf-card">
                     <div className="shelf-upper">
                       <span className="shelf-eyebrow">Surat ke-{it.number}</span>
                       {i === 0 && terbaru && juz === null && it.addedAt ? (
                         <span className={`shelf-terbaru${it.baru ? ' baru' : ''}`}>
                           {it.baru ? 'BARU' : 'TERBARU'} · {kapanTayang(it.addedAt, now)}
+                        </span>
+                      ) : bag ? (
+                        <span className="shelf-terbaru">
+                          Juz {juz} · Ayat {bag.dari}–{bag.sampai}
                         </span>
                       ) : it.baru ? (
                         <span className="pita" aria-label="Baru">

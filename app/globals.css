@@ -1910,3 +1910,6 @@ html.story-buka .story, html.story-buka .story *, html.story-buka .share-overlay
 @media (prefers-color-scheme: dark) { :root:not([data-tema='terang']) .urut-btn { background: #2C2C2E; color: #F5F5F7; } :root:not([data-tema='terang']) .urut-btn.aktif { background: #F5F5F7; color: #0A1A3F; } }
 :root[data-tema='gelap'] .urut-btn { background: #2C2C2E; color: #F5F5F7; }
 :root[data-tema='gelap'] .urut-btn.aktif { background: #F5F5F7; color: #0A1A3F; }
+
+/* Tautan juz ke ayat awal (mis. #ayat-142): jangan tertutup kepala halaman */
+.ayah[id]{scroll-margin-top:130px}

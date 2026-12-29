@@ -34,3 +34,20 @@ export function groupByJuz<T extends { number: number }>(items: T[]): { juz: num
   }
   return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([juz, list]) => ({ juz, items: list }));
 }
+
+// Awal tiap juz (surat, ayat), juz 1–30, mushaf Madinah.
+const JUZ_AWAL: [number, number][] = [
+  [1, 1], [2, 142], [2, 253], [3, 93], [4, 24], [4, 148], [5, 82], [6, 111], [7, 88], [8, 41], [9, 93], [11, 6], [12, 53], [15, 1], [17, 1],
+  [18, 75], [21, 1], [23, 1], [25, 21], [27, 56], [29, 46], [33, 31], [36, 28], [39, 32], [41, 47], [46, 1], [51, 31], [58, 1], [67, 1], [78, 1],
+];
+
+/** Bagian ayat sebuah surat yang masuk juz tertentu, mis. Al-Baqarah di juz 2 = ayat 142–252.
+ *  null bila surat itu masuk utuh ke juz tersebut. */
+export function juzAyat(surahNumber: number, juz: number, jumlahAyat: number): { dari: number; sampai: number } | null {
+  const [sA, aA] = JUZ_AWAL[juz - 1] || [0, 1];
+  const [sB, aB] = JUZ_AWAL[juz] || [999, 1];
+  const dari = sA === surahNumber ? aA : 1;
+  const sampai = sB === surahNumber ? aB - 1 : jumlahAyat;
+  if (dari <= 1 && sampai >= jumlahAyat) return null;
+  return { dari, sampai };
+}

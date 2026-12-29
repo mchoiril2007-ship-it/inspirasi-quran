@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { TombolGulir, TombolLink } from './BerandaTombol';
 import SorotGeser from './SorotGeser';
 import PetaGeser from './PetaGeser';
-import { juzOf } from '@/lib/juz';
+import { juzSpan } from '@/lib/juz';
 import KartuPetaItem, { KartuHubungan } from './KartuPeta';
 import type { KartuPeta } from '@/lib/petaBeranda';
 import berandaBawaan from '@/content/beranda.json';
@@ -20,7 +20,7 @@ export type SuratBlok = { slug: string; number: number; juz: number; name: strin
 export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { items: SuratBlok[]; b: Beranda; atas?: React.ReactNode; peta?: KartuPeta[]; daftar?: React.ReactNode }) {
   const s = b.sorotan;
   const tematik = ((berandaBawaan as any).tematik || []).filter((t: any) => t.surat.some((x: string) => items.some((i) => i.slug === x))) as { judul: string; keterangan: string; surat: string[] }[];
-  const petaJuz = [...new Set(peta.map((k) => juzOf(k.number)))].sort((x, y) => x - y);
+  const petaJuz = [...new Set(peta.flatMap((k) => juzSpan(k.number)))].sort((x, y) => x - y);
   const dalamJuz = s.juz ? items.filter((i) => i.juz === s.juz) : items;
   const manual = s.daftarSurat
     .split(',')
@@ -75,7 +75,7 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
             {peta.map((k) => {
               const s = items.find((i) => i.slug === k.slug);
               return (
-                <div key={k.slug} className="peta-item" data-cari={cariKey(s?.name || k.slug, s?.arabic, k.number)} data-nomor={k.number} data-juz={juzOf(k.number)}>
+                <div key={k.slug} className="peta-item" data-cari={cariKey(s?.name || k.slug, s?.arabic, k.number)} data-nomor={k.number} data-juz={juzSpan(k.number).join(' ')}>
                   <KartuPetaItem k={k} nama={s?.name || k.slug} arab={s?.arabic} />
                 </div>
               );
@@ -97,7 +97,7 @@ export default function BerandaBlok({ items, b, atas, peta = [], daftar }: { ite
             {peta.map((k) => {
               const s = items.find((i) => i.slug === k.slug);
               return (
-                <div key={k.slug} className="peta-item" data-cari={cariKey(s?.name || k.slug, s?.arabic, k.number)} data-nomor={k.number} data-juz={juzOf(k.number)}>
+                <div key={k.slug} className="peta-item" data-cari={cariKey(s?.name || k.slug, s?.arabic, k.number)} data-nomor={k.number} data-juz={juzSpan(k.number).join(' ')}>
                   <KartuHubungan k={k} nama={s?.name || k.slug} />
                 </div>
               );
