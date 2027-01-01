@@ -214,6 +214,11 @@
   "status": "tayang",
   "at": "2026-12-10T22:59:18.950Z"
  },
+ "al-waqiah": {
+  "hash": "77a83708427a",
+  "status": "tayang",
+  "at": "2027-01-01T02:32:07.024Z"
+ },
  "an-naba": {
   "hash": "33ca5e56edd0",
   "status": "tayang",
@@ -233,6 +238,11 @@
   "hash": "953c50e8ffa2",
   "status": "draf",
   "at": "2026-12-03T03:31:14.122Z"
+ },
+ "ar-rahman": {
+  "hash": "d7882cd77261",
+  "status": "tayang",
+  "at": "2027-01-01T02:32:07.024Z"
  },
  "ash-shaff": {
   "hash": "6a4b21d7c18c",
@@ -288,6 +298,11 @@
   "hash": "235ae3011191",
   "status": "tayang",
   "at": "2026-12-01T22:21:10.782Z"
+ },
+ "ibrahim": {
+  "hash": "942d56a53938",
+  "status": "tayang",
+  "at": "2027-01-01T02:32:07.024Z"
  },
  "nuh": {
   "hash": "c80827722548",
